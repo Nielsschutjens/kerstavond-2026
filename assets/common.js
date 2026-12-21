@@ -239,20 +239,115 @@ const Sound = {
     s.start(t, Math.random());
     s.stop(t + dur + 0.05);
   },
+  // klank met optioneel filter en vibrato: de basis voor de cartoon-geluidjes
+  synth(freq, dur, { type = 'sawtooth', vol = 0.15, when = 0, slideTo = null, filter = null, ftype = 'bandpass', q = 1, vib = 0, vibRate = 6, attack = 0.01 } = {}) {
+    if (!this.ok()) return;
+    const t = this.ctx.currentTime + when;
+    const o = this.ctx.createOscillator();
+    const g = this.ctx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, t);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+    if (vib) {
+      const lfo = this.ctx.createOscillator();
+      const depth = this.ctx.createGain();
+      lfo.frequency.value = vibRate;
+      depth.gain.value = vib;
+      lfo.connect(depth).connect(o.frequency);
+      lfo.start(t);
+      lfo.stop(t + dur + 0.05);
+    }
+    let out = o;
+    if (filter) {
+      const f = this.ctx.createBiquadFilter();
+      f.type = ftype; f.frequency.value = filter; f.Q.value = q;
+      o.connect(f);
+      out = f;
+    }
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + attack);
+    g.gain.setValueAtTime(vol, t + Math.max(attack, dur * 0.6));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    out.connect(g).connect(this.master);
+    o.start(t);
+    o.stop(t + dur + 0.05);
+  },
+
+  /* --- cartoon-geluidjes --- */
   pop() { this.tone(520, 0.12, { type: 'triangle', vol: 0.25, slideTo: 1040 }); this.tone(1300, 0.08, { type: 'sine', vol: 0.1, when: 0.06 }); },
-  click() { this.tone(900, 0.05, { type: 'square', vol: 0.05 }); },
-  tick(urgent) { this.tone(urgent ? 1250 : 880, 0.07, { type: 'square', vol: urgent ? 0.12 : 0.07 }); },
-  whoosh() { this.noise(0.45, { vol: 0.25, freq: 900, q: 0.6, ftype: 'bandpass' }); this.tone(300, 0.4, { type: 'sine', vol: 0.08, slideTo: 900 }); },
+  boing(when = 0) { this.synth(140, 0.55, { type: 'triangle', vol: 0.3, slideTo: 260, vib: 45, vibRate: 17, attack: 0.005, when }); },
+  quack(when = 0) { // eendje, twee keer
+    for (const w of [0, 0.22]) {
+      this.synth(360, 0.17, { vol: 0.8, slideTo: 250, filter: 1150, q: 4, when: when + w });
+      this.synth(360, 0.17, { vol: 0.32, slideTo: 250, filter: 2600, q: 5, when: when + w });
+    }
+  },
+  squeak(when = 0) { // piepend badeendje
+    this.synth(1500, 0.12, { type: 'sine', vol: 0.16, slideTo: 2300, when });
+    this.synth(2100, 0.14, { type: 'sine', vol: 0.14, slideTo: 1400, when: when + 0.14 });
+  },
+  slideUp(when = 0) { this.synth(450, 0.5, { type: 'sine', vol: 0.18, slideTo: 1700, vib: 14, vibRate: 7, when }); },
+  slideDown(when = 0) { this.synth(1500, 0.6, { type: 'sine', vol: 0.18, slideTo: 380, vib: 14, vibRate: 7, when }); },
+  honk(when = 0) { // fietstoeter: toet-toet
+    for (const w of [0, 0.2]) {
+      this.synth(370, 0.15, { type: 'square', vol: 0.12, filter: 1400, ftype: 'lowpass', when: when + w });
+      this.synth(466, 0.15, { type: 'square', vol: 0.1, filter: 1400, ftype: 'lowpass', when: when + w });
+    }
+  },
+  hihi(when = 0) { // giechel
+    [880, 990, 880, 1046].forEach((f, i) => this.synth(f, 0.09, { type: 'sine', vol: 0.22, slideTo: f * 1.25, when: when + i * 0.11 }));
+  },
+  _lastFunny: -1,
+  funny() { // willekeurig grappig geluidje, nooit twee keer hetzelfde achter elkaar
+    const all = ['boing', 'quack', 'squeak', 'slideUp', 'honk', 'hihi'];
+    let i;
+    do { i = Math.floor(Math.random() * all.length); } while (i === this._lastFunny);
+    this._lastFunny = i;
+    this[all[i]]();
+  },
+
+  /* --- spelgeluiden --- */
+  click() { // antwoord binnen: bloop, elke keer een andere toonhoogte
+    const f = 330 + Math.random() * 330;
+    this.synth(f, 0.12, { type: 'sine', vol: 0.14, slideTo: f * 2.4 });
+  },
+  _tock: false,
+  tick(urgent) { // tik-tak als een houtblokje
+    this._tock = !this._tock;
+    const f = (this._tock ? 620 : 820) * (urgent ? 1.35 : 1);
+    this.tone(f, 0.06, { type: 'sine', vol: urgent ? 0.3 : 0.2, attack: 0.002 });
+    this.noise(0.03, { vol: urgent ? 0.08 : 0.05, freq: f * 3, q: 4 });
+  },
+  whoosh() { // nieuwe vraag: afwisselend zwiep, glijfluit of boing
+    const k = Math.floor(Math.random() * 3);
+    if (k === 0) { this.noise(0.45, { vol: 0.25, freq: 900, q: 0.6, ftype: 'bandpass' }); this.tone(300, 0.4, { type: 'sine', vol: 0.08, slideTo: 900 }); }
+    else if (k === 1) this.slideUp();
+    else this.boing();
+  },
   sleigh() { for (let i = 0; i < 10; i++) this.tone(2400 + (i % 2) * 300, 0.09, { type: 'triangle', vol: 0.06, when: i * 0.06 }); },
-  reveal() {
+  reveal() { // goed antwoord: jingle + joepie-glijfluit
     [523, 659, 784, 1047].forEach((f, i) => this.tone(f, 0.35, { type: 'triangle', vol: 0.18, when: i * 0.08 }));
     this.noise(0.25, { vol: 0.15, freq: 6000, ftype: 'highpass' });
+    this.slideUp(0.4);
   },
-  sad() { [392, 370, 349, 294].forEach((f, i) => this.tone(f, 0.38, { type: 'sawtooth', vol: 0.07, when: i * 0.28 })); },
-  leader() {
-    [523, 659, 784].forEach((f, i) => this.tone(f, 0.18, { type: 'square', vol: 0.08, when: i * 0.12 }));
-    this.tone(1047, 0.7, { type: 'square', vol: 0.09, when: 0.36 });
-    this.tone(784, 0.7, { type: 'triangle', vol: 0.12, when: 0.36 });
+  sad() { // niemand goed: wah wah wah waaah (treurige trombone)
+    [[311, 0, 0.42], [294, 0.45, 0.42], [277, 0.9, 0.42], [262, 1.35, 1.3]].forEach(([f, w, d], i) => {
+      const last = i === 3;
+      this.synth(f, d, { vol: 0.2, slideTo: f * 0.97, filter: 900, ftype: 'lowpass', q: 2, vib: last ? 9 : 0, vibRate: 5, attack: 0.04, when: w });
+    });
+  },
+  drama() { // tussenstand: dun dun DUUUN
+    [[220, 0, 0.22], [208, 0.28, 0.22], [165, 0.56, 1.4]].forEach(([f, w, d], i) => {
+      this.synth(f, d, { vol: 0.2, filter: 1300, ftype: 'lowpass', q: 1, vib: i === 2 ? 6 : 0, vibRate: 5, attack: 0.02, when: w });
+      this.synth(f / 2, d, { type: 'triangle', vol: 0.22, when: w });
+    });
+    this.tone(70, 0.9, { type: 'sine', vol: 0.4, slideTo: 45, when: 0.56 });
+  },
+  leader() { // nieuwe leider: toet-toet + fanfaretje
+    this.honk();
+    [523, 659, 784].forEach((f, i) => this.tone(f, 0.18, { type: 'square', vol: 0.08, when: 0.45 + i * 0.12 }));
+    this.tone(1047, 0.7, { type: 'square', vol: 0.09, when: 0.81 });
+    this.tone(784, 0.7, { type: 'triangle', vol: 0.12, when: 0.81 });
   },
   drumroll(sec) {
     if (!this.ok()) return;

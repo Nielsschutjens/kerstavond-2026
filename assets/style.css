@@ -471,3 +471,5 @@ body.home { font-size: clamp(15px, 4.4vw, 19px); min-height: 100dvh; display: fl
 /* geen dubbele titel: het kleine label verdwijnt waar de grote titel er al staat */
 body.player:has(#p-join.on) header { display: none; }
 body.host:has(#s-lobby.on) .topbar .mini-logo { visibility: hidden; }
+#m-lobby { cursor: pointer; } /* Kwibus aaien = gek geluidje */
+#wait-sub:empty { display: none; }

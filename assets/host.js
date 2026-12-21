@@ -26,6 +26,8 @@ addSnow(12);
 mountMascot($('.mascot-start'), 'think');
 $('.mascot-start').style.width = '8em';
 mountMascot($('#m-lobby'), 'happy');
+// Kwibus aaien = gek geluidje
+$('#m-lobby').addEventListener('click', () => { Sound.unlock(); Sound.funny(); setMood($('#m-lobby'), 'cheer'); setTimeout(() => setMood($('#m-lobby'), 'happy'), 900); });
 mountMascot($('#m-intro'), 'think');
 mountMascot($('#m-board'), 'idle');
 mountMascot($('#m-podium'), 'idle');
@@ -160,7 +162,7 @@ function addPlayer(id, rawName) {
   if (existing) { existing.name = name; return existing; }
   const p = { id, name, score: 0, streak: 0, best: 0, answers: {}, joinedAt: Date.now() };
   game.players[id] = p;
-  Sound.pop();
+  Sound.funny(); // nieuwe speler: willekeurig grappig geluidje
   if (game.phase === 'lobby') {
     setMood($('#m-lobby'), 'cheer');
     lobbySay(`Welkom, ${name}! 👋`);
@@ -353,6 +355,7 @@ function showBoard() {
   save();
   sendState(true);
   renderBoard(true);
+  Sound.drama();
 }
 function next() {
   Sound.unlock();
@@ -381,7 +384,7 @@ function playAgain() {
 }
 
 /* ---------- lobby ---------- */
-const LOBBY_LINES = ['Wie durft er mee te doen?!', 'Scan die QR-code! 📱', 'Ik heb er zó veel zin in 🎄', 'Pak een oliebol en doe mee!', 'Wie wordt de kerstquiz-koning? 👑'];
+const LOBBY_LINES = ['Wie durft er mee te doen?!', 'Ik heb er zó veel zin in 🎄', 'Wie wordt de kerstquiz-koning? 👑', 'Ik heb stiekem al gespiekt… grapje! 🙈', 'Nog even en dan gaan we los!', 'Snel nog een kerstkransje pakken 🍪', 'Ik ben de jury én de mascotte 😎'];
 function lobbySay(text) {
   const b = $('#b-lobby');
   b.textContent = text;
@@ -390,7 +393,9 @@ function lobbySay(text) {
 }
 function showLobby() {
   show('s-lobby');
-  const url = new URL('join.html?pin=' + game.pin, location.href);
+  // GitHub Pages opent join.html ook als /join: korter adres en een rustigere QR-code
+  const page = location.hostname.endsWith('github.io') ? 'join' : 'join.html';
+  const url = new URL(page + '?pin=' + game.pin, location.href);
   // mag na elke / afbreken, zodat het adres netjes onder de QR-code past
   $('#join-url').innerHTML = esc(url.host + url.pathname).replace(/\//g, '/<wbr>');
   $('#pin').textContent = game.pin;
@@ -424,7 +429,6 @@ function renderPlayers() {
     el.classList.toggle('off', !online.has(p.id));
   }
   $('.empty-hint', box)?.remove();
-  if (!list.length) box.insertAdjacentHTML('beforeend', '<div class="empty-hint">Nog niemand… scan de QR-code om mee te doen! 👀</div>');
   $('#pcount').textContent = list.length;
   $('#btn-start').disabled = list.length === 0;
   fitPlayers();
@@ -683,7 +687,7 @@ $('#btn-sound').addEventListener('click', () => {
   Sound.unlock();
   Sound.setEnabled(!Sound.enabled);
   updateSoundBtn();
-  if (Sound.enabled) { Sound.pop(); if (game && game.phase === 'question') Sound.startMusic(); }
+  if (Sound.enabled) { Sound.quack(); if (game && game.phase === 'question') Sound.startMusic(); }
 });
 $('#btn-full').addEventListener('click', () => {
   if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.();

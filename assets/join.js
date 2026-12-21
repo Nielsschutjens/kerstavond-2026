@@ -201,7 +201,7 @@ function render() {
   }
 }
 function renderLobby() {
-  showWait(`Je bent binnen! 🎉`, 'Kijk naar het grote scherm.', 'happy',
+  showWait(`Je bent binnen! 🎉`, '', 'happy',
     `<button class="linkish" id="other-name">Andere naam kiezen</button>`);
   $('#other-name').onclick = changeName;
 }
