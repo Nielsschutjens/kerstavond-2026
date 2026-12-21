@@ -413,7 +413,7 @@ const NICK_B = ['Kerstbal', 'Rendier', 'Sneeuwpop', 'Kalkoen', 'Oliebol', 'Elf',
 function randomNickname() { return `${pick(NICK_A)} ${pick(NICK_B)}`; }
 
 const TEXTS = {
-  goed: ['Briljant, jij nerd! 🤓', 'Kerstwonder! Helemaal goed 🎄', 'Ho ho ho, wat een held! 🎅', 'Slimmerik! Pak nog een kerstkransje 🍪', 'Jij hebt vast stiekem gegoogeld… 🕵️', 'Raak! Je brein staat op kerstverlichting 💡', 'Bam! Zo scherp als een zuurstok 🍭', 'Geniaal! De Kerstman is trots op je ⭐'],
+  goed: ['Briljant, jij nerd! 🤓', 'Kerstwonder! Helemaal goed 🎄', 'Ho ho ho, wat een held! 🎅', 'Slimmerik! Pak nog een kerstkransje 🍩', 'Jij hebt vast stiekem gegoogeld… 🕵️', 'Raak! Je brein staat op kerstverlichting 💡', 'Bam! Zo scherp als een zuurstok 🍭', 'Geniaal! De Kerstman is trots op je ⭐'],
   fout: ["Oei… dat was 'm niet 🙈", 'Nope! Zelfs het rendier wist het 🦌', 'Au. Dat deed pijn aan de kerstboom 🌲', 'Fout! Maar je ziet er wel leuk uit 😇', 'Hmm… gokken is ook een vak 🎲', 'Kerstbal! Net mis 🎄', 'Helaas pindakaas, kerstversie 🥜'],
-  telaat: ['Te laat! Was je kerstkransjes aan het eten? 🍪', 'Zzz… de tijd was op 😴', 'Te traag, slak met een kerstmuts 🐌'],
+  telaat: ['Te laat! Was je kerstkransjes aan het eten? 🍩', 'Zzz… de tijd was op 😴', 'Te traag, slak met een kerstmuts 🐌'],
 };

@@ -32,10 +32,12 @@ mountMascot($('#m-intro'), 'think');
 mountMascot($('#m-board'), 'idle');
 mountMascot($('#m-podium'), 'idle');
 $('#q-center').innerHTML = `
-  <img class="q-img" id="q-img" alt="" hidden>
+  <figure class="photo-card" id="q-photo" hidden><div class="pc-pic"><img alt=""></div><figcaption></figcaption><div class="pc-kwibus"></div></figure>
   <div class="mascot-wrap" id="q-think"><div id="m-q"></div><div class="bubble" id="b-q">Hmm… 🤔</div></div>
   <div class="chart" id="chart" hidden></div>`;
 mountMascot($('#m-q'), 'think');
+// Kwibus staat bij elke foto op de hoek van het fotokaartje
+for (const k of $$('.pc-kwibus')) mountMascot(k, 'think');
 $('.q-left').insertAdjacentHTML('beforeend', '<div id="m-r" hidden></div>');
 mountMascot($('#m-r'), 'happy');
 
@@ -262,7 +264,7 @@ function startGame() {
   game.questions = shuffle(data.vragen).map((q) => {
     const opts = shuffle([q.goed, ...q.fout]);
     if (q.afbeelding) new Image().src = q.afbeelding; // alvast laden
-    return { text: q.vraag, cat: q.categorie || '', fact: q.weetje || '', img: q.afbeelding || '', answers: opts, correct: opts.indexOf(q.goed) };
+    return { text: q.vraag, cat: q.categorie || '', fact: q.weetje || '', img: q.afbeelding || '', credit: q.fotobron || '', answers: opts, correct: opts.indexOf(q.goed) };
   });
   for (const p of playerList()) { p.score = 0; p.streak = 0; p.best = 0; p.answers = {}; }
   game.qi = -1;
@@ -387,7 +389,7 @@ function playAgain() {
 }
 
 /* ---------- lobby ---------- */
-const LOBBY_LINES = ['Wie durft er mee te doen?!', 'Ik heb er zó veel zin in 🎄', 'Wie wint de kerstquiz? 🏆', 'Ik heb stiekem al gespiekt… grapje! 🙈', 'Nog even en dan gaan we los!', 'Snel nog een kerstkransje pakken 🍪', 'Ik ben de jury én de mascotte 😎'];
+const LOBBY_LINES = ['Wie durft er mee te doen?!', 'Ik heb er zó veel zin in 🎄', 'Wie wint de kerstquiz? 🏆', 'Ik heb stiekem al gespiekt… grapje! 🙈', 'Nog even en dan gaan we los!', 'Snel nog een kerstkransje pakken 🍩', 'Ik ben de jury én de mascotte 😎'];
 function lobbySay(text) {
   const b = $('#b-lobby');
   b.textContent = text;
@@ -491,9 +493,14 @@ function renderQ() {
   scr.classList.toggle('reveal', game.phase === 'reveal');
   $('#q-num').textContent = `Vraag ${game.qi + 1} van ${game.questions.length}`;
   $('#q-text').textContent = q.text;
-  for (const el of [$('#q-img'), $('#intro-img')]) {
-    if (q.img && el.getAttribute('src') !== q.img) el.src = q.img;
-    el.hidden = !q.img;
+  for (const card of [$('#q-photo'), $('#intro-photo')]) {
+    const img = $('img', card);
+    if (q.img && img.getAttribute('src') !== q.img) img.src = q.img;
+    card.hidden = !q.img;
+    $('figcaption', card).textContent = q.credit || '';
+    card.classList.toggle('left', game.qi % 2 === 1); // Kwibus de ene keer links, de andere keer rechts
+    card.classList.toggle('contain', /\.svg$/i.test(q.img)); // vlag e.d. helemaal laten zien
+    setMood($('.pc-kwibus', card), game.phase === 'intro' ? ['shock', 'happy', 'think'][game.qi % 3] : 'think');
   }
   scr.classList.toggle('has-img', !!q.img);
 
