@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fffbf2">
+  <title>Doe mee! · De Grote Kerstavond Quiz 2026</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&family=Rubik+Doodle+Shadow&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=4">
+</head>
+<body class="player">
+  <header>
+    <div class="me" id="me-name">🎄 Kerstavond Quiz</div>
+    <div class="score" id="me-score"></div>
+  </header>
+
+  <!-- meedoen -->
+  <section class="pscreen on" id="p-join">
+    <h1 class="p-title boil">Kerstavond Quiz <span class="yr">2026</span></h1>
+    <form class="join-card doodle" id="join-form" autocomplete="off" novalidate>
+      <div id="pin-box">
+        <label for="pin-input">Game-PIN</label>
+        <input class="field pin-field" id="pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="12345" aria-label="Game-PIN">
+      </div>
+      <div class="pin-pill" id="pin-pill" hidden>
+        <span>PIN <b id="pin-show"></b> ✓</span>
+        <button type="button" class="linkish" id="pin-edit">wijzig</button>
+      </div>
+      <div>
+        <label for="name-input">Jouw naam</label>
+        <div class="name-row">
+          <input class="field" id="name-input" maxlength="24" placeholder="Typ je naam…" enterkeyhint="go" autocapitalize="words" spellcheck="false">
+          <button type="button" class="dice" id="dice" title="Gooi voor een gekke bijnaam" aria-label="Gekke bijnaam">🎲</button>
+        </div>
+        <div class="hint">Geen inspiratie? Gooi de dobbelsteen voor een gekke bijnaam!</div>
+      </div>
+      <div class="error" id="join-error" role="alert"></div>
+      <button class="btn green big" type="submit" id="join-btn">Doe mee! 🎄</button>
+    </form>
+    <div class="center-col" style="margin-top:1.2em"><div id="m-join"></div></div>
+  </section>
+
+  <!-- wachten / tussendoor -->
+  <section class="pscreen" id="p-wait">
+    <div class="center-col">
+      <div id="m-wait"></div>
+      <div class="big-msg" id="wait-title"></div>
+      <div class="sub-msg" id="wait-sub"></div>
+      <div id="wait-extra"></div>
+    </div>
+  </section>
+
+  <!-- de vier knoppen -->
+  <section class="pscreen" id="p-q">
+    <div class="p-qinfo"><span id="pq-num">Vraag 1</span><div class="p-timebar"><i id="pq-bar"></i></div></div>
+    <div class="pad" id="pad"></div>
+  </section>
+
+  <!-- resultaat -->
+  <section class="pscreen" id="p-res">
+    <div class="center-col" id="res-box"></div>
+  </section>
+
+  <div class="offline-banner" id="offline" hidden>📡 Verbinding kwijt… even geduld</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.js"></script>
+  <script src="assets/common.js?v=4"></script>
+  <script src="assets/join.js?v=4"></script>
+</body>
+</html>

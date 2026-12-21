@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffbf2">
+  <title>De Grote Kerstavond Quiz 2026</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&family=Rubik+Doodle+Shadow&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=4">
+</head>
+<body class="home">
+  <div id="garland"></div>
+  <main>
+    <h1 class="logo boil">De Grote<br>Kerstavond Quiz <span class="yr">2026</span></h1>
+    <div class="mascot-wrap"><div id="m-home"></div><div class="bubble">Hoi! Ik ben Kwibus. Doe je mee? 🎄</div></div>
+    <div class="choices">
+      <a class="btn green big" href="join.html">📱 Ik doe mee</a>
+      <a class="btn big" href="host.html">🖥️ Spel hosten</a>
+    </div>
+    <p class="tag">Host: open dit op de laptop of beamer. Spelers: scan de QR-code op het grote scherm.</p>
+  </main>
+  <script src="assets/common.js?v=4"></script>
+  <script>
+    injectDoodleDefs();
+    $('#garland').innerHTML = garlandSVG(window.innerWidth < 700 ? 4 : 8);
+    addSnow(10);
+    mountMascot($('#m-home'), 'happy');
+  </script>
+</body>
+</html>

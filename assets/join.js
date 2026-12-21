@@ -1,0 +1,342 @@
+/* =========================================================
+   Spelers (telefoon): sturen alleen hun antwoord,
+   al het andere komt van de host.
+   ========================================================= */
+'use strict';
+
+const params = new URLSearchParams(location.search);
+let pin = (params.get('pin') || '').replace(/\D/g, '').slice(0, 6);
+let me = null;           // { id, name }
+let sb = null;
+let channel = null;
+let st = null;           // laatste status van de host
+let gid = null;
+let lastSeq = -1;
+let shownKey = '';
+let hostSeen = false;
+let joinTimer = null;
+let ansRetry = null;
+let pending = null;      // { gid, q, c, acked }
+let barRAF = null;
+let wakeLock = null;
+let lastHello = 0;
+
+injectDoodleDefs();
+mountMascot($('#m-join'), 'happy');
+$('#m-join').style.width = '7em';
+mountMascot($('#m-wait'), 'idle');
+
+/* ---------- opslag ---------- */
+// trillen mag pas nadat er op de telefoon getikt is (anders geeft de browser een melding)
+const buzz = (p) => { if (navigator.userActivation?.hasBeenActive !== false) navigator.vibrate?.(p); };
+const meKey = (p) => `kerstquiz-speler-${p}`;
+function loadMe(p) { try { return JSON.parse(localStorage.getItem(meKey(p)) || 'null'); } catch (e) { return null; } }
+function saveMe() { localStorage.setItem(meKey(pin), JSON.stringify(me)); }
+function forgetMe() { localStorage.removeItem(meKey(pin)); }
+function loadPending() {
+  try { pending = JSON.parse(sessionStorage.getItem(`kerstquiz-antwoord-${pin}`) || 'null'); } catch (e) { pending = null; }
+}
+function savePending() { sessionStorage.setItem(`kerstquiz-antwoord-${pin}`, JSON.stringify(pending)); }
+
+/* ---------- schermen ---------- */
+function show(id) { $$('.pscreen').forEach((s) => s.classList.toggle('on', s.id === id)); window.scrollTo(0, 0); }
+function showWait(title, sub, mood = 'idle', extra = '') {
+  stopBar();
+  show('p-wait');
+  $('#wait-title').innerHTML = title;
+  $('#wait-sub').innerHTML = sub;
+  $('#wait-extra').innerHTML = extra;
+  setMood($('#m-wait'), mood);
+}
+function showJoin(error = '') {
+  stopBar();
+  show('p-join');
+  $('#me-name').textContent = '🎄 Kerstavond Quiz';
+  $('#me-score').textContent = '';
+  const hasPin = pin.length >= 4;
+  $('#pin-box').hidden = hasPin;
+  $('#pin-pill').hidden = !hasPin;
+  $('#pin-show').textContent = pin;
+  $('#join-error').textContent = error;
+  setTimeout(() => (hasPin ? $('#name-input') : $('#pin-input')).focus(), 250);
+}
+function setOffline(msg) {
+  const b = $('#offline');
+  b.hidden = !msg;
+  if (msg) b.textContent = msg;
+}
+
+/* ---------- formulier ---------- */
+$('#dice').addEventListener('click', () => {
+  const d = $('#dice');
+  d.classList.remove('roll'); void d.offsetWidth; d.classList.add('roll');
+  $('#name-input').value = randomNickname();
+  $('#join-error').textContent = '';
+  setMood($('#m-join'), 'cheer');
+  buzz(20);
+});
+$('#pin-edit').addEventListener('click', () => {
+  $('#pin-box').hidden = false;
+  $('#pin-pill').hidden = true;
+  $('#pin-input').value = pin;
+  $('#pin-input').focus();
+});
+$('#pin-input').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6); });
+$('#join-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const p = ($('#pin-box').hidden ? pin : $('#pin-input').value).replace(/\D/g, '');
+  if (p.length < 4) { $('#join-error').textContent = 'Vul de PIN van het grote scherm in 👀'; setMood($('#m-join'), 'shock'); return; }
+  const name = cleanName($('#name-input').value);
+  if (!name) { $('#join-error').textContent = 'Vul een naam in (of gooi de dobbelsteen 🎲)'; setMood($('#m-join'), 'shock'); return; }
+  pin = p;
+  const old = loadMe(pin);
+  me = { id: old?.id || uid(), name };
+  saveMe();
+  history.replaceState(null, '', `?pin=${pin}`);
+  connect();
+});
+
+/* ---------- verbinding ---------- */
+async function connect() {
+  loadPending();
+  showWait('Verbinden… 🦌', 'Even de rendieren voorspannen', 'think');
+  $('#me-name').textContent = me.name;
+  if (!sb) sb = makeClient();
+  if (channel) { const old = channel; channel = null; await sb.removeChannel(old); }
+  hostSeen = false; st = null; gid = null; lastSeq = -1; shownKey = '';
+  const ch = sb.channel(CONFIG.channelPrefix + pin, {
+    config: { broadcast: { self: false, ack: false }, presence: { key: me.id } },
+  });
+  channel = ch;
+  ch.on('broadcast', { event: 'state' }, ({ payload }) => onState(payload));
+  ch.on('broadcast', { event: 'ack' }, ({ payload }) => {
+    if (payload?.id === me.id && pending && payload.q === pending.q) { pending.acked = true; savePending(); clearInterval(ansRetry); }
+  });
+  ch.on('broadcast', { event: 'kick' }, ({ payload }) => { if (payload?.id === me.id) kicked(); });
+  ch.on('presence', { event: 'sync' }, onPresence);
+  ch.subscribe(async (status) => {
+    if (ch !== channel) return;
+    if (status === 'SUBSCRIBED') {
+      await ch.track({ role: 'player', id: me.id, name: me.name });
+      hello(true);
+    } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+      setOffline('📡 Verbinding kwijt… even geduld');
+    }
+  });
+  clearTimeout(joinTimer);
+  joinTimer = setTimeout(noGameYet, 7000);
+  requestWakeLock();
+}
+function hello(force = false) {
+  if (!channel || !me) return;
+  if (!force && Date.now() - lastHello < 2500) return;
+  lastHello = Date.now();
+  channel.send({ type: 'broadcast', event: 'join', payload: { id: me.id, name: me.name } });
+}
+function noGameYet() {
+  if (st) return;
+  if (hostSeen) { hello(true); joinTimer = setTimeout(noGameYet, 5000); return; }
+  if (channel) { const old = channel; channel = null; sb.removeChannel(old); }
+  forgetMe();
+  showJoin(`Geen spel gevonden met PIN ${pin} 🤔 Check de PIN op het grote scherm.`);
+  $('#pin-box').hidden = false;
+  $('#pin-pill').hidden = true;
+  $('#pin-input').value = pin;
+  if (me) $('#name-input').value = me.name;
+}
+function onPresence() {
+  if (!channel) return;
+  const metas = Object.values(channel.presenceState()).flat();
+  const hostHere = metas.some((m) => m.role === 'host');
+  if (hostHere) hostSeen = true;
+  if (st) setOffline(hostHere ? '' : '📡 De host is even weg… we wachten');
+}
+function kicked() {
+  forgetMe();
+  if (channel) { const old = channel; channel = null; sb.removeChannel(old); }
+  st = null;
+  $('#name-input').value = '';
+  showJoin('De host heeft je uit het spel gehaald. Kies een andere naam 😇');
+}
+function changeName() {
+  forgetMe();
+  if (channel) { const old = channel; channel = null; sb.removeChannel(old); }
+  st = null;
+  $('#name-input').value = '';
+  showJoin('');
+}
+
+/* ---------- status van de host ---------- */
+function myRow() { return st?.pl?.find((p) => p[0] === me.id) || null; }
+function onState(s) {
+  if (!s || !me) return;
+  clearTimeout(joinTimer);
+  if (s.gid !== gid) { gid = s.gid; lastSeq = -1; shownKey = ''; }
+  if (s.seq < lastSeq) return;
+  lastSeq = s.seq;
+  s.receivedAt = performance.now();
+  st = s;
+  hostSeen = true;
+  setOffline('');
+  if (s.phase === 'lobby' || (s.phase === 'intro' && pending && pending.q === s.qi)) { pending = null; savePending(); }
+  const mine = myRow();
+  if (!mine) hello();
+  else if (mine[1] !== me.name) { me.name = mine[1]; saveMe(); }
+  $('#me-name').textContent = mine ? mine[1] : me.name;
+  $('#me-score').textContent = mine ? `⭐ ${mine[2]}` : '';
+  render();
+}
+function render() {
+  const key = `${st.gid}|${st.phase}|${st.qi}|${st.step ?? ''}`;
+  const changed = key !== shownKey;
+  shownKey = key;
+  switch (st.phase) {
+    case 'lobby': renderLobby(); break;
+    case 'intro': if (changed) renderIntro(); break;
+    case 'question': renderQuestion(changed); break;
+    case 'reveal': if (changed) renderResult(false); break;
+    case 'board': if (changed) renderResult(true); break;
+    case 'podium': if (changed) renderPodium(); break;
+    default: break;
+  }
+}
+function renderLobby() {
+  const n = st.pl.length;
+  showWait(`Je bent binnen! 🎉`, 'Kijk naar het grote scherm.<br>We wachten tot de host op Start drukt…', 'happy',
+    `<p class="hint">${n} ${n === 1 ? 'speler' : 'spelers'} in de lobby</p><button class="linkish" id="other-name">Andere naam kiezen</button>`);
+  $('#other-name').onclick = changeName;
+}
+function renderIntro() {
+  showWait(`Vraag ${st.qi + 1} van ${st.qn}`, 'Kijk naar het grote scherm… 👀<br>De knoppen komen zo!', 'think',
+    `<p class="big-msg" style="font-size:1.3em">${pick(['Maak je klaar!', 'Vingers warm? 🖐️', 'Daar gaan we!', 'Focus! 🧠'])}</p>`);
+}
+function answeredNow() {
+  return (st.ans || []).includes(me.id) || (pending && pending.gid === st.gid && pending.q === st.qi);
+}
+function renderQuestion(changed) {
+  if (answeredNow()) {
+    if (changed || !$('#p-wait').classList.contains('on') || !$('#wait-title').dataset.answered) renderAnswered();
+    return;
+  }
+  const remain = st.rem ?? 0;
+  if (remain <= 0) { showWait('Tijd is op! ⏰', 'Wachten op de uitslag…', 'shock'); return; }
+  if (changed || !$('#p-q').classList.contains('on')) {
+    $('#pq-num').textContent = `Vraag ${st.qi + 1}/${st.qn}`;
+    $('#pad').innerHTML = ANSWERS.map((a, i) => `<button class="${a.cls}" data-c="${i}" aria-label="${a.name}">${shapeSVG(i)}</button>`).join('');
+    show('p-q');
+  }
+  startBar(st.receivedAt + remain, st.tl * 1000);
+}
+function renderAnswered() {
+  stopBar();
+  const c = pending && pending.q === st.qi ? pending.c : null;
+  showWait('Antwoord binnen! 🤞', pick(['Spannend…', 'Duimen maar!', 'Zou het goed zijn?', 'Even wachten op de rest…']), 'think',
+    c !== null ? `<div class="chosen ${ANSWERS[c].cls}">${shapeSVG(c)}</div>` : '');
+  $('#wait-title').dataset.answered = '1';
+}
+function startBar(deadline, total) {
+  stopBar();
+  const bar = $('#pq-bar');
+  const f = () => {
+    const rem = deadline - performance.now();
+    bar.style.transform = `scaleX(${Math.max(0, rem / total)})`;
+    bar.style.background = rem < 5000 ? 'var(--xred)' : 'var(--xgreen)';
+    if (rem <= 0) { stopBar(); if (st.phase === 'question' && !answeredNow()) showWait('Tijd is op! ⏰', 'Wachten op de uitslag…', 'shock'); return; }
+    barRAF = requestAnimationFrame(f);
+  };
+  f();
+}
+function stopBar() {
+  cancelAnimationFrame(barRAF);
+  barRAF = null;
+  delete $('#wait-title').dataset.answered;
+}
+$('#pad').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-c]');
+  if (b) answer(Number(b.dataset.c));
+});
+function answer(c) {
+  if (!st || st.phase !== 'question' || answeredNow()) return;
+  pending = { gid: st.gid, q: st.qi, c, acked: false };
+  savePending();
+  buzz(30);
+  const send = () => channel?.send({ type: 'broadcast', event: 'answer', payload: { id: me.id, name: me.name, q: pending.q, c: pending.c } });
+  send();
+  clearInterval(ansRetry);
+  let tries = 0;
+  ansRetry = setInterval(() => {
+    if (!pending || pending.acked || tries++ > 6 || !st || st.phase !== 'question') { clearInterval(ansRetry); return; }
+    send();
+  }, 1500);
+  renderAnswered();
+}
+function renderResult(board) {
+  stopBar();
+  const mine = myRow();
+  const r = st.res?.[me.id];
+  const total = st.pl.length;
+  const rank = mine ? mine[4] : '?';
+  const score = mine ? mine[2] : 0;
+  const streak = mine ? mine[3] : 0;
+  let cls, head, joke, mood;
+  if (!r) { cls = 'late'; head = 'Te laat! ⏰'; joke = pick(TEXTS.telaat); mood = 'sad'; }
+  else if (r[0]) { cls = 'good'; head = 'Goed! ✓'; joke = pick(TEXTS.goed); mood = 'cheer'; }
+  else { cls = 'bad'; head = 'Fout! ✗'; joke = pick(TEXTS.fout); mood = 'shock'; }
+  const leadNew = st.lead && st.lead.isNew && st.lead.id === me.id;
+  let html = `<div id="m-res"></div>`;
+  if (!board) {
+    html += `<div class="res-head ${cls}">${head}</div>`;
+    html += `<div class="res-points">+${r ? r[1] : 0} punten</div>`;
+    html += `<div class="res-joke">${joke}</div>`;
+    if (!r || !r[0]) html += `<div class="hint" style="display:flex;align-items:center;gap:.5em">Het goede antwoord was: <span class="mini-ans ${ANSWERS[st.cor].cls}">${shapeSVG(st.cor)}</span></div>`;
+  } else {
+    html += `<div class="big-msg">Je staat ${rank}e! ${rank === 1 ? '🏆' : rank <= 3 ? '🎖️' : ''}</div>`;
+    html += `<div class="sub-msg">Kijk naar de tussenstand op het grote scherm 📋</div>`;
+  }
+  html += `<div class="res-meta"><span class="chip">🏅 ${rank}e van ${total}</span><span class="chip">⭐ ${score}</span>${streak >= 2 ? `<span class="chip">🔥 ${streak} op rij!</span>` : ''}</div>`;
+  if (leadNew) html += `<div class="lead-note">👑 Jij bent de nieuwe leider!</div>`;
+  else if (board && st.lead && st.lead.id !== me.id) html += `<div class="hint">Leider: ${esc(st.lead.name)} 👑</div>`;
+  $('#res-box').innerHTML = html;
+  mountMascot($('#m-res'), board ? (leadNew ? 'cheer' : 'happy') : mood);
+  $('#m-res').style.width = 'min(7.5em, 19vh)';
+  show('p-res');
+  if (!board && r && r[0]) { buzz([40, 60, 40]); confettiBurst({ particleCount: 60, origin: { y: 0.35 } }); }
+  if (!board && r && !r[0]) buzz(200);
+  if (leadNew) setTimeout(() => confettiBurst({ particleCount: 90, origin: { y: 0.3 }, colors: ['#f7b801', '#ffd43b', '#ffffff'] }), 300);
+}
+function renderPodium() {
+  stopBar();
+  const idx = st.pl.findIndex((p) => p[0] === me.id);
+  const pos = idx + 1;
+  const n = st.pl.length;
+  const step = st.step || 0;
+  const revealed = (pos === 3 && step >= 1) || (pos === 2 && step >= 2) || (pos === 1 && step >= 3);
+  const medal = ['🥇', '🥈', '🥉'][pos - 1];
+  const score = idx >= 0 ? st.pl[idx][2] : 0;
+  if (pos >= 1 && pos <= 3 && revealed) {
+    const t = pos === 1 ? 'Jij hebt gewonnen!!! 🏆' : `Jij bent ${pos}e! Op het podium!`;
+    showWait(`${medal} ${t}`, `${score} punten. ${pos === 1 ? 'Kerstquiz-koning(in)! 👑' : 'Wat een topper! 🎄'}`, 'cheer');
+    confettiRain(pos === 1 ? 4000 : 2000);
+    buzz([60, 40, 60, 40, 120]);
+  } else if (step < 3) {
+    showWait('<span class="drum">🥁 Tromgeroffel…</span>', 'Wie staat er op het podium?<br>Kijk naar het grote scherm! 👀', 'think');
+  } else {
+    showWait(`Je bent ${pos}e van de ${n}! 🎄`, `${score} punten. ${pos <= n / 2 ? 'Netjes gedaan!' : 'Volgend jaar beter… 😉'} Fijne kerst! 🎅`, 'happy');
+  }
+}
+
+/* ---------- scherm wakker houden + terugkomen ---------- */
+async function requestWakeLock() {
+  try { if ('wakeLock' in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); } } catch (e) { /* mag mislukken */ }
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && channel && me) { hello(true); requestWakeLock(); }
+});
+
+/* ---------- start ---------- */
+(function init() {
+  if (!window.supabase) { showJoin('Kon de live-verbinding niet laden. Check je internet en herlaad 🙏'); return; }
+  const stored = pin ? loadMe(pin) : null;
+  if (stored && stored.id && stored.name) { me = stored; connect(); }
+  else showJoin('');
+})();

@@ -1,0 +1,714 @@
+/* =========================================================
+   Host-scherm: de host is de baas over de spelstatus.
+   ========================================================= */
+'use strict';
+
+const SAVE_KEY = 'kerstquiz-host';
+const INTRO_MS = 4000;
+const tabId = uid();
+
+let sb = null;
+let channel = null;
+let data = null;           // vragen.json
+let game = null;           // volledige spelstatus (alleen hier)
+let online = new Map();    // spelers die nu verbonden zijn: id -> naam
+let ticker = null;
+let phaseTimer = null;
+let stateTimer = null;
+let lastSec = null;
+let podiumToken = 0;
+let lobbyLineTimer = null;
+
+/* ---------- opbouw ---------- */
+injectDoodleDefs();
+$('#garland').innerHTML = garlandSVG();
+addSnow(12);
+mountMascot($('.mascot-start'), 'think');
+$('.mascot-start').style.width = '8em';
+mountMascot($('#m-lobby'), 'happy');
+mountMascot($('#m-intro'), 'think');
+mountMascot($('#m-board'), 'idle');
+mountMascot($('#m-podium'), 'idle');
+$('#q-center').innerHTML = `
+  <img class="q-img" id="q-img" alt="" hidden>
+  <div class="mascot-wrap" id="q-think"><div id="m-q"></div><div class="bubble" id="b-q">Hmm… 🤔</div></div>
+  <div class="chart" id="chart" hidden></div>`;
+mountMascot($('#m-q'), 'think');
+$('.q-left').insertAdjacentHTML('beforeend', '<div id="m-r" hidden></div>');
+mountMascot($('#m-r'), 'happy');
+
+/* ---------- hulpjes ---------- */
+function show(id) {
+  $$('.screen').forEach((s) => s.classList.toggle('on', s.id === id));
+}
+function save() {
+  if (!game) return;
+  game.updatedAt = Date.now();
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(game)); } catch (e) { /* vol? jammer */ }
+}
+function loadSaved() {
+  try { return JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) { return null; }
+}
+function playerList() {
+  return Object.values(game.players);
+}
+function ranking() {
+  const list = playerList().slice().sort((a, b) => b.score - a.score || a.joinedAt - b.joinedAt);
+  list.forEach((p, i) => { p.rank = (i > 0 && list[i - 1].score === p.score) ? list[i - 1].rank : i + 1; });
+  return list;
+}
+function clearTimers() {
+  clearInterval(ticker); ticker = null;
+  clearTimeout(phaseTimer); phaseTimer = null;
+}
+function setStartMsg(title, msg, buttons = '') {
+  show('s-start');
+  $('#start-card').innerHTML = `<h2>${title}</h2><p>${msg}</p>${buttons}`;
+}
+
+/* ---------- realtime ---------- */
+function sendState(now = false) {
+  if (!channel || !game) return;
+  clearTimeout(stateTimer);
+  const go = () => {
+    game.seq = (game.seq || 0) + 1;
+    channel.send({ type: 'broadcast', event: 'state', payload: publicState() });
+  };
+  if (now) go(); else stateTimer = setTimeout(go, 150);
+}
+function publicState() {
+  const ranked = ranking();
+  const s = {
+    gid: game.id, seq: game.seq, phase: game.phase, qi: game.qi,
+    qn: game.questions.length || game.count, tl: game.timeLimit,
+    pl: ranked.map((p) => [p.id, p.name, p.score, p.streak, p.rank]),
+  };
+  const now = Date.now();
+  if (game.phase === 'intro') s.rem = Math.max(0, game.introEndsAt - now);
+  if (game.phase === 'question') {
+    s.rem = Math.max(0, game.qDeadline - now);
+    s.ans = playerList().filter((p) => p.answers[game.qi]).map((p) => p.id);
+  }
+  if (game.phase === 'reveal' || game.phase === 'board') {
+    s.cor = game.questions[game.qi].correct;
+    s.res = {};
+    for (const p of playerList()) {
+      const a = p.answers[game.qi];
+      if (a) s.res[p.id] = [a.ok ? 1 : 0, a.pts, a.c];
+    }
+    const L = game.leaderId && game.players[game.leaderId];
+    s.lead = L ? { id: L.id, name: L.name, isNew: !!game.leaderChanged } : null;
+    s.last = game.qi >= game.questions.length - 1;
+  }
+  if (game.phase === 'podium') s.step = game.podiumStep;
+  return s;
+}
+function connect(pin, checkCollision) {
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = (v) => { if (!done) { done = true; resolve(v); } };
+    setTimeout(() => finish(null), 12000);
+    online = new Map();
+    const ch = sb.channel(CONFIG.channelPrefix + pin, {
+      config: { broadcast: { self: false, ack: false }, presence: { key: 'host-' + tabId } },
+    });
+    channel = ch;
+    ch.on('presence', { event: 'sync' }, onPresence);
+    ch.on('broadcast', { event: 'join' }, ({ payload }) => onJoin(payload || {}));
+    ch.on('broadcast', { event: 'hello' }, () => sendState());
+    ch.on('broadcast', { event: 'answer' }, ({ payload }) => onAnswer(payload || {}));
+    ch.subscribe(async (status) => {
+      if (status === 'SUBSCRIBED') {
+        if (!done && checkCollision) {
+          await sleep(1300);
+          const other = Object.values(ch.presenceState()).flat().some((m) => m.role === 'host' && m.gid !== game.id);
+          if (other) { channel = null; await sb.removeChannel(ch); finish(false); return; }
+        }
+        await ch.track({ role: 'host', gid: game.id });
+        finish(true);
+        sendState(true); // iedereen (opnieuw) bijpraten
+      }
+    });
+  });
+}
+function onPresence() {
+  if (!channel || !game) return;
+  const now = new Map();
+  for (const metas of Object.values(channel.presenceState())) {
+    for (const m of metas) {
+      if (m.role === 'player' && m.id && !game.kicked[m.id]) {
+        now.set(m.id, m.name);
+        if (!game.players[m.id] && m.name) { addPlayer(m.id, m.name); sendState(); }
+      }
+    }
+  }
+  online = now;
+  renderPlayers();
+  updateChips();
+  if (game.phase === 'question') checkAllAnswered();
+}
+function addPlayer(id, rawName) {
+  if (game.kicked[id]) return null;
+  let name = cleanName(rawName) || randomNickname();
+  const taken = new Set(playerList().filter((p) => p.id !== id).map((p) => p.name.toLowerCase()));
+  if (taken.has(name.toLowerCase())) {
+    let n = 2;
+    while (taken.has(`${name} ${n}`.toLowerCase())) n++;
+    name = `${name} ${n}`;
+  }
+  const existing = game.players[id];
+  if (existing) { existing.name = name; return existing; }
+  const p = { id, name, score: 0, streak: 0, best: 0, answers: {}, joinedAt: Date.now() };
+  game.players[id] = p;
+  Sound.pop();
+  if (game.phase === 'lobby') {
+    setMood($('#m-lobby'), 'cheer');
+    lobbySay(`Welkom, ${name}! 👋`);
+  }
+  save();
+  return p;
+}
+function onJoin({ id, name }) {
+  if (!id) return;
+  if (game.kicked[id]) { channel.send({ type: 'broadcast', event: 'kick', payload: { id } }); return; }
+  addPlayer(id, name);
+  renderPlayers();
+  updateChips();
+  sendState();
+}
+function onAnswer({ id, name, q, c }) {
+  if (!id || game.phase !== 'question' || q !== game.qi) return;
+  let p = game.players[id];
+  if (!p) { p = addPlayer(id, name); if (!p) return; }
+  const ack = () => channel.send({ type: 'broadcast', event: 'ack', payload: { id, q } });
+  if (p.answers[q]) { ack(); return; }
+  c = Number(c);
+  if (!(c >= 0 && c <= 3)) return;
+  const limit = game.timeLimit * 1000;
+  const elapsed = Math.max(0, Date.now() - game.qStart);
+  if (elapsed > limit + 1500) return;
+  const ok = c === game.questions[q].correct;
+  const pts = ok ? Math.round(1000 * (1 - 0.5 * Math.min(elapsed, limit) / limit)) : 0;
+  p.answers[q] = { c, ok, pts, ms: elapsed };
+  ack();
+  Sound.click();
+  $('#ans-count').textContent = playerList().filter((x) => x.answers[q]).length;
+  save();
+  checkAllAnswered();
+}
+function checkAllAnswered() {
+  const ids = [...online.keys()].filter((id) => game.players[id]);
+  if (ids.length === 0) return;
+  if (ids.every((id) => game.players[id].answers[game.qi])) {
+    clearTimeout(phaseTimer);
+    phaseTimer = setTimeout(endQuestion, 700);
+  }
+}
+
+/* ---------- spelverloop ---------- */
+async function newGame() {
+  clearTimers();
+  podiumToken++;
+  Sound.stopMusic();
+  if (channel) { const old = channel; channel = null; await sb.removeChannel(old); }
+  game = {
+    id: uid(), pin: null, createdAt: Date.now(), title: data.titel || 'Kerstavond Quiz',
+    timeLimit: Number(data.tijdPerVraag) || 20, count: data.vragen.length,
+    phase: 'lobby', questions: [], qi: -1, players: {}, kicked: {},
+    leaderId: null, leaderChanged: false, prevRanks: {}, podiumStep: 0, seq: 0,
+  };
+  setStartMsg('Even de kerstlampjes aanzetten…', 'Een spel aanmaken ✨');
+  for (let attempt = 0; attempt < 6; attempt++) {
+    const pin = String(10000 + Math.floor(Math.random() * 90000));
+    game.pin = pin;
+    const ok = await connect(pin, true);
+    if (ok === true) { save(); showLobby(); return; }
+    if (ok === null) break;
+  }
+  setStartMsg('Oeps, geen verbinding 😬', 'Kon geen verbinding maken met de live-server. Check je internet en probeer het opnieuw.',
+    '<button class="btn" onclick="location.reload()">Opnieuw proberen</button>');
+}
+async function resumeGame(saved) {
+  game = saved;
+  game.kicked = game.kicked || {};
+  setStartMsg('Welkom terug! 🎄', `Spel ${game.pin} wordt hervat…`);
+  const ok = await connect(game.pin, false);
+  if (!ok) {
+    setStartMsg('Oeps, geen verbinding 😬', 'Kon geen verbinding maken met de live-server.', '<button class="btn" onclick="location.reload()">Opnieuw proberen</button>');
+    return;
+  }
+  switch (game.phase) {
+    case 'intro': startAnswering(); break;
+    case 'question':
+      if (Date.now() < game.qDeadline) { renderQ(); Sound.startMusic(); runTimer(); } else endQuestion();
+      break;
+    case 'reveal': renderQ(); break;
+    case 'board': renderBoard(false); break;
+    case 'podium': game.podiumStep = 3; renderPodium(true); break;
+    default: showLobby();
+  }
+  sendState(true);
+}
+function startGame() {
+  if (game.phase !== 'lobby' || playerList().length === 0) return;
+  Sound.unlock();
+  const n = Number($('#qcount').value) || data.vragen.length;
+  game.questions = shuffle(data.vragen).slice(0, n).map((q) => {
+    const opts = shuffle([q.goed, ...q.fout]);
+    if (q.afbeelding) new Image().src = q.afbeelding; // alvast laden
+    return { text: q.vraag, cat: q.categorie || '', fact: q.weetje || '', img: q.afbeelding || '', answers: opts, correct: opts.indexOf(q.goed) };
+  });
+  for (const p of playerList()) { p.score = 0; p.streak = 0; p.best = 0; p.answers = {}; }
+  game.qi = -1;
+  game.leaderId = null;
+  game.boardSnap = { leaderId: null, players: {} }; // stand bij de vorige tussenstand
+  game.boardPrev = null;
+  clearInterval(lobbyLineTimer);
+  Sound.sleigh();
+  nextQuestion();
+}
+function nextQuestion() {
+  clearTimers();
+  game.qi++;
+  if (game.qi >= game.questions.length) { startPodium(); return; }
+  game.phase = 'intro';
+  game.leaderChanged = false;
+  game.introEndsAt = Date.now() + INTRO_MS;
+  save();
+  sendState(true);
+  renderQ();
+  Sound.whoosh();
+  phaseTimer = setTimeout(startAnswering, INTRO_MS);
+}
+function startAnswering() {
+  clearTimers();
+  game.phase = 'question';
+  game.qStart = Date.now();
+  game.qDeadline = game.qStart + game.timeLimit * 1000;
+  save();
+  sendState(true);
+  renderQ();
+  Sound.startMusic();
+  runTimer();
+}
+function runTimer() {
+  lastSec = null;
+  const limit = game.timeLimit * 1000;
+  const tick = () => {
+    const rem = Math.max(0, game.qDeadline - Date.now());
+    const sec = Math.ceil(rem / 1000);
+    $('#timer-num').textContent = sec;
+    $('#timer-fg').style.strokeDashoffset = String(100 * (1 - rem / limit));
+    $('#timer').classList.toggle('urgent', sec <= 5);
+    if (sec !== lastSec) {
+      if (lastSec !== null && sec <= 5 && sec > 0) Sound.tick(sec <= 3);
+      lastSec = sec;
+    }
+    if (rem <= 0) endQuestion();
+  };
+  tick();
+  ticker = setInterval(tick, 100);
+}
+function endQuestion() {
+  if (game.phase !== 'question') return;
+  clearTimers();
+  Sound.stopMusic();
+  const before = {};
+  ranking().forEach((p) => { before[p.id] = p.rank; });
+  game.prevRanks = before;
+  for (const p of playerList()) {
+    const a = p.answers[game.qi];
+    if (a && a.ok) { p.score += a.pts; p.streak += 1; p.best = Math.max(p.best, p.streak); } else p.streak = 0;
+  }
+  const after = ranking();
+  const top = after[0];
+  const old = game.leaderId ? game.players[game.leaderId] : null;
+  if (top && top.score > 0 && top.id !== game.leaderId && (!old || old.score < top.score)) {
+    game.leaderId = top.id;
+    game.leaderChanged = true;
+  } else {
+    game.leaderChanged = false;
+  }
+  game.phase = 'reveal';
+  save();
+  sendState(true);
+  renderQ();
+}
+/* Tussenstand alleen op een paar vaste momenten (voor de spanning):
+   3x bij 12+ vragen, 2x bij 6-11 vragen, anders 1x. Na de laatste vraag volgt het podium. */
+function boardMoments(n) {
+  const count = n >= 12 ? 3 : n >= 6 ? 2 : 1;
+  const set = new Set();
+  for (let k = 1; k <= count; k++) set.add(Math.round((n * k) / (count + 1)) - 1);
+  set.delete(n - 1);
+  return set;
+}
+function boardAfter(qi) { return boardMoments(game.questions.length).has(qi); }
+function showBoard() {
+  const snap = { leaderId: game.leaderId, players: {} };
+  ranking().forEach((p) => { snap.players[p.id] = { score: p.score, rank: p.rank }; });
+  game.boardPrev = game.boardSnap || { leaderId: null, players: {} };
+  game.boardSnap = snap;
+  game.phase = 'board';
+  save();
+  sendState(true);
+  renderBoard(true);
+}
+function next() {
+  Sound.unlock();
+  if (!game) return;
+  switch (game.phase) {
+    case 'lobby': startGame(); break;
+    case 'question': endQuestion(); break;
+    case 'reveal':
+      if (game.qi >= game.questions.length - 1) startPodium();
+      else if (boardAfter(game.qi)) showBoard();
+      else nextQuestion();
+      break;
+    case 'board': nextQuestion(); break;
+    default: break;
+  }
+}
+function playAgain() {
+  podiumToken++;
+  clearTimers();
+  Sound.stopMusic();
+  for (const p of playerList()) { p.score = 0; p.streak = 0; p.best = 0; p.answers = {}; }
+  Object.assign(game, { phase: 'lobby', questions: [], qi: -1, leaderId: null, leaderChanged: false, podiumStep: 0 });
+  save();
+  sendState(true);
+  showLobby();
+}
+
+/* ---------- lobby ---------- */
+const LOBBY_LINES = ['Wie durft er mee te doen?!', 'Scan die QR-code! 📱', 'Ik heb er zó veel zin in 🎄', 'Pak een oliebol en doe mee!', 'Bedenk een gekke bijnaam 🎲', 'Wie wordt de kerstquiz-koning? 👑'];
+function lobbySay(text) {
+  const b = $('#b-lobby');
+  b.textContent = text;
+  b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+}
+function showLobby() {
+  show('s-lobby');
+  const url = new URL('join.html?pin=' + game.pin, location.href);
+  $('#join-url').textContent = url.host + url.pathname.replace(/\/join\.html$/, '/join.html');
+  $('#pin').textContent = game.pin;
+  const qr = qrcode(0, 'M');
+  qr.addData(url.href);
+  qr.make();
+  $('#qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true, alt: 'QR-code om mee te doen' });
+  const total = data.vragen.length;
+  const opts = [10, 15, 20].filter((n) => n < total);
+  $('#qcount').innerHTML = opts.map((n) => `<option value="${n}">${n}</option>`).join('') + `<option value="${total}" selected>Alle ${total}</option>`;
+  setMood($('#m-lobby'), 'happy');
+  clearInterval(lobbyLineTimer);
+  lobbyLineTimer = setInterval(() => { if (game.phase === 'lobby') lobbySay(pick(LOBBY_LINES)); }, 7000);
+  renderPlayers();
+  updateChips();
+}
+function renderPlayers() {
+  if (!game || game.phase !== 'lobby') return;
+  const list = playerList().sort((a, b) => a.joinedAt - b.joinedAt);
+  const box = $('#players');
+  const have = new Set($$('.player-bubble', box).map((el) => el.dataset.id));
+  const want = new Set(list.map((p) => p.id));
+  $$('.player-bubble', box).forEach((el) => { if (!want.has(el.dataset.id)) el.remove(); });
+  for (const p of list) {
+    let el = box.querySelector(`[data-id="${p.id}"]`);
+    if (!have.has(p.id)) {
+      el = document.createElement('div');
+      el.className = 'player-bubble';
+      el.dataset.id = p.id;
+      el.title = 'Klik om eruit te zetten';
+      box.appendChild(el);
+    }
+    el.textContent = p.name;
+    el.classList.toggle('off', !online.has(p.id));
+  }
+  $('.empty-hint', box)?.remove();
+  if (!list.length) box.insertAdjacentHTML('beforeend', '<div class="empty-hint">Nog niemand… scan de QR-code om mee te doen! 👀</div>');
+  $('#pcount').textContent = list.length;
+  $('#btn-start').disabled = list.length === 0;
+}
+function kick(id) {
+  const p = game.players[id];
+  if (!p || !confirm(`${p.name} uit het spel zetten?`)) return;
+  game.kicked[id] = true;
+  delete game.players[id];
+  channel.send({ type: 'broadcast', event: 'kick', payload: { id } });
+  save();
+  renderPlayers();
+  updateChips();
+  sendState();
+}
+function updateChips() {
+  if (!game) return;
+  const inGame = game.phase !== 'lobby';
+  $('#pin-chip').hidden = !inGame || !game.pin;
+  $('#pin-small').textContent = game.pin || '';
+  $('#pc-chip').hidden = !inGame;
+  $('#pc-small').textContent = `${[...online.keys()].filter((id) => game.players[id]).length}/${playerList().length}`;
+}
+
+/* ---------- vraag + uitslag ---------- */
+function renderQ() {
+  const q = game.questions[game.qi];
+  const scr = $('#s-q');
+  show('s-q');
+  updateChips();
+  scr.classList.toggle('intro', game.phase === 'intro');
+  scr.classList.toggle('reveal', game.phase === 'reveal');
+  $('#q-cat').textContent = q.cat || 'Vraag';
+  $('#q-num').textContent = `Vraag ${game.qi + 1} van ${game.questions.length}`;
+  $('#q-text').textContent = q.text;
+  for (const el of [$('#q-img'), $('#intro-img')]) {
+    if (q.img && el.getAttribute('src') !== q.img) el.src = q.img;
+    el.hidden = !q.img;
+  }
+  scr.classList.toggle('has-img', !!q.img);
+
+  if (game.phase === 'intro') {
+    $('#m-intro').hidden = !!q.img;
+    setMood($('#m-intro'), 'think');
+    const bar = $('#intro-bar');
+    bar.classList.remove('run');
+    bar.style.setProperty('--d', `${Math.max(0, game.introEndsAt - Date.now())}ms`);
+    void bar.offsetWidth;
+    requestAnimationFrame(() => bar.classList.add('run'));
+    return;
+  }
+
+  const reveal = game.phase === 'reveal';
+  $('#answers').innerHTML = q.answers.map((t, i) => {
+    const cls = reveal ? (i === q.correct ? 'correct' : 'dim') : '';
+    return `<div class="ans a${i} ${cls}" style="${reveal ? 'animation:none' : ''}">${shapeSVG(i)}<span>${esc(t)}</span>${reveal && i === q.correct ? '<span class="stamp">✓</span>' : ''}</div>`;
+  }).join('');
+  $('#timer').hidden = reveal;
+  $('#m-r').hidden = !reveal;
+  $('#q-think').hidden = reveal || !!q.img;
+  $('#chart').hidden = !reveal;
+  $('#q-foot').hidden = !reveal;
+
+  if (!reveal) {
+    setMood($('#m-q'), 'think');
+    $('#b-q').textContent = pick(['Hmm… 🤔', 'Denk goed na!', 'Tik tak, tik tak…', 'Ik weet het! …denk ik', 'Niet spieken hè 👀']);
+    $('#q-right').innerHTML = `<b id="ans-count">${playerList().filter((p) => p.answers[game.qi]).length}</b><span>antwoorden</span>`;
+    return;
+  }
+
+  // uitslag
+  const counts = [0, 0, 0, 0];
+  let correct = 0;
+  const players = playerList();
+  for (const p of players) {
+    const a = p.answers[game.qi];
+    if (a) { counts[a.c]++; if (a.ok) correct++; }
+  }
+  const max = Math.max(1, ...counts);
+  $('#chart').innerHTML = counts.map((n, i) => `
+    <div class="bar a${i} ${i === q.correct ? 'correct' : 'dim'}">
+      <div class="cnt">${n}</div><div class="col" data-h="${Math.round((n / max) * 100)}"></div>
+      <div class="foot">${shapeSVG(i)}</div>
+    </div>`).join('');
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    $$('#chart .col').forEach((c) => { c.style.height = `calc(${c.dataset.h}% - 2.6em)`; });
+  }));
+  const total = players.length;
+  const ratio = total ? correct / total : 0;
+  let mood, comment;
+  if (!total) { mood = 'idle'; comment = ''; }
+  else if (ratio >= 0.75) { mood = 'cheer'; comment = pick(['Wauw, wat een slimmeriken! 🤓', 'Kerstgenieën, allemaal! 🎓', 'Te makkelijk zeker? 😎']); }
+  else if (ratio >= 0.4) { mood = 'happy'; comment = pick(['Netjes hoor! 👏', 'Niet slecht, niet slecht…', 'Prima gedaan, elfjes! 🧝']); }
+  else if (correct > 0) { mood = 'shock'; comment = pick(['Oei, lastige! 😬', 'Pfoe, die was pittig!', 'Slechts een paar bollebozen…']); }
+  else { mood = 'sad'; comment = pick(['Niemand?! 🙈', 'Echt níemand? Ik schaam me…', 'Oké, die was te moeilijk 😅']); }
+  setMood($('#m-r'), mood);
+  const streaks = players.filter((p) => p.streak >= 3).sort((a, b) => b.streak - a.streak).slice(0, 2);
+  $('#q-right').innerHTML = `<div class="result-line"><big>${correct}/${total}</big>goed! <div style="font-size:.75em">${comment}</div></div>` +
+    (streaks.length ? `<div class="streaks">${streaks.map((p) => `🔥 ${esc(p.name)}: ${p.streak} op rij!`).join('<br>')}</div>` : '');
+  $('#weetje').innerHTML = q.fact ? `<b>Wist je dat?</b> ${esc(q.fact)}` : '<b>Op naar de volgende!</b>';
+  const last = game.qi >= game.questions.length - 1;
+  $('#btn-next').textContent = last ? 'Naar het podium 🥁' : boardAfter(game.qi) ? 'Tussenstand 📋 ➜' : `Vraag ${game.qi + 2} ➜`;
+  if (correct > 0) Sound.reveal(); else Sound.sad();
+}
+
+/* ---------- tussenstand ---------- */
+function renderBoard(animate) {
+  show('s-board');
+  updateChips();
+  const ranked = ranking();
+  const top = ranked.slice(0, 5);
+  const prevB = game.boardPrev || { leaderId: null, players: {} };
+  $('#board-title').textContent = `Tussenstand na ${game.qi + 1} vragen 📋`;
+  $('#board').innerHTML = top.map((p) => {
+    // punten en plekken sinds de vorige tussenstand
+    const was = prevB.players[p.id];
+    const from = was ? was.score : 0;
+    const mv = was && was.rank && from > 0 ? (was.rank > p.rank ? '<span class="mv up">▲</span>' : was.rank < p.rank ? '<span class="mv down">▼</span>' : '') : '';
+    const gain = p.score > from ? `<span class="gain">+${p.score - from}</span>` : '';
+    const crown = p.id === game.leaderId ? '<span class="crown">👑</span> ' : '';
+    const fire = p.streak >= 2 ? `<span class="fire">🔥${p.streak}</span>` : '<span></span>';
+    return `<li><span class="rk">${p.rank}</span><span class="nm">${crown}${esc(p.name)} ${mv}</span>${fire}<span class="scw">${gain}<span class="sc" data-to="${p.score}" data-from="${from}">${p.score}</span></span></li>`;
+  }).join('') || '<li><span class="rk">?</span><span class="nm">Nog niemand…</span><span></span><span></span></li>';
+  // punten optellen
+  if (animate) {
+    const t0 = performance.now();
+    const els = $$('#board .sc');
+    const step = (t) => {
+      const k = Math.min(1, (t - t0 - 600) / 900);
+      els.forEach((el) => {
+        const from = +el.dataset.from, to = +el.dataset.to;
+        el.textContent = Math.round(from + (to - from) * Math.max(0, k));
+      });
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  const L = game.leaderId && game.players[game.leaderId];
+  if (L && game.leaderId !== prevB.leaderId) { // nieuwe leider sinds de vorige tussenstand
+    setMood($('#m-board'), 'shock');
+    $('#b-board').textContent = `${L.name} pakt de koppositie! 👑`;
+    if (animate) {
+      setTimeout(() => {
+        $('#crown-name').textContent = L.name;
+        const c = $('#crown');
+        c.classList.remove('on'); void c.offsetWidth; c.classList.add('on');
+        Sound.leader();
+        confettiBurst({ particleCount: 70, origin: { y: 0.45 } });
+      }, 900);
+    }
+  } else {
+    setMood($('#m-board'), 'happy');
+    $('#b-board').textContent = pick(['Spannend hè?!', 'Alles kan nog! 🎄', 'Wie haalt er in?', 'Blijf scherp! 🍭']);
+  }
+  $('#btn-next2').textContent = `Vraag ${game.qi + 2} ➜`;
+}
+
+/* ---------- podium met tromgeroffel ---------- */
+function startPodium() {
+  clearTimers();
+  Sound.stopMusic();
+  game.phase = 'podium';
+  game.podiumStep = 0;
+  save();
+  sendState(true);
+  renderPodium(false);
+  runPodium();
+}
+function renderPodium(final) {
+  show('s-podium');
+  updateChips();
+  const r = ranking();
+  const places = { p1: r[0], p2: r[1], p3: r[2] };
+  for (const [cls, p] of Object.entries(places)) {
+    const el = $(`.place.${cls}`);
+    el.querySelector('.pname').textContent = p ? p.name : '—';
+    el.querySelector('.pscore').textContent = p ? `${p.score} punten` : '';
+    el.classList.toggle('shown', final || (cls === 'p3' && game.podiumStep >= 1) || (cls === 'p2' && game.podiumStep >= 2) || (cls === 'p1' && game.podiumStep >= 3));
+  }
+  if (final) {
+    $('#podium-title').textContent = r[0] ? `🎉 ${r[0].name} wint de Kerstavond Quiz! 🎉` : 'Klaar! 🎉';
+    setMood($('#m-podium'), 'cheer');
+    $('#rest').innerHTML = r.slice(3, 10).map((p) => `${p.rank}. ${esc(p.name)} (${p.score})`).join(' · ');
+    $('#btn-new').hidden = false;
+  } else {
+    $('#podium-title').textContent = '🥁 Tromgeroffel…';
+    setMood($('#m-podium'), 'think');
+    $('#rest').textContent = '';
+    $('#btn-new').hidden = true;
+  }
+}
+async function runPodium() {
+  const token = ++podiumToken;
+  const alive = () => token === podiumToken && game.phase === 'podium';
+  const r = ranking();
+  const steps = [
+    { step: 1, cls: 'p3', title: '🥁 Op de derde plaats…', roll: 2.2 },
+    { step: 2, cls: 'p2', title: '🥁 Op de tweede plaats…', roll: 2.6 },
+    { step: 3, cls: 'p1', title: '🥁🥁🥁 En de winnaar van de Kerstavond Quiz is…', roll: 3.6 },
+  ];
+  await sleep(900);
+  for (const s of steps) {
+    if (!alive()) return;
+    $('#podium-title').innerHTML = `<span class="drum">${s.title}</span>`;
+    setMood($('#m-podium'), s.step === 3 ? 'shock' : 'think');
+    Sound.drumroll(s.roll);
+    await sleep(s.roll * 1000 + 150);
+    if (!alive()) return;
+    game.podiumStep = s.step;
+    save();
+    sendState(true);
+    $(`.place.${s.cls}`).classList.add('shown');
+    const p = r[s.step === 1 ? 2 : s.step === 2 ? 1 : 0];
+    if (s.step < 3) {
+      Sound.crash();
+      $('#podium-title').textContent = p ? `${s.step === 1 ? '🥉' : '🥈'} ${p.name}!` : '…niemand! 🤷';
+      setMood($('#m-podium'), 'happy');
+      if (p) confettiBurst({ particleCount: 60, spread: 70, origin: { x: s.step === 1 ? 0.7 : 0.3, y: 0.6 } });
+      await sleep(2600);
+    } else {
+      Sound.crash();
+      Sound.fanfare();
+      confettiBurst({ particleCount: 200, spread: 120, origin: { y: 0.5 } });
+      confettiRain(5000);
+      renderPodium(true);
+    }
+  }
+}
+
+/* ---------- knoppen & toetsen ---------- */
+function updateSoundBtn() { $('#btn-sound').textContent = Sound.enabled ? '🔊' : '🔇'; }
+$('#btn-sound').addEventListener('click', () => {
+  Sound.unlock();
+  Sound.setEnabled(!Sound.enabled);
+  updateSoundBtn();
+  if (Sound.enabled) { Sound.pop(); if (game && game.phase === 'question') Sound.startMusic(); }
+});
+$('#btn-full').addEventListener('click', () => {
+  if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.();
+});
+$('#btn-start').addEventListener('click', next);
+$('#btn-next').addEventListener('click', next);
+$('#btn-next2').addEventListener('click', next);
+$('#btn-new').addEventListener('click', playAgain);
+$('#players').addEventListener('click', (e) => {
+  const el = e.target.closest('.player-bubble');
+  if (el) kick(el.dataset.id);
+});
+document.addEventListener('pointerdown', () => Sound.unlock(), { once: false });
+document.addEventListener('keydown', (e) => {
+  Sound.unlock();
+  if (e.target.closest('button, select, input')) return;
+  if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); next(); }
+});
+updateSoundBtn();
+
+/* ---------- start ---------- */
+(async function init() {
+  try {
+    const res = await fetch('vragen.json', { cache: 'no-store' });
+    data = await res.json();
+    if (!Array.isArray(data.vragen) || !data.vragen.length) throw new Error('geen vragen');
+  } catch (e) {
+    setStartMsg('Oeps, de vragen zijn zoek 🙈', 'vragen.json kon niet worden gelezen. Klopt de opmaak (komma\'s, aanhalingstekens)?');
+    return;
+  }
+  if (!window.supabase || !window.qrcode) {
+    setStartMsg('Oeps 😬', 'Een benodigde library kon niet worden geladen. Check je internetverbinding en herlaad.');
+    return;
+  }
+  sb = makeClient();
+  const saved = loadSaved();
+  const age = saved ? Date.now() - (saved.updatedAt || 0) : Infinity;
+  const running = saved && saved.pin && ['intro', 'question', 'reveal', 'board'].includes(saved.phase) && age < 8 * 3600e3;
+  if (running) {
+    const n = Object.keys(saved.players || {}).length;
+    setStartMsg('Er loopt nog een spel! 🎄',
+      `PIN <b>${saved.pin}</b> · vraag ${saved.qi + 1} van ${saved.questions.length} · ${n} spelers`,
+      `<div style="display:flex;gap:1em;justify-content:center;margin-top:1em"><button class="btn green" id="btn-resume">Verder spelen</button><button class="btn white" id="btn-fresh">Nieuw spel</button></div>`);
+    $('#btn-resume').onclick = () => { Sound.unlock(); resumeGame(saved); };
+    $('#btn-fresh').onclick = () => { Sound.unlock(); localStorage.removeItem(SAVE_KEY); newGame(); };
+  } else if (saved && saved.pin && saved.phase === 'lobby' && age < 3 * 3600e3) {
+    resumeGame(saved); // herladen in de lobby: zelfde PIN, spelers blijven
+  } else {
+    newGame();
+  }
+})();
