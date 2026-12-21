@@ -149,14 +149,18 @@ function onPresence() {
   updateChips();
   if (game.phase === 'question') checkAllAnswered();
 }
+function nameTaken(name, id) {
+  const n = name.toLowerCase();
+  return playerList().some((p) => p.id !== id && p.name.toLowerCase() === n);
+}
 function addPlayer(id, rawName) {
   if (game.kicked[id]) return null;
-  let name = cleanName(rawName) || randomNickname();
-  const taken = new Set(playerList().filter((p) => p.id !== id).map((p) => p.name.toLowerCase()));
-  if (taken.has(name.toLowerCase())) {
-    let n = 2;
-    while (taken.has(`${name} ${n}`.toLowerCase())) n++;
-    name = `${name} ${n}`;
+  let name = cleanName(rawName);
+  if (!name) { let tries = 0; do { name = randomNickname(); } while (nameTaken(name, id) && ++tries < 50); }
+  if (nameTaken(name, id)) {
+    // elke naam maar één keer: de telefoon vraagt dan om een andere naam
+    channel?.send({ type: 'broadcast', event: 'taken', payload: { id, name } });
+    return null;
   }
   const existing = game.players[id];
   if (existing) { existing.name = name; return existing; }
@@ -470,8 +474,6 @@ function kick(id) {
 function updateChips() {
   if (!game) return;
   const inGame = game.phase !== 'lobby';
-  $('#pin-chip').hidden = !inGame || !game.pin;
-  $('#pin-small').textContent = game.pin || '';
   $('#pc-chip').hidden = !inGame;
   $('#pc-small').textContent = `${[...online.keys()].filter((id) => game.players[id]).length}/${playerList().length}`;
 }
@@ -484,7 +486,6 @@ function renderQ() {
   updateChips();
   scr.classList.toggle('intro', game.phase === 'intro');
   scr.classList.toggle('reveal', game.phase === 'reveal');
-  $('#q-cat').textContent = q.cat || 'Vraag';
   $('#q-num').textContent = `Vraag ${game.qi + 1} van ${game.questions.length}`;
   $('#q-text').textContent = q.text;
   for (const el of [$('#q-img'), $('#intro-img')]) {

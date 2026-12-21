@@ -153,12 +153,10 @@ body.host {
   display: flex; flex-direction: column;
 }
 .host .topbar {
-  position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 1em;
+  position: relative; z-index: 5; display: flex; align-items: center; justify-content: flex-end; gap: 1em;
   padding: 0 1.2em 0 calc(var(--marginx) + .8em); height: 2.6em; margin-top: -.2em;
 }
-.host .topbar .mini-logo { font-family: var(--title); font-size: 1.15em; opacity: .85; }
 .host .topbar .right { display: flex; gap: .6em; align-items: center; }
-.host .topbar .pinchip b { letter-spacing: .08em; }
 .host main { position: relative; flex: 1; min-height: 0; z-index: 1; }
 .screen { position: absolute; inset: 0; display: none; padding: .4em 2em 1.2em calc(var(--marginx) + 1.4em); }
 .screen.on { display: flex; flex-direction: column; animation: screen-in .35s ease-out; }
@@ -210,7 +208,7 @@ body.host {
 .lobby-foot .bubble::before { left: auto; right: -12px; border-left: none; border-bottom: none; border-right: 3px solid var(--ink); border-top: 3px solid var(--ink); }
 
 /* vraagscherm */
-.q-head { display: flex; align-items: center; justify-content: space-between; gap: 1em; }
+.q-head { display: flex; align-items: center; justify-content: flex-start; gap: 1em; }
 .q-num { font-family: var(--title); font-size: 1.4em; }
 .q-card {
   margin-top: .5em; padding: .55em 1em .6em; text-align: center; font-family: var(--title);
@@ -399,6 +397,7 @@ body.player {
 .pin-field { letter-spacing: .25em; text-align: center; font-size: 1.9em; }
 .name-row { display: flex; gap: .5em; align-items: stretch; }
 .name-row .field { flex: 1; min-width: 0; }
+.name-field { display: block; resize: none; overflow: hidden; line-height: 1.15; }
 .dice {
   flex: none; width: 3.1em; font-size: 1.4em; border: 3px solid var(--ink); border-radius: var(--wob3); background: var(--yellow);
   box-shadow: 3px 4px 0 var(--ink); cursor: pointer;
@@ -470,6 +469,5 @@ body.home { font-size: clamp(15px, 4.4vw, 19px); min-height: 100dvh; display: fl
 
 /* geen dubbele titel: het kleine label verdwijnt waar de grote titel er al staat */
 body.player:has(#p-join.on) header { display: none; }
-body.host:has(#s-lobby.on) .topbar .mini-logo { visibility: hidden; }
 #m-lobby { cursor: pointer; } /* Kwibus aaien = gek geluidje */
 #wait-sub:empty { display: none; }

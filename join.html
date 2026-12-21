@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&family=Rubik+Doodle+Shadow&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=16">
+  <link rel="stylesheet" href="assets/style.css?v=22">
 </head>
 <body class="player">
   <header>
@@ -32,7 +32,7 @@
       <div>
         <label for="name-input">Jouw naam</label>
         <div class="name-row">
-          <input class="field" id="name-input" maxlength="24" placeholder="Typ je naam…" enterkeyhint="go" autocapitalize="words" spellcheck="false">
+          <textarea class="field name-field" id="name-input" rows="1" maxlength="24" placeholder="Typ hier…" enterkeyhint="go" autocapitalize="words" autocomplete="off" spellcheck="false"></textarea>
           <button type="button" class="dice" id="dice" title="Gooi voor een gekke bijnaam" aria-label="Gekke bijnaam">🎲</button>
         </div>
         <div class="hint">Geen inspiratie? Gooi de dobbelsteen voor een gekke bijnaam!</div>
@@ -68,7 +68,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.js"></script>
-  <script src="assets/common.js?v=16"></script>
-  <script src="assets/join.js?v=16"></script>
+  <script src="assets/common.js?v=22"></script>
+  <script src="assets/join.js?v=22"></script>
 </body>
 </html>

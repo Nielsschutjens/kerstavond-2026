@@ -58,6 +58,8 @@ function showJoin(error = '') {
   $('#pin-pill').hidden = !hasPin;
   $('#pin-show').textContent = pin;
   $('#join-error').textContent = error;
+  peekStart();
+  requestAnimationFrame(fitNameInput);
   setTimeout(() => (hasPin ? $('#name-input') : $('#pin-input')).focus(), 250);
 }
 function setOffline(msg) {
@@ -67,10 +69,56 @@ function setOffline(msg) {
 }
 
 /* ---------- formulier ---------- */
+let keepId = null;
+/* Vóór het meedoen kijken we stil mee wie er al in het spel zit (eigen verbinding, zonder mee te doen),
+   zodat de dobbelsteen geen naam gooit die al bezet is. De host controleert het daarna nog eens. */
+const takenNames = new Set();
+let peekSb = null, peekCh = null;
+function peekStart() {
+  if (peekCh || channel || pin.length < 4 || !window.supabase) return;
+  try {
+    peekSb = peekSb || makeClient();
+    const ch = peekSb.channel(CONFIG.channelPrefix + pin);
+    peekCh = ch;
+    ch.on('presence', { event: 'sync' }, () => {
+      for (const m of Object.values(ch.presenceState()).flat()) if (m.role === 'player' && m.name) takenNames.add(String(m.name).toLowerCase());
+    });
+    ch.on('broadcast', { event: 'state' }, ({ payload }) => {
+      for (const p of payload?.pl || []) takenNames.add(String(p[1]).toLowerCase());
+    });
+    // even 'hallo' zeggen: dan stuurt de host de status, met alle namen (ook van wie even offline is)
+    ch.subscribe((status) => { if (status === 'SUBSCRIBED') ch.send({ type: 'broadcast', event: 'hello', payload: {} }); });
+  } catch (e) { /* alleen een extraatje */ }
+}
+function peekStop() {
+  if (!peekCh) return;
+  const ch = peekCh;
+  peekCh = null;
+  peekSb.removeChannel(ch);
+}
+/* Lange (dobbelsteen)namen lopen door op een tweede regel, zodat je ze op elke telefoon helemaal kunt lezen. */
+function fitNameInput() {
+  const el = $('#name-input');
+  el.style.height = '';
+  if (!el.value) return; // leeg: gewoon één regel (de placeholder telt niet mee)
+  const border = el.offsetHeight - el.clientHeight;
+  el.style.height = 'auto';
+  el.style.height = `${el.scrollHeight + border}px`;
+}
+$('#name-input').addEventListener('input', (e) => {
+  if (/\n/.test(e.target.value)) e.target.value = e.target.value.replace(/\s*\n\s*/g, ' ');
+  fitNameInput();
+});
+// Enter (of 'Ga' op het telefoontoetsenbord) = meedoen, geen nieuwe regel
+$('#name-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('#join-btn').click(); } });
+addEventListener('resize', fitNameInput);
 $('#dice').addEventListener('click', () => {
   const d = $('#dice');
   d.classList.remove('roll'); void d.offsetWidth; d.classList.add('roll');
-  $('#name-input').value = randomNickname();
+  let nick, tries = 0;
+  do { nick = randomNickname(); } while (takenNames.has(nick.toLowerCase()) && ++tries < 60);
+  $('#name-input').value = nick;
+  fitNameInput();
   $('#join-error').textContent = '';
   setMood($('#m-join'), 'cheer');
   buzz(20);
@@ -90,7 +138,8 @@ $('#join-form').addEventListener('submit', (e) => {
   if (!name) { $('#join-error').textContent = 'Vul een naam in (of gooi de dobbelsteen 🎲)'; setMood($('#m-join'), 'shock'); return; }
   pin = p;
   const old = loadMe(pin);
-  me = { id: old?.id || uid(), name };
+  me = { id: old?.id || keepId || uid(), name };
+  peekStop();
   saveMe();
   history.replaceState(null, '', `?pin=${pin}`);
   connect();
@@ -98,6 +147,7 @@ $('#join-form').addEventListener('submit', (e) => {
 
 /* ---------- verbinding ---------- */
 async function connect() {
+  peekStop();
   loadPending();
   showWait('Verbinden… 🦌', 'Even de rendieren voorspannen', 'think');
   $('#me-name').textContent = me.name;
@@ -108,11 +158,12 @@ async function connect() {
     config: { broadcast: { self: false, ack: false }, presence: { key: me.id } },
   });
   channel = ch;
-  ch.on('broadcast', { event: 'state' }, ({ payload }) => onState(payload));
+  ch.on('broadcast', { event: 'state' }, ({ payload }) => { if (ch === channel) onState(payload); });
   ch.on('broadcast', { event: 'ack' }, ({ payload }) => {
     if (payload?.id === me.id && pending && payload.q === pending.q) { pending.acked = true; savePending(); clearInterval(ansRetry); }
   });
-  ch.on('broadcast', { event: 'kick' }, ({ payload }) => { if (payload?.id === me.id) kicked(); });
+  ch.on('broadcast', { event: 'kick' }, ({ payload }) => { if (ch === channel && payload?.id === me?.id) kicked(); });
+  ch.on('broadcast', { event: 'taken' }, ({ payload }) => { if (ch === channel && payload?.id === me?.id) nameIsTaken(payload.name); });
   ch.on('presence', { event: 'sync' }, onPresence);
   ch.subscribe(async (status) => {
     if (ch !== channel) return;
@@ -151,7 +202,20 @@ function onPresence() {
   if (hostHere) hostSeen = true;
   if (st) setOffline(hostHere ? '' : '📡 De host is even weg… we wachten');
 }
+function nameIsTaken(name) {
+  takenNames.add(String(name).toLowerCase());
+  keepId = me?.id || null; // de host heeft deze speler niet toegevoegd, dus dit id mag blijven
+  forgetMe();
+  if (channel) { const old = channel; channel = null; sb.removeChannel(old); }
+  st = null;
+  showJoin(`"${name}" is al bezet! Kies een andere naam (of gooi nog eens 🎲)`);
+  $('#name-input').value = name;
+  fitNameInput();
+  setMood($('#m-join'), 'shock');
+  buzz([60, 40, 60]);
+}
 function kicked() {
+  keepId = null;
   forgetMe();
   if (channel) { const old = channel; channel = null; sb.removeChannel(old); }
   st = null;
@@ -159,6 +223,7 @@ function kicked() {
   showJoin('De host heeft je uit het spel gehaald. Kies een andere naam 😇');
 }
 function changeName() {
+  keepId = me?.id || null; // zelfde speler, nieuwe naam: geen spookspeler in de lobby
   forgetMe();
   if (channel) { const old = channel; channel = null; sb.removeChannel(old); }
   st = null;
