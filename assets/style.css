@@ -201,6 +201,10 @@ body.host {
 .mascot-wrap { display: flex; align-items: center; gap: 1em; }
 .mascot-wrap .mascot { width: 7.2em; }
 .start-box { display: flex; align-items: center; gap: 1.2em; }
+/* lobby: Start-knop links, Kwibus (groter) rechtsonder met het wolkje links van hem */
+.lobby-foot .mascot-wrap { flex-direction: row-reverse; }
+.lobby-foot .mascot { width: 9em; }
+.lobby-foot .bubble::before { left: auto; right: -12px; border-left: none; border-bottom: none; border-right: 3px solid var(--ink); border-top: 3px solid var(--ink); }
 .start-box label { font-size: 1.05em; display: flex; flex-direction: column; align-items: flex-end; }
 .start-box select { font-family: var(--title); font-size: 1.1em; border: 2.5px solid var(--ink); border-radius: var(--wob2); padding: .1em .5em; background: #fff; }
 
