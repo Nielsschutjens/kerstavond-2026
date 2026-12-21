@@ -32,12 +32,17 @@ mountMascot($('#m-intro'), 'think');
 mountMascot($('#m-board'), 'idle');
 mountMascot($('#m-podium'), 'idle');
 $('#q-center').innerHTML = `
-  <figure class="photo-card" id="q-photo" hidden><div class="pc-pic"><img alt=""></div><figcaption></figcaption><div class="pc-kwibus"></div></figure>
+  <figure class="photo-card" id="q-photo" hidden><div class="pc-pic"><img alt=""><video muted playsinline preload="auto" hidden></video></div><figcaption></figcaption><div class="pc-kwibus"></div></figure>
   <div class="mascot-wrap" id="q-think"><div id="m-q"></div><div class="bubble" id="b-q">Hmm… 🤔</div></div>
   <div class="chart" id="chart" hidden></div>`;
 mountMascot($('#m-q'), 'think');
 // Kwibus staat bij elke foto op de hoek van het fotokaartje
 for (const k of $$('.pc-kwibus')) mountMascot(k, 'think');
+// filmpjes lopen in een lus vanaf 'fotostart' (zo sla je bijv. een titelkaart over)
+for (const v of $$('.photo-card video')) {
+  v.addEventListener('loadedmetadata', () => { const s = +v.dataset.start || 0; if (s && v.currentTime < s) v.currentTime = s; });
+  v.addEventListener('ended', () => { v.currentTime = +v.dataset.start || 0; v.play().catch(() => {}); });
+}
 $('.q-left').insertAdjacentHTML('beforeend', '<div id="m-r" hidden></div>');
 mountMascot($('#m-r'), 'happy');
 
@@ -257,14 +262,20 @@ async function resumeGame(saved) {
   }
   sendState(true);
 }
+const isVideo = (src) => /\.(webm|mp4)$/i.test(src || '');
+function preload(src) {
+  if (!isVideo(src)) { new Image().src = src; return; }
+  const v = document.createElement('video'); v.preload = 'auto'; v.muted = true; v.src = src;
+}
 function startGame() {
   if (game.phase !== 'lobby' || playerList().length === 0) return;
   Sound.unlock();
   // altijd alle vragen uit 'vragen', in een willekeurige volgorde
   game.questions = shuffle(data.vragen).map((q) => {
     const opts = shuffle([q.goed, ...q.fout]);
-    if (q.afbeelding) new Image().src = q.afbeelding; // alvast laden
-    return { text: q.vraag, cat: q.categorie || '', fact: q.weetje || '', img: q.afbeelding || '', credit: q.fotobron || '', answers: opts, correct: opts.indexOf(q.goed) };
+    if (q.afbeelding) preload(q.afbeelding); // alvast laden
+    return { text: q.vraag, cat: q.categorie || '', fact: q.weetje || '', img: q.afbeelding || '', credit: q.fotobron || '',
+      fit: q.fotopas || '', bg: q.fotoachtergrond || '', focus: q.fotofocus || '', start: +q.fotostart || 0, answers: opts, correct: opts.indexOf(q.goed) };
   });
   for (const p of playerList()) { p.score = 0; p.streak = 0; p.best = 0; p.answers = {}; }
   game.qi = -1;
@@ -494,12 +505,22 @@ function renderQ() {
   $('#q-num').textContent = `Vraag ${game.qi + 1} van ${game.questions.length}`;
   $('#q-text').textContent = q.text;
   for (const card of [$('#q-photo'), $('#intro-photo')]) {
-    const img = $('img', card);
-    if (q.img && img.getAttribute('src') !== q.img) img.src = q.img;
+    const img = $('img', card), vid = $('video', card), film = isVideo(q.img);
+    // foto/GIF in <img>, een filmpje speelt stil in een lus (zoals een GIF)
+    img.hidden = film; vid.hidden = !film;
+    if (film) {
+      if (vid.getAttribute('src') !== q.img) { vid.dataset.start = q.start || 0; vid.src = q.img; }
+      vid.play().catch(() => {});
+    } else {
+      if (vid.getAttribute('src')) { vid.pause(); vid.removeAttribute('src'); vid.load(); }
+      if (q.img && img.getAttribute('src') !== q.img) img.src = q.img;
+    }
     card.hidden = !q.img;
+    card.style.setProperty('--pc-bg', q.bg || '');
+    card.style.setProperty('--pc-focus', q.focus || '');
     $('figcaption', card).textContent = q.credit || '';
     card.classList.toggle('left', game.qi % 2 === 1); // Kwibus de ene keer links, de andere keer rechts
-    card.classList.toggle('contain', /\.svg$/i.test(q.img)); // vlag e.d. helemaal laten zien
+    card.classList.toggle('contain', q.fit === 'heel' || /\.svg$/i.test(q.img)); // vlag, fles e.d. helemaal laten zien
     setMood($('.pc-kwibus', card), game.phase === 'intro' ? ['shock', 'happy', 'think'][game.qi % 3] : 'think');
   }
   scr.classList.toggle('has-img', !!q.img);

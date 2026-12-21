@@ -1,5 +1,5 @@
 {
-  "_uitleg": "Alle vragen onder 'vragen' doen mee (in willekeurige volgorde, antwoorden worden ook geschud). 'reserve' doet NIET mee: verplaats een vraag tussen de twee lijsten om te wisselen. Elke vraag: vraag, goed (1 antwoord), fout (precies 3 antwoorden), categorie, een optioneel weetje dat na de vraag op het grote scherm verschijnt en een optionele afbeelding (pad naar een plaatje, bijvoorbeeld assets/vlaggen/nepal.svg).",
+  "_uitleg": "Alle vragen onder 'vragen' doen mee (in willekeurige volgorde, antwoorden worden ook geschud). 'reserve' doet NIET mee: verplaats een vraag tussen de twee lijsten om te wisselen. Elke vraag: vraag, goed (1 antwoord), fout (precies 3 antwoorden), categorie, een optioneel weetje dat na de vraag op het grote scherm verschijnt en een optionele afbeelding (pad naar een plaatje, bijvoorbeeld assets/vlaggen/nepal.svg). Optioneel bij een afbeelding: fotobron (maker en licentie, klein onder de foto), fotopas 'heel' (niet bijsnijden), fotoachtergrond (kleur naast een hele foto) en fotofocus (welk deel zichtbaar blijft bij bijsnijden, bijvoorbeeld '50% 20%'). Een .webm of .mp4 speelt als stil filmpje in een lus, vanaf fotostart seconden.",
   "titel": "De Grote Kerstavond Quiz 2026",
   "tijdPerVraag": 20,
   "vragen": [
@@ -12,7 +12,9 @@
         "Graaiflatie"
       ],
       "categorie": "Taal · 2026",
-      "weetje": "Op een koeltekaart zie je waar je kunt afkoelen bij een hittegolf. Het woord werd gekozen na de warmste zomer ooit gemeten. De andere antwoorden wonnen in 2025, 2024 en 2023."
+      "weetje": "Op een koeltekaart zie je waar je kunt afkoelen bij een hittegolf. Het woord werd gekozen na de warmste zomer ooit gemeten. De andere antwoorden wonnen in 2025, 2024 en 2023.",
+      "afbeelding": "assets/fotos/q01-typemachine.gif",
+      "fotobron": "Phrontis · CC BY-SA 3.0 · Wikimedia Commons"
     },
     {
       "vraag": "In welke kroeg kun je Zoute Bek drinken?",
@@ -23,7 +25,10 @@
         "De Ridder"
       ],
       "categorie": "Zoute Bek",
-      "weetje": "Het Veulen zit aan de Korenbrugstraat. Bossche Brouwers schenkt 'm ook. Daarom staat die er niet tussen 😉"
+      "weetje": "Het Veulen zit aan de Korenbrugstraat. Bossche Brouwers schenkt 'm ook. Daarom staat die er niet tussen 😉",
+      "afbeelding": "assets/fotos/zoute-bek.webp",
+      "fotopas": "heel",
+      "fotoachtergrond": "#fff"
     },
     {
       "vraag": "Hoeveel procent alcohol zit er in Zoute Bek?",
@@ -34,7 +39,11 @@
         "30%"
       ],
       "categorie": "Zoute Bek",
-      "weetje": "Het is een droplikeur uit 's-Hertogenbosch. Er zit een pittig randje chili aan. De mascotte is een eend! 🦆"
+      "weetje": "Het is een droplikeur uit 's-Hertogenbosch. Er zit een pittig randje chili aan. De mascotte is een eend! 🦆",
+      "afbeelding": "assets/fotos/q03-eend.gif",
+      "fotobron": "Drummyfish · CC0 · Wikimedia Commons",
+      "fotopas": "heel",
+      "fotoachtergrond": "#fff"
     },
     {
       "vraag": "Door welk land werd Oranje op het WK 2026 uitgeschakeld?",
@@ -45,7 +54,9 @@
         "Argentinië"
       ],
       "categorie": "Sport · 2026",
-      "weetje": "Het gebeurde in de zestiende finale. Oranje verloor na strafschoppen, net als in 2022."
+      "weetje": "Het gebeurde in de zestiende finale. Oranje verloor na strafschoppen, net als in 2022.",
+      "afbeelding": "assets/fotos/q04-oranjefans.jpg",
+      "fotobron": "FvS · publiek domein · Wikimedia Commons"
     },
     {
       "vraag": "Welk land won het Songfestival 2026 in Wenen?",
@@ -56,7 +67,9 @@
         "Oostenrijk"
       ],
       "categorie": "Muziek · 2026",
-      "weetje": "Dara won met 'Bangaranga'. Het was de allereerste zege voor Bulgarije. Nederland deed dit jaar niet mee."
+      "weetje": "Dara won met 'Bangaranga'. Het was de allereerste zege voor Bulgarije. Nederland deed dit jaar niet mee.",
+      "afbeelding": "assets/fotos/q05-discobal.gif",
+      "fotobron": "Esteban Ultimanet · CC0 · Wikimedia Commons"
     },
     {
       "vraag": "Wie won op de Winterspelen 2026 goud op de 1000 meter schaatsen bij de vrouwen?",
@@ -67,7 +80,9 @@
         "Irene Schouten"
       ],
       "categorie": "Sport · 2026",
-      "weetje": "Ze reed een olympisch record van 1.12,31. Femke Kok pakte zilver."
+      "weetje": "Ze reed een olympisch record van 1.12,31. Femke Kok pakte zilver.",
+      "afbeelding": "assets/fotos/q06-schaatser.jpg",
+      "fotobron": "FaceMePLS · CC BY 2.0 · Wikimedia Commons"
     },
     {
       "vraag": "Met welke missie vlogen in april 2026 voor het eerst sinds 1972 weer mensen rond de maan?",
@@ -78,7 +93,11 @@
         "Starliner Moon"
       ],
       "categorie": "Wetenschap · 2026",
-      "weetje": "Er gingen vier astronauten mee. Ze kwamen ruim 406.000 km van de aarde. Zo ver was nog nooit een mens geweest."
+      "weetje": "Er gingen vier astronauten mee. Ze kwamen ruim 406.000 km van de aarde. Zo ver was nog nooit een mens geweest.",
+      "afbeelding": "assets/fotos/q07-maan.gif",
+      "fotobron": "Tomruen · publiek domein · Wikimedia Commons",
+      "fotopas": "heel",
+      "fotoachtergrond": "#000"
     },
     {
       "vraag": "In welke stad vierde de koninklijke familie Koningsdag 2026?",
@@ -89,7 +108,9 @@
         "Leeuwarden"
       ],
       "categorie": "Nederland · 2026",
-      "weetje": "In 2025 was het Doetinchem. In 2027 wordt het Lelystad."
+      "weetje": "In 2025 was het Doetinchem. In 2027 wordt het Lelystad.",
+      "afbeelding": "assets/fotos/q08-tompouce.jpg",
+      "fotobron": "Opzwartbeek · CC BY-SA 4.0 · Wikimedia Commons"
     },
     {
       "vraag": "Wie gaf de rustshow van de Super Bowl in februari 2026?",
@@ -100,7 +121,9 @@
         "Beyoncé"
       ],
       "categorie": "Muziek · 2026",
-      "weetje": "Hij zong bijna alles in het Spaans. Lady Gaga en Ricky Martin waren te gast. De Seattle Seahawks wonnen de wedstrijd."
+      "weetje": "Hij zong bijna alles in het Spaans. Lady Gaga en Ricky Martin waren te gast. De Seattle Seahawks wonnen de wedstrijd.",
+      "afbeelding": "assets/fotos/q09-schoppende-ezel.gif",
+      "fotobron": "Eadweard Muybridge · publiek domein · Wikimedia Commons"
     },
     {
       "vraag": "Welke vorm heeft de poep van een wombat?",
@@ -111,7 +134,9 @@
         "Spiraaltjes"
       ],
       "categorie": "Gekke weetjes",
-      "weetje": "Echt waar, kubusvormige keutels! Zo rollen ze niet weg. Ze blijven liggen waar de wombat ze neerlegt."
+      "weetje": "Echt waar, kubusvormige keutels! Zo rollen ze niet weg. Ze blijven liggen waar de wombat ze neerlegt.",
+      "afbeelding": "assets/fotos/q10-wombat.jpg",
+      "fotobron": "Charles J. Sharp · CC BY-SA 4.0 · Wikimedia Commons"
     },
     {
       "vraag": "Welke vrucht is volgens plantkundigen een bes?",
@@ -122,7 +147,9 @@
         "De kers"
       ],
       "categorie": "Gekke weetjes",
-      "weetje": "Een banaan is plantkundig een bes. Een aardbei is dat niet. Een kers is een steenvrucht."
+      "weetje": "Een banaan is plantkundig een bes. Een aardbei is dat niet. Een kers is een steenvrucht.",
+      "afbeelding": "assets/fotos/q11-fruitkraam.jpg",
+      "fotobron": "Daderot · CC BY-SA 3.0 · Wikimedia Commons"
     },
     {
       "vraag": "Hoe lang duurde de kortste oorlog ooit, tussen Engeland en Zanzibar (1896)?",
@@ -133,7 +160,10 @@
         "Drie maanden"
       ],
       "categorie": "Gekke weetjes",
-      "weetje": "Na zo'n 38 à 45 minuten was het alweer voorbij."
+      "weetje": "Na zo'n 38 à 45 minuten was het alweer voorbij.",
+      "afbeelding": "assets/fotos/q12-boksende-katten.webm",
+      "fotobron": "William K.L. Dickson · publiek domein · Wikimedia Commons",
+      "fotostart": 3
     },
     {
       "vraag": "Hoeveel cadeaus krijg je in totaal in het kerstliedje 'The Twelve Days of Christmas'?",
@@ -144,7 +174,9 @@
         "300"
       ],
       "categorie": "Kerst",
-      "weetje": "Elke dag komen alle cadeaus van de vorige dagen opnieuw. Dat is bijna één voor elke dag van het jaar!"
+      "weetje": "Elke dag komen alle cadeaus van de vorige dagen opnieuw. Dat is bijna één voor elke dag van het jaar!",
+      "afbeelding": "assets/fotos/q13-kerstballen.gif",
+      "fotobron": "Oxana59 · CC0 · Wikimedia Commons"
     },
     {
       "vraag": "Welk land schenkt Londen elk jaar de grote kerstboom op Trafalgar Square?",
@@ -155,7 +187,11 @@
         "Finland"
       ],
       "categorie": "Kerst",
-      "weetje": "Het is een bedankje van Oslo voor de Britse hulp in de Tweede Wereldoorlog. Dat gebeurt al sinds 1947."
+      "weetje": "Het is een bedankje van Oslo voor de Britse hulp in de Tweede Wereldoorlog. Dat gebeurt al sinds 1947.",
+      "afbeelding": "assets/fotos/q14-trafalgar-boom.jpg",
+      "fotobron": "Anneke_B · CC BY-SA 2.0 · Wikimedia Commons",
+      "fotopas": "heel",
+      "fotoachtergrond": "#000"
     },
     {
       "vraag": "Welk land heeft de meeste tijdzones?",
@@ -166,7 +202,9 @@
         "China"
       ],
       "categorie": "Algemeen",
-      "weetje": "Frankrijk heeft 12 tijdzones! Dat komt door de overzeese gebieden. Denk aan Frans-Polynesië, Nieuw-Caledonië, Réunion, Martinique en Frans-Guyana. Rusland heeft er 11 en China maar één."
+      "weetje": "Frankrijk heeft 12 tijdzones! Dat komt door de overzeese gebieden. Denk aan Frans-Polynesië, Nieuw-Caledonië, Réunion, Martinique en Frans-Guyana. Rusland heeft er 11 en China maar één.",
+      "afbeelding": "assets/fotos/q15-koekoeksklokken.jpg",
+      "fotobron": "Runner1928 · CC BY-SA 4.0 · Wikimedia Commons"
     },
     {
       "vraag": "Hoeveel gouden medailles won Nederland op de Winterspelen van 2026?",
@@ -177,7 +215,9 @@
         "12"
       ],
       "categorie": "Sport · 2026",
-      "weetje": "Dat is een record! Nederland won 10 goud, 7 zilver en 3 brons. Daarmee werd het derde in de medaillespiegel."
+      "weetje": "Dat is een record! Nederland won 10 goud, 7 zilver en 3 brons. Daarmee werd het derde in de medaillespiegel.",
+      "afbeelding": "assets/fotos/q16-goudstaaf.jpg",
+      "fotobron": "Szaaman · publiek domein · Wikimedia Commons"
     },
     {
       "vraag": "Welke film won in maart 2026 de Oscar voor beste film?",
@@ -188,7 +228,10 @@
         "Frankenstein"
       ],
       "categorie": "Film · 2026",
-      "weetje": "De film van Paul Thomas Anderson won zes Oscars. Ook die voor beste regie."
+      "weetje": "De film van Paul Thomas Anderson won zes Oscars. Ook die voor beste regie.",
+      "afbeelding": "assets/fotos/q17-oscar.jpg",
+      "fotobron": "onbekend · publiek domein · Wikimedia Commons",
+      "fotofocus": "50% 22%"
     },
     {
       "vraag": "Wie won in 2026 Wimbledon bij de mannen?",
@@ -199,7 +242,9 @@
         "Novak Djokovic"
       ],
       "categorie": "Sport · 2026",
-      "weetje": "Hij versloeg Zverev in de finale. Het was zijn tweede Wimbledon-titel op rij."
+      "weetje": "Hij versloeg Zverev in de finale. Het was zijn tweede Wimbledon-titel op rij.",
+      "afbeelding": "assets/fotos/q18-ballenjongen.jpg",
+      "fotobron": "Carine06 · CC BY-SA 2.0 · Wikimedia Commons"
     },
     {
       "vraag": "Hoeveel ogen heeft een honingbij?",
@@ -210,7 +255,9 @@
         "8"
       ],
       "categorie": "Gekke weetjes",
-      "weetje": "Ze heeft twee grote facetogen. Bovenop de kop zitten nog drie kleine puntoogjes."
+      "weetje": "Ze heeft twee grote facetogen. Bovenop de kop zitten nog drie kleine puntoogjes.",
+      "afbeelding": "assets/fotos/q19-bij.jpg",
+      "fotobron": "Richard Bartz · CC BY-SA 2.5 · Wikimedia Commons"
     },
     {
       "vraag": "Op welke planeet duurt een dag langer dan een jaar?",
@@ -221,7 +268,9 @@
         "Saturnus"
       ],
       "categorie": "Gekke weetjes",
-      "weetje": "Venus draait heel traag om haar as. Eén rondje duurt 243 aardse dagen. Een rondje om de zon duurt maar 225 dagen."
+      "weetje": "Venus draait heel traag om haar as. Eén rondje duurt 243 aardse dagen. Een rondje om de zon duurt maar 225 dagen.",
+      "afbeelding": "assets/fotos/q20-zonnestelsel.png",
+      "fotobron": "NASA · publiek domein · Wikimedia Commons"
     },
     {
       "vraag": "Hoe heet de hond van de Grinch?",
@@ -232,7 +281,9 @@
         "Fido"
       ],
       "categorie": "Kerst",
-      "weetje": "Max moet zich als rendier verkleden. Hij krijgt een gewei op zijn kop."
+      "weetje": "Max moet zich als rendier verkleden. Hij krijgt een gewei op zijn kop.",
+      "afbeelding": "assets/fotos/q21-kerstmanhond.jpg",
+      "fotobron": "Mdk572 · CC BY-SA 3.0 · Wikimedia Commons"
     },
     {
       "vraag": "In welk jaar werd de allereerste kerstkaart verstuurd?",
@@ -243,7 +294,9 @@
         "1923"
       ],
       "categorie": "Kerst",
-      "weetje": "De Engelsman Henry Cole bedacht hem. Hij had geen tijd om al zijn kerstbrieven te schrijven."
+      "weetje": "De Engelsman Henry Cole bedacht hem. Hij had geen tijd om al zijn kerstbrieven te schrijven.",
+      "afbeelding": "assets/fotos/q22-roodborstje.jpg",
+      "fotobron": "Tony Hisgett · CC BY 2.0 · Wikimedia Commons"
     },
     {
       "vraag": "Je reist over land van Noorwegen naar Polen. Door hoeveel andere landen moet je minimaal?",
@@ -254,7 +307,9 @@
         "4"
       ],
       "categorie": "Topografie",
-      "weetje": "De kortste route gaat via Rusland en Belarus. Rusland grenst wel aan Polen, maar alleen bij Kaliningrad. Dat stuk ligt los van de rest van Rusland. Via Zweden, Denemarken en Duitsland zijn het er 3."
+      "weetje": "De kortste route gaat via Rusland en Belarus. Rusland grenst wel aan Polen, maar alleen bij Kaliningrad. Dat stuk ligt los van de rest van Rusland. Via Zweden, Denemarken en Duitsland zijn het er 3.",
+      "afbeelding": "assets/fotos/q23-autowrak.jpg",
+      "fotobron": "Ximonic (Simo Räsänen) · CC BY-SA 3.0 · Wikimedia Commons"
     },
     {
       "vraag": "Van welk land is deze bijzondere vlag?",
@@ -277,7 +332,9 @@
         "Madhouse"
       ],
       "categorie": "Sport",
-      "weetje": "Je gooit twee keer triple 20 en dan de bull. Dat is 60 + 60 + 50. Hoger kun je niet uitgooien. 'Bed and Breakfast' is een score van 26. 'Madhouse' is uitgooien op dubbel 1."
+      "weetje": "Je gooit twee keer triple 20 en dan de bull. Dat is 60 + 60 + 50. Hoger kun je niet uitgooien. 'Bed and Breakfast' is een score van 26. 'Madhouse' is uitgooien op dubbel 1.",
+      "afbeelding": "assets/fotos/q25-dartbord.jpg",
+      "fotobron": "kallerna · CC BY-SA 3.0 · Wikimedia Commons"
     },
     {
       "vraag": "Feyenoord won in 2002 de UEFA Cup. Waar werd de finale gespeeld?",
@@ -288,7 +345,11 @@
         "In de Johan Cruijff ArenA"
       ],
       "categorie": "Feyenoord",
-      "weetje": "Feyenoord speelde de finale in eigen huis! Het werd 3-2 tegen Borussia Dortmund. Pierre van Hooijdonk scoorde twee keer."
+      "weetje": "Feyenoord speelde de finale in eigen huis! Het werd 3-2 tegen Borussia Dortmund. Pierre van Hooijdonk scoorde twee keer.",
+      "afbeelding": "assets/fotos/q26-beker.jpg",
+      "fotobron": "Damine178 · CC BY-SA 4.0 · Wikimedia Commons",
+      "fotopas": "heel",
+      "fotoachtergrond": "#73645a"
     },
     {
       "vraag": "Wat heeft een van de engelen op de Sint-Jan in zijn hand?",
@@ -299,7 +360,9 @@
         "Een gitaar"
       ],
       "categorie": "Den Bosch",
-      "weetje": "Het is een moderne knipoog. Het beeldje kwam erbij tijdens de grote restauratie van de kathedraal."
+      "weetje": "Het is een moderne knipoog. Het beeldje kwam erbij tijdens de grote restauratie van de kathedraal.",
+      "afbeelding": "assets/fotos/q27-sint-jan.jpg",
+      "fotobron": "Gerd Eichmann · CC BY-SA 4.0 · Wikimedia Commons"
     }
   ],
   "reserve": [
