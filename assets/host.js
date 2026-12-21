@@ -307,7 +307,6 @@ function runTimer() {
     $('#timer-fg').style.strokeDashoffset = String(100 * (1 - rem / limit));
     $('#timer').classList.toggle('urgent', sec <= 5);
     if (sec !== lastSec) {
-      if (lastSec !== null && sec <= 5 && sec > 0) Sound.tick(sec <= 3);
       lastSec = sec;
     }
     if (rem <= 0) endQuestion();

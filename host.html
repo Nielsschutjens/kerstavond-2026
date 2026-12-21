@@ -8,11 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&family=Rubik+Doodle+Shadow&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=22">
+  <link rel="stylesheet" href="assets/style.css?v=24">
 </head>
 <body class="host">
   <div id="garland"></div>
   <div class="topbar">
+    <div class="q-num" id="q-num"></div>
     <div class="right">
       <span class="chip" id="pc-chip" hidden>👥 <b id="pc-small">0</b></span>
       <button class="icon-btn" id="btn-sound" title="Geluid aan/uit">🔊</button>
@@ -56,12 +57,10 @@
 
     <!-- vraag (intro, vraag, uitslag) -->
     <section class="screen" id="s-q">
-      <div class="q-head"><span class="q-num" id="q-num">Vraag 1 van 30</span></div>
       <div class="q-card doodle" id="q-text">…</div>
       <div class="intro-wrap">
         <div id="m-intro"></div>
         <img class="q-img" id="intro-img" alt="" hidden>
-        <div class="ready">Pak je telefoon erbij… 📱</div>
         <div class="intro-bar" id="intro-bar"><i></i></div>
       </div>
       <div class="q-mid">
@@ -109,7 +108,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.js"></script>
-  <script src="assets/common.js?v=22"></script>
-  <script src="assets/host.js?v=22"></script>
+  <script src="assets/common.js?v=24"></script>
+  <script src="assets/host.js?v=24"></script>
 </body>
 </html>

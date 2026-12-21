@@ -154,7 +154,7 @@ body.host {
 }
 .host .topbar {
   position: relative; z-index: 5; display: flex; align-items: center; justify-content: flex-end; gap: 1em;
-  padding: 0 1.2em 0 calc(var(--marginx) + .8em); height: 2.6em; margin-top: -.2em;
+  padding: 0 1.2em 0 calc(var(--marginx) + 1.4em); height: 2.6em; margin-top: -.2em;
 }
 .host .topbar .right { display: flex; gap: .6em; align-items: center; }
 .host main { position: relative; flex: 1; min-height: 0; z-index: 1; }
@@ -208,8 +208,9 @@ body.host {
 .lobby-foot .bubble::before { left: auto; right: -12px; border-left: none; border-bottom: none; border-right: 3px solid var(--ink); border-top: 3px solid var(--ink); }
 
 /* vraagscherm */
-.q-head { display: flex; align-items: center; justify-content: flex-start; gap: 1em; }
-.q-num { font-family: var(--title); font-size: 1.4em; }
+/* 'Vraag X van Y' staat in de bovenbalk, op dezelfde hoogte als de knoppen rechts; alleen bij een vraag */
+.host .topbar .q-num { font-family: var(--title); font-size: 1.4em; line-height: 1; margin-right: auto; }
+body.host:not(:has(#s-q.on)) .topbar .q-num { visibility: hidden; }
 .q-card {
   margin-top: .5em; padding: .55em 1em .6em; text-align: center; font-family: var(--title);
   font-size: 2.6em; line-height: 1.15; min-height: 2.4em; display: grid; place-items: center;
@@ -258,7 +259,6 @@ body.host {
 #s-q:not(.intro) .intro-wrap { display: none; }
 .intro-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6em; }
 .intro-wrap .mascot { width: 7em; }
-.intro-wrap .ready { font-family: var(--title); font-size: 1.6em; }
 /* uitslag: vraag en vakken compacter, zodat grafiek en weetje ruimte hebben (ook op 16:9) */
 #s-q.reveal .q-card { font-size: 2.05em; min-height: 0; padding: .4em 1em .45em; }
 #s-q.reveal .answers { gap: .5em 1em; }

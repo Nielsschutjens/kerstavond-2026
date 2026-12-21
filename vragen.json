@@ -6,521 +6,817 @@
     {
       "vraag": "Wat is het Van Dale Woord van het Jaar 2026?",
       "goed": "Koeltekaart",
-      "fout": ["Hallucineren", "Polarisatie", "Graaiflatie"],
+      "fout": [
+        "Hallucineren",
+        "Polarisatie",
+        "Graaiflatie"
+      ],
       "categorie": "Taal · 2026",
-      "weetje": "Een kaart met plekken waar je verkoeling vindt tijdens een hittegolf. Gekozen na de warmste zomer ooit gemeten. De foute antwoorden wonnen in 2025, 2024 en 2023."
+      "weetje": "Op een koeltekaart zie je waar je kunt afkoelen bij een hittegolf. Het woord werd gekozen na de warmste zomer ooit gemeten. De andere antwoorden wonnen in 2025, 2024 en 2023."
     },
     {
       "vraag": "In welke kroeg kun je Zoute Bek drinken?",
       "goed": "Het Veulen",
-      "fout": ["De Basiliek", "Bar le Duc", "De Ridder"],
+      "fout": [
+        "De Basiliek",
+        "Bar le Duc",
+        "De Ridder"
+      ],
       "categorie": "Zoute Bek",
-      "weetje": "Het Veulen zit aan de Korenbrugstraat. Bossche Brouwers schenkt 'm ook, daarom staat die er niet tussen 😉"
+      "weetje": "Het Veulen zit aan de Korenbrugstraat. Bossche Brouwers schenkt 'm ook. Daarom staat die er niet tussen 😉"
     },
     {
       "vraag": "Hoeveel procent alcohol zit er in Zoute Bek?",
       "goed": "24%",
-      "fout": ["18%", "21%", "30%"],
+      "fout": [
+        "18%",
+        "21%",
+        "30%"
+      ],
       "categorie": "Zoute Bek",
-      "weetje": "Een droplikeur uit 's-Hertogenbosch met een pittig randje chili. En de mascotte? Een eend! 🦆"
+      "weetje": "Het is een droplikeur uit 's-Hertogenbosch. Er zit een pittig randje chili aan. De mascotte is een eend! 🦆"
     },
     {
       "vraag": "Door welk land werd Oranje op het WK 2026 uitgeschakeld?",
       "goed": "Marokko",
-      "fout": ["Japan", "Kroatië", "Argentinië"],
+      "fout": [
+        "Japan",
+        "Kroatië",
+        "Argentinië"
+      ],
       "categorie": "Sport · 2026",
-      "weetje": "In de zestiende finale, na strafschoppen. Net als in 2022 ging Oranje er via penalty's uit."
+      "weetje": "Het gebeurde in de zestiende finale. Oranje verloor na strafschoppen, net als in 2022."
     },
     {
       "vraag": "Welk land won het Songfestival 2026 in Wenen?",
       "goed": "Bulgarije",
-      "fout": ["Israël", "Zweden", "Oostenrijk"],
+      "fout": [
+        "Israël",
+        "Zweden",
+        "Oostenrijk"
+      ],
       "categorie": "Muziek · 2026",
-      "weetje": "Dara won met 'Bangaranga': de allereerste zege voor Bulgarije. Nederland deed dit jaar niet mee."
+      "weetje": "Dara won met 'Bangaranga'. Het was de allereerste zege voor Bulgarije. Nederland deed dit jaar niet mee."
     },
     {
       "vraag": "Wie won op de Winterspelen 2026 goud op de 1000 meter schaatsen bij de vrouwen?",
       "goed": "Jutta Leerdam",
-      "fout": ["Femke Kok", "Joy Beune", "Irene Schouten"],
+      "fout": [
+        "Femke Kok",
+        "Joy Beune",
+        "Irene Schouten"
+      ],
       "categorie": "Sport · 2026",
-      "weetje": "In een olympisch record: 1.12,31. Femke Kok pakte zilver."
+      "weetje": "Ze reed een olympisch record van 1.12,31. Femke Kok pakte zilver."
     },
     {
       "vraag": "Met welke missie vlogen in april 2026 voor het eerst sinds 1972 weer mensen rond de maan?",
       "goed": "Artemis II",
-      "fout": ["Apollo 18", "Gateway 1", "Starliner Moon"],
+      "fout": [
+        "Apollo 18",
+        "Gateway 1",
+        "Starliner Moon"
+      ],
       "categorie": "Wetenschap · 2026",
-      "weetje": "Vier astronauten kwamen ruim 406.000 km van de aarde: verder dan ooit een mens is geweest."
+      "weetje": "Er gingen vier astronauten mee. Ze kwamen ruim 406.000 km van de aarde. Zo ver was nog nooit een mens geweest."
     },
     {
       "vraag": "In welke stad vierde de koninklijke familie Koningsdag 2026?",
       "goed": "Dokkum",
-      "fout": ["Lelystad", "Doetinchem", "Leeuwarden"],
+      "fout": [
+        "Lelystad",
+        "Doetinchem",
+        "Leeuwarden"
+      ],
       "categorie": "Nederland · 2026",
-      "weetje": "In 2025 was het Doetinchem, in 2027 wordt het Lelystad."
+      "weetje": "In 2025 was het Doetinchem. In 2027 wordt het Lelystad."
     },
     {
       "vraag": "Wie gaf de rustshow van de Super Bowl in februari 2026?",
       "goed": "Bad Bunny",
-      "fout": ["Taylor Swift", "Kendrick Lamar", "Beyoncé"],
+      "fout": [
+        "Taylor Swift",
+        "Kendrick Lamar",
+        "Beyoncé"
+      ],
       "categorie": "Muziek · 2026",
-      "weetje": "Bijna helemaal in het Spaans, met Lady Gaga en Ricky Martin als gasten. De Seattle Seahawks wonnen de wedstrijd."
+      "weetje": "Hij zong bijna alles in het Spaans. Lady Gaga en Ricky Martin waren te gast. De Seattle Seahawks wonnen de wedstrijd."
     },
     {
       "vraag": "Welke vorm heeft de poep van een wombat?",
       "goed": "Blokjes",
-      "fout": ["Bolletjes", "Sterretjes", "Spiraaltjes"],
+      "fout": [
+        "Bolletjes",
+        "Sterretjes",
+        "Spiraaltjes"
+      ],
       "categorie": "Gekke weetjes",
-      "weetje": "Echt waar: kubusvormige keutels! Zo rollen ze niet weg van de plek waar de wombat ze neerlegt."
+      "weetje": "Echt waar, kubusvormige keutels! Zo rollen ze niet weg. Ze blijven liggen waar de wombat ze neerlegt."
     },
     {
       "vraag": "Welke vrucht is volgens plantkundigen een bes?",
       "goed": "De banaan",
-      "fout": ["De aardbei", "De framboos", "De kers"],
+      "fout": [
+        "De aardbei",
+        "De framboos",
+        "De kers"
+      ],
       "categorie": "Gekke weetjes",
-      "weetje": "Een aardbei is botanisch gezien géén bes, een banaan wel. Een kers is een steenvrucht."
+      "weetje": "Een banaan is plantkundig een bes. Een aardbei is dat niet. Een kers is een steenvrucht."
     },
     {
       "vraag": "Hoe lang duurde de kortste oorlog ooit, tussen Engeland en Zanzibar (1896)?",
       "goed": "Minder dan een uur",
-      "fout": ["Een dag", "Een week", "Drie maanden"],
+      "fout": [
+        "Een dag",
+        "Een week",
+        "Drie maanden"
+      ],
       "categorie": "Gekke weetjes",
       "weetje": "Na zo'n 38 à 45 minuten was het alweer voorbij."
     },
     {
       "vraag": "Hoeveel cadeaus krijg je in totaal in het kerstliedje 'The Twelve Days of Christmas'?",
       "goed": "364",
-      "fout": ["78", "144", "300"],
+      "fout": [
+        "78",
+        "144",
+        "300"
+      ],
       "categorie": "Kerst",
-      "weetje": "Elke dag komen alle cadeaus van de vorige dagen opnieuw. Bijna één voor elke dag van het jaar!"
+      "weetje": "Elke dag komen alle cadeaus van de vorige dagen opnieuw. Dat is bijna één voor elke dag van het jaar!"
     },
     {
       "vraag": "Welk land schenkt Londen elk jaar de grote kerstboom op Trafalgar Square?",
       "goed": "Noorwegen",
-      "fout": ["Zweden", "Denemarken", "Finland"],
+      "fout": [
+        "Zweden",
+        "Denemarken",
+        "Finland"
+      ],
       "categorie": "Kerst",
-      "weetje": "Een bedankje van Oslo voor de Britse hulp in de Tweede Wereldoorlog, al sinds 1947."
+      "weetje": "Het is een bedankje van Oslo voor de Britse hulp in de Tweede Wereldoorlog. Dat gebeurt al sinds 1947."
     },
     {
       "vraag": "Welk land heeft de meeste tijdzones?",
       "goed": "Frankrijk",
-      "fout": ["Rusland", "Verenigde Staten", "China"],
+      "fout": [
+        "Rusland",
+        "Verenigde Staten",
+        "China"
+      ],
       "categorie": "Algemeen",
-      "weetje": "Door de overzeese gebieden, van Frans-Polynesië en Nieuw-Caledonië tot Réunion, Martinique en Frans-Guyana: 12 tijdzones! Rusland heeft er 11, China maar één."
+      "weetje": "Frankrijk heeft 12 tijdzones! Dat komt door de overzeese gebieden. Denk aan Frans-Polynesië, Nieuw-Caledonië, Réunion, Martinique en Frans-Guyana. Rusland heeft er 11 en China maar één."
     },
     {
       "vraag": "Hoeveel gouden medailles won Nederland op de Winterspelen van 2026?",
       "goed": "10",
-      "fout": ["6", "8", "12"],
+      "fout": [
+        "6",
+        "8",
+        "12"
+      ],
       "categorie": "Sport · 2026",
-      "weetje": "Een record! Met 10 goud, 7 zilver en 3 brons werd Nederland derde in de medaillespiegel."
+      "weetje": "Dat is een record! Nederland won 10 goud, 7 zilver en 3 brons. Daarmee werd het derde in de medaillespiegel."
     },
     {
       "vraag": "Welke film won in maart 2026 de Oscar voor beste film?",
       "goed": "One Battle After Another",
-      "fout": ["Sinners", "Hamnet", "Frankenstein"],
+      "fout": [
+        "Sinners",
+        "Hamnet",
+        "Frankenstein"
+      ],
       "categorie": "Film · 2026",
-      "weetje": "De film van Paul Thomas Anderson won zes Oscars, ook die voor beste regie."
+      "weetje": "De film van Paul Thomas Anderson won zes Oscars. Ook die voor beste regie."
     },
     {
       "vraag": "Wie won in 2026 Wimbledon bij de mannen?",
       "goed": "Jannik Sinner",
-      "fout": ["Carlos Alcaraz", "Alexander Zverev", "Novak Djokovic"],
+      "fout": [
+        "Carlos Alcaraz",
+        "Alexander Zverev",
+        "Novak Djokovic"
+      ],
       "categorie": "Sport · 2026",
-      "weetje": "Hij versloeg Zverev in de finale en won Wimbledon voor de tweede keer op rij."
+      "weetje": "Hij versloeg Zverev in de finale. Het was zijn tweede Wimbledon-titel op rij."
     },
     {
       "vraag": "Hoeveel ogen heeft een honingbij?",
       "goed": "5",
-      "fout": ["2", "4", "8"],
+      "fout": [
+        "2",
+        "4",
+        "8"
+      ],
       "categorie": "Gekke weetjes",
-      "weetje": "Twee grote facetogen en drie kleine puntoogjes bovenop de kop."
+      "weetje": "Ze heeft twee grote facetogen. Bovenop de kop zitten nog drie kleine puntoogjes."
     },
     {
       "vraag": "Op welke planeet duurt een dag langer dan een jaar?",
       "goed": "Venus",
-      "fout": ["Mars", "Jupiter", "Saturnus"],
+      "fout": [
+        "Mars",
+        "Jupiter",
+        "Saturnus"
+      ],
       "categorie": "Gekke weetjes",
-      "weetje": "Venus draait zo traag om haar as (243 aardse dagen) dat ze sneller rond de zon is (225 dagen)."
+      "weetje": "Venus draait heel traag om haar as. Eén rondje duurt 243 aardse dagen. Een rondje om de zon duurt maar 225 dagen."
     },
     {
       "vraag": "Hoe heet de hond van de Grinch?",
       "goed": "Max",
-      "fout": ["Rex", "Buddy", "Fido"],
+      "fout": [
+        "Rex",
+        "Buddy",
+        "Fido"
+      ],
       "categorie": "Kerst",
-      "weetje": "Max moet zich met een gewei op zijn kop als rendier verkleden."
+      "weetje": "Max moet zich als rendier verkleden. Hij krijgt een gewei op zijn kop."
     },
     {
       "vraag": "In welk jaar werd de allereerste kerstkaart verstuurd?",
       "goed": "1843",
-      "fout": ["1793", "1893", "1923"],
+      "fout": [
+        "1793",
+        "1893",
+        "1923"
+      ],
       "categorie": "Kerst",
-      "weetje": "Bedacht door de Engelsman Henry Cole, die geen tijd had om al zijn kerstbrieven te schrijven."
+      "weetje": "De Engelsman Henry Cole bedacht hem. Hij had geen tijd om al zijn kerstbrieven te schrijven."
     },
     {
       "vraag": "Je reist over land van Noorwegen naar Polen. Door hoeveel andere landen moet je minimaal?",
       "goed": "2",
-      "fout": ["1", "3", "4"],
+      "fout": [
+        "1",
+        "3",
+        "4"
+      ],
       "categorie": "Topografie",
-      "weetje": "Via Rusland en Belarus. Rusland grenst wel aan Polen, maar alleen met Kaliningrad, en dat ligt los van de rest van Rusland. Via Zweden, Denemarken en Duitsland zijn het er 3."
+      "weetje": "De kortste route gaat via Rusland en Belarus. Rusland grenst wel aan Polen, maar alleen bij Kaliningrad. Dat stuk ligt los van de rest van Rusland. Via Zweden, Denemarken en Duitsland zijn het er 3."
     },
     {
       "vraag": "Van welk land is deze bijzondere vlag?",
       "goed": "Nepal",
-      "fout": ["Bhutan", "Sri Lanka", "Bangladesh"],
+      "fout": [
+        "Bhutan",
+        "Sri Lanka",
+        "Bangladesh"
+      ],
       "categorie": "Vlaggen",
       "afbeelding": "assets/vlaggen/nepal.svg",
-      "weetje": "De enige landsvlag ter wereld die niet rechthoekig is: twee driehoekige wimpels op elkaar. De maan en de zon staan voor de wens dat Nepal net zo lang bestaat als zij."
+      "weetje": "Het is de enige landsvlag die niet rechthoekig is. Hij bestaat uit twee driehoekige wimpels op elkaar. De maan en de zon staan voor een wens. Nepal moet net zo lang bestaan als zij."
     },
     {
       "vraag": "Hoe heet een 170-finish bij darten?",
       "goed": "The Big Fish",
-      "fout": ["Shanghai", "Bed and Breakfast", "Madhouse"],
+      "fout": [
+        "Shanghai",
+        "Bed and Breakfast",
+        "Madhouse"
+      ],
       "categorie": "Sport",
-      "weetje": "Twee keer triple 20 en dan de bull (60 + 60 + 50): de hoogst mogelijke finish. 'Bed and Breakfast' is een score van 26 en 'Madhouse' is uitgooien op dubbel 1."
+      "weetje": "Je gooit twee keer triple 20 en dan de bull. Dat is 60 + 60 + 50. Hoger kun je niet uitgooien. 'Bed and Breakfast' is een score van 26. 'Madhouse' is uitgooien op dubbel 1."
+    },
+    {
+      "vraag": "Feyenoord won in 2002 de UEFA Cup. Waar werd de finale gespeeld?",
+      "goed": "In De Kuip",
+      "fout": [
+        "In Milaan",
+        "In Dortmund",
+        "In de Johan Cruijff ArenA"
+      ],
+      "categorie": "Feyenoord",
+      "weetje": "Feyenoord speelde de finale in eigen huis! Het werd 3-2 tegen Borussia Dortmund. Pierre van Hooijdonk scoorde twee keer."
+    },
+    {
+      "vraag": "Wat heeft een van de engelen op de Sint-Jan in zijn hand?",
+      "goed": "Een mobieltje",
+      "fout": [
+        "Een Bossche bol",
+        "Een paraplu",
+        "Een gitaar"
+      ],
+      "categorie": "Den Bosch",
+      "weetje": "Het is een moderne knipoog. Het beeldje kwam erbij tijdens de grote restauratie van de kathedraal."
     }
   ],
   "reserve": [
     {
       "vraag": "Wat is het hoogste punt van het Koninkrijk der Nederlanden?",
       "goed": "Mount Scenery",
-      "fout": ["Vaalserberg", "The Quill", "Christoffelberg"],
+      "fout": [
+        "Vaalserberg",
+        "The Quill",
+        "Christoffelberg"
+      ],
       "categorie": "Topografie",
       "weetje": "Een slapende vulkaan op Saba, zo'n 870 meter hoog. De Vaalserberg haalt maar 322 meter. The Quill ligt op Sint Eustatius, de Christoffelberg op Curaçao."
     },
     {
       "vraag": "Hoeveel Nederlandse Waddeneilanden zijn bewoond?",
       "goed": "5",
-      "fout": ["3", "4", "7"],
+      "fout": [
+        "3",
+        "4",
+        "7"
+      ],
       "categorie": "Topografie",
       "weetje": "Texel, Vlieland, Terschelling, Ameland en Schiermonnikoog. Op Rottumeroog en Griend wonen alleen vogels."
     },
     {
       "vraag": "Hoeveel buurlanden heeft Duitsland?",
       "goed": "9",
-      "fout": ["7", "8", "11"],
+      "fout": [
+        "7",
+        "8",
+        "11"
+      ],
       "categorie": "Topografie",
       "weetje": "Denemarken, Polen, Tsjechië, Oostenrijk, Zwitserland, Frankrijk, Luxemburg, België en Nederland."
     },
     {
       "vraag": "In welk dorp loopt de grens tussen Nederland en België soms dwars door een huis?",
       "goed": "Baarle-Nassau",
-      "fout": ["Vaals", "Sluis", "Hulst"],
+      "fout": [
+        "Vaals",
+        "Sluis",
+        "Hulst"
+      ],
       "categorie": "Topografie",
       "weetje": "Baarle-Nassau en Baarle-Hertog liggen als een puzzel door elkaar. Je huis hoort bij het land waar je voordeur ligt."
     },
     {
       "vraag": "Met welk land heeft het Koninkrijk der Nederlanden óók een landgrens?",
       "goed": "Frankrijk",
-      "fout": ["Luxemburg", "Venezuela", "Denemarken"],
+      "fout": [
+        "Luxemburg",
+        "Venezuela",
+        "Denemarken"
+      ],
       "categorie": "Topografie",
-      "weetje": "Op het eiland Sint Maarten: het zuiden hoort bij het Koninkrijk, het noorden (Saint-Martin) is Frans."
+      "weetje": "Dat is op het eiland Sint Maarten. Het zuiden hoort bij het Koninkrijk. Het noorden heet Saint-Martin en is Frans."
     },
     {
       "vraag": "Wat is de hoofdstad van Zeeland?",
       "goed": "Middelburg",
-      "fout": ["Vlissingen", "Goes", "Terneuzen"],
+      "fout": [
+        "Vlissingen",
+        "Goes",
+        "Terneuzen"
+      ],
       "categorie": "Topografie",
-      "weetje": "In de Gouden Eeuw zat in Middelburg de Kamer Zeeland van de VOC: na Amsterdam de grootste."
+      "weetje": "In de Gouden Eeuw zat in Middelburg de Kamer Zeeland van de VOC. Na Amsterdam was dat de grootste."
     },
     {
       "vraag": "Wat is de langste rivier van Europa?",
       "goed": "Wolga",
-      "fout": ["Donau", "Rijn", "Dnjepr"],
+      "fout": [
+        "Donau",
+        "Rijn",
+        "Dnjepr"
+      ],
       "categorie": "Topografie",
       "weetje": "Zo'n 3.500 km, helemaal door Rusland. De Donau is met 2.850 km de langste van de EU."
     },
     {
       "vraag": "Welke Nederlandse club won als eerste de Europacup I (nu de Champions League)?",
       "goed": "Feyenoord",
-      "fout": ["Ajax", "PSV", "Sparta"],
+      "fout": [
+        "Ajax",
+        "PSV",
+        "Sparta"
+      ],
       "categorie": "Feyenoord",
-      "weetje": "In 1970 in Milaan: 2-1 na verlenging tegen Celtic. Ajax won hem een jaar later."
+      "weetje": "Dat was in 1970 in Milaan. Feyenoord won met 2-1 na verlenging van Celtic. Ajax won hem een jaar later."
     },
     {
       "vraag": "Hoe heet het stadion van Feyenoord in de volksmond?",
       "goed": "De Kuip",
-      "fout": ["Het Kasteel", "De Meer", "De Adelaarshorst"],
+      "fout": [
+        "Het Kasteel",
+        "De Meer",
+        "De Adelaarshorst"
+      ],
       "categorie": "Feyenoord",
       "weetje": "Officieel heet het Stadion Feijenoord. Het Kasteel is van Sparta, De Meer was het oude stadion van Ajax."
     },
     {
       "vraag": "Wat is het motto van Feyenoord?",
       "goed": "Geen woorden maar daden",
-      "fout": ["Eendracht maakt macht", "Samen sterk", "Wie dan leeft, wie dan zorgt"],
+      "fout": [
+        "Eendracht maakt macht",
+        "Samen sterk",
+        "Wie dan leeft, wie dan zorgt"
+      ],
       "categorie": "Feyenoord",
-      "weetje": "Echt Rotterdams: niet lullen maar poetsen!"
+      "weetje": "Echt Rotterdams. Niet lullen maar poetsen!"
     },
     {
       "vraag": "Welke oud-trainer van Feyenoord werd daarna met Liverpool kampioen van Engeland?",
       "goed": "Arne Slot",
-      "fout": ["Dick Advocaat", "Robin van Persie", "Ronald Koeman"],
+      "fout": [
+        "Dick Advocaat",
+        "Robin van Persie",
+        "Ronald Koeman"
+      ],
       "categorie": "Feyenoord",
       "weetje": "Kampioen met Feyenoord in 2023, en in zijn eerste seizoen bij Liverpool (2024/25) meteen kampioen van de Premier League."
     },
     {
-      "vraag": "Feyenoord won in 2002 de UEFA Cup. Waar werd de finale gespeeld?",
-      "goed": "In De Kuip",
-      "fout": ["In Milaan", "In Dortmund", "In de Johan Cruijff ArenA"],
-      "categorie": "Feyenoord",
-      "weetje": "In eigen huis! 3-2 tegen Borussia Dortmund, met twee goals van Pierre van Hooijdonk."
-    },
-    {
       "vraag": "Hoe heten de fans van Feyenoord?",
       "goed": "Het Legioen",
-      "fout": ["De F-Side", "De Boeren", "De Kuipkoppen"],
+      "fout": [
+        "De F-Side",
+        "De Boeren",
+        "De Kuipkoppen"
+      ],
       "categorie": "Feyenoord",
       "weetje": "De F-Side is de harde kern van Ajax, en 'Boeren' is de bijnaam van PSV."
     },
     {
       "vraag": "Wat betekent 's-Hertogenbosch letterlijk?",
       "goed": "Het bos van de hertog",
-      "fout": ["De burcht van de hertog", "Het hof van de hertog", "Het bos van de herten"],
+      "fout": [
+        "De burcht van de hertog",
+        "Het hof van de hertog",
+        "Het bos van de herten"
+      ],
       "categorie": "Den Bosch",
       "weetje": "Hertog Hendrik I van Brabant gaf de stad rond 1185 stadsrechten."
     },
     {
       "vraag": "Welke beroemde schilder komt uit Den Bosch?",
       "goed": "Jheronimus Bosch",
-      "fout": ["Rembrandt", "Vincent van Gogh", "Johannes Vermeer"],
+      "fout": [
+        "Rembrandt",
+        "Vincent van Gogh",
+        "Johannes Vermeer"
+      ],
       "categorie": "Den Bosch",
       "weetje": "Hij noemde zich naar zijn stad. Zijn bekendste werk, 'De tuin der lusten', hangt in Madrid."
     },
     {
       "vraag": "Hoe heet het water dat in Den Bosch onder de huizen door stroomt?",
       "goed": "De Binnendieze",
-      "fout": ["De Oudegracht", "De Singelgracht", "De Grift"],
+      "fout": [
+        "De Oudegracht",
+        "De Singelgracht",
+        "De Grift"
+      ],
       "categorie": "Den Bosch",
       "weetje": "Je kunt er met een bootje onder de stad door varen. Pas op je hoofd!"
     },
     {
-      "vraag": "Wat heeft een van de engelen op de Sint-Jan in zijn hand?",
-      "goed": "Een mobieltje",
-      "fout": ["Een Bossche bol", "Een paraplu", "Een gitaar"],
-      "categorie": "Den Bosch",
-      "weetje": "Een moderne knipoog, toegevoegd bij de grote restauratie van de kathedraal."
-    },
-    {
       "vraag": "Waarmee is een echte Bossche bol gevuld?",
       "goed": "Slagroom",
-      "fout": ["Banketbakkersroom", "Vanillevla", "Chocolademousse"],
+      "fout": [
+        "Banketbakkersroom",
+        "Vanillevla",
+        "Chocolademousse"
+      ],
       "categorie": "Den Bosch",
       "weetje": "Een grote soes vol slagroom met een dikke laag chocolade. De bekendste komen van bakkerij Jan de Groot."
     },
     {
       "vraag": "Welk dier is het symbool van Oeteldonk?",
       "goed": "De kikker",
-      "fout": ["De eend", "De ezel", "De uil"],
+      "fout": [
+        "De eend",
+        "De ezel",
+        "De uil"
+      ],
       "categorie": "Den Bosch",
       "weetje": "De kikker verwijst naar het moeras rond de oude stad. 'Oetel' zou kikker betekenen en 'donk' zandheuvel."
     },
     {
       "vraag": "Hoe heet het stadion van FC Den Bosch?",
       "goed": "De Vliert",
-      "fout": ["De Goffert", "Het Kasteel", "Koning Willem II Stadion"],
+      "fout": [
+        "De Goffert",
+        "Het Kasteel",
+        "Koning Willem II Stadion"
+      ],
       "categorie": "Den Bosch",
       "weetje": "In De Vliert begon Ruud van Nistelrooy zijn profcarrière."
     },
     {
       "vraag": "Welk dier is de mascotte van Zoute Bek?",
       "goed": "Een eend",
-      "fout": ["Een geit", "Een paard", "Een varken"],
+      "fout": [
+        "Een geit",
+        "Een paard",
+        "Een varken"
+      ],
       "categorie": "Zoute Bek",
       "weetje": "De Zoute Bek-eend! Op zoutebek.nl staat hij zelfs een fles te schudden."
     },
     {
       "vraag": "Welk land werd in juli 2026 wereldkampioen voetbal?",
       "goed": "Spanje",
-      "fout": ["Argentinië", "Frankrijk", "Brazilië"],
+      "fout": [
+        "Argentinië",
+        "Frankrijk",
+        "Brazilië"
+      ],
       "categorie": "Sport · 2026",
       "weetje": "Spanje won de finale in New Jersey met 1-0 na verlenging van Argentinië. Ferran Torres scoorde."
     },
     {
       "vraag": "Wie werd in februari 2026 minister-president van Nederland?",
       "goed": "Rob Jetten",
-      "fout": ["Dilan Yeşilgöz", "Henri Bontenbal", "Frans Timmermans"],
+      "fout": [
+        "Dilan Yeşilgöz",
+        "Henri Bontenbal",
+        "Frans Timmermans"
+      ],
       "categorie": "Nederland · 2026",
       "weetje": "Het kabinet-Jetten (D66, VVD en CDA) werd op 23 februari beëdigd. Een minderheidskabinet."
     },
     {
       "vraag": "Wie werd in 2026 wereldkampioen Formule 1?",
       "goed": "Kimi Antonelli",
-      "fout": ["Max Verstappen", "Lando Norris", "George Russell"],
+      "fout": [
+        "Max Verstappen",
+        "Lando Norris",
+        "George Russell"
+      ],
       "categorie": "Sport · 2026",
       "weetje": "De Italiaan van Mercedes is met 20 jaar de jongste wereldkampioen ooit. Max werd tweede."
     },
     {
       "vraag": "Wie won de Tour de France van 2026?",
       "goed": "Tadej Pogačar",
-      "fout": ["Jonas Vingegaard", "Remco Evenepoel", "Mathieu van der Poel"],
+      "fout": [
+        "Jonas Vingegaard",
+        "Remco Evenepoel",
+        "Mathieu van der Poel"
+      ],
       "categorie": "Sport · 2026",
-      "weetje": "Zijn vijfde Tourzege: daarmee evenaart hij het record. Van der Poel won wel de slotrit in Parijs."
+      "weetje": "Het was zijn vijfde Tourzege. Daarmee evenaart hij het record. Van der Poel won wel de slotrit in Parijs."
     },
     {
       "vraag": "Waar kwam Sinterklaas in november 2026 officieel aan?",
       "goed": "Grave",
-      "fout": ["Texel", "Gorinchem", "Apeldoorn"],
+      "fout": [
+        "Texel",
+        "Gorinchem",
+        "Apeldoorn"
+      ],
       "categorie": "Nederland · 2026",
       "weetje": "De eerste landelijke intocht in Brabant sinds 2000. In 2025 was het nog op Texel."
     },
     {
       "vraag": "Welke kleur heeft het bloed van een octopus?",
       "goed": "Blauw",
-      "fout": ["Groen", "Paars", "Doorzichtig"],
+      "fout": [
+        "Groen",
+        "Paars",
+        "Doorzichtig"
+      ],
       "categorie": "Gekke weetjes",
       "weetje": "Door het koper in hun bloed. En ze hebben ook nog eens drie harten!"
     },
     {
       "vraag": "Wat is het nationale dier van Schotland?",
       "goed": "De eenhoorn",
-      "fout": ["De leeuw", "Het edelhert", "De steenarend"],
+      "fout": [
+        "De leeuw",
+        "Het edelhert",
+        "De steenarend"
+      ],
       "categorie": "Gekke weetjes",
-      "weetje": "Al eeuwen het symbool van Schotland. En ja: dat is dus een fabeldier."
+      "weetje": "Het is al eeuwen het symbool van Schotland. En ja, dat is dus een fabeldier."
     },
     {
       "vraag": "Hoe heet het rendier van de Kerstman met de rode neus?",
       "goed": "Rudolf",
-      "fout": ["Blixem", "Komeet", "Danser"],
+      "fout": [
+        "Blixem",
+        "Komeet",
+        "Danser"
+      ],
       "categorie": "Kerst",
       "weetje": "Rudolf verscheen pas in 1939, in een boekje van de Amerikaanse warenhuisketen Montgomery Ward."
     },
     {
       "vraag": "In welk land eten veel mensen met kerst traditioneel bij KFC?",
       "goed": "Japan",
-      "fout": ["Zuid-Korea", "Verenigde Staten", "Australië"],
+      "fout": [
+        "Zuid-Korea",
+        "Verenigde Staten",
+        "Australië"
+      ],
       "categorie": "Kerst",
-      "weetje": "Dankzij een reclamecampagne uit 1974: 'Kurisumasu ni wa Kentakkii!' (Kentucky voor kerst)."
+      "weetje": "Dat komt door een reclamecampagne uit 1974. 'Kurisumasu ni wa Kentakkii!' betekent Kentucky voor kerst."
     },
     {
       "vraag": "In welke kerstfilm verdedigt de 8-jarige Kevin in zijn eentje het huis tegen twee inbrekers?",
       "goed": "Home Alone",
-      "fout": ["Elf", "The Grinch", "Love Actually"],
+      "fout": [
+        "Elf",
+        "The Grinch",
+        "Love Actually"
+      ],
       "categorie": "Kerst",
       "weetje": "Uit 1990, met Macaulay Culkin. Nog altijd een vaste prik rond kerst."
     },
     {
       "vraag": "Wat betekent 'Joulupukki', het Finse woord voor de Kerstman, letterlijk?",
       "goed": "Kerstbok",
-      "fout": ["Kerstbeer", "Kerstopa", "Sneeuwman"],
+      "fout": [
+        "Kerstbeer",
+        "Kerstopa",
+        "Sneeuwman"
+      ],
       "categorie": "Kerst",
       "weetje": "Een overblijfsel van een oude traditie met een geitenbok rond de joulu, het Finse kerstfeest."
     },
     {
       "vraag": "Wie scoorde in 1984 de kersthit 'Last Christmas'?",
       "goed": "Wham!",
-      "fout": ["Mariah Carey", "Band Aid", "Michael Bublé"],
+      "fout": [
+        "Mariah Carey",
+        "Band Aid",
+        "Michael Bublé"
+      ],
       "categorie": "Kerst",
       "weetje": "George Michael schreef het nummer helemaal zelf, en speelde ook alle instrumenten."
     },
     {
       "vraag": "Welk nummer stond het vaakst op nummer 1 in de Top 2000?",
       "goed": "Bohemian Rhapsody",
-      "fout": ["Hotel California", "Roller Coaster", "Stairway to Heaven"],
+      "fout": [
+        "Hotel California",
+        "Roller Coaster",
+        "Stairway to Heaven"
+      ],
       "categorie": "Kerst · Muziek",
       "weetje": "Tot en met 2025 al 22 keer! In 2019 stootte Danny Vera met 'Roller Coaster' Queen even van de troon."
     },
     {
       "vraag": "Hoe heet Den Bosch tijdens carnaval?",
       "goed": "Oeteldonk",
-      "fout": ["Kruikenstad", "Lampegat", "Kielegat"],
+      "fout": [
+        "Kruikenstad",
+        "Lampegat",
+        "Kielegat"
+      ],
       "categorie": "Algemeen",
       "weetje": "Kruikenstad is Tilburg, Lampegat is Eindhoven en Kielegat is Breda."
     },
     {
       "vraag": "Welke club werd in 2026 landskampioen van de Eredivisie?",
       "goed": "PSV",
-      "fout": ["Ajax", "Feyenoord", "AZ"],
+      "fout": [
+        "Ajax",
+        "Feyenoord",
+        "AZ"
+      ],
       "categorie": "Sport · 2026",
-      "weetje": "De derde titel op rij, en nooit eerder was een club zo vroeg kampioen: met nog vijf duels te gaan."
+      "weetje": "Het was de derde titel op rij. Nooit eerder was een club zo vroeg kampioen. Er waren nog vijf duels te gaan."
     },
     {
       "vraag": "In welk land was op 12 augustus 2026 een totale zonsverduistering te zien?",
       "goed": "Spanje",
-      "fout": ["Nederland", "Italië", "Griekenland"],
+      "fout": [
+        "Nederland",
+        "Italië",
+        "Griekenland"
+      ],
       "categorie": "Wetenschap · 2026",
       "weetje": "Ook in IJsland en Groenland werd het even nacht. Voor Spanje de eerste totale verduistering in meer dan een eeuw."
     },
     {
       "vraag": "Wie werd topscorer van het WK 2026?",
       "goed": "Kylian Mbappé",
-      "fout": ["Lionel Messi", "Harry Kane", "Erling Haaland"],
+      "fout": [
+        "Lionel Messi",
+        "Harry Kane",
+        "Erling Haaland"
+      ],
       "categorie": "Sport · 2026",
       "weetje": "Met tien goals. Daarmee werd hij ook topscorer aller tijden op WK's."
     },
     {
       "vraag": "Wie werd in 2026 de eerste Nederlandse vrouw met olympisch goud op de 500 meter schaatsen?",
       "goed": "Femke Kok",
-      "fout": ["Jutta Leerdam", "Marrit Fledderus", "Suzanne Schulting"],
+      "fout": [
+        "Jutta Leerdam",
+        "Marrit Fledderus",
+        "Suzanne Schulting"
+      ],
       "categorie": "Sport · 2026",
       "weetje": "In een olympisch record van 36,49. Jutta Leerdam werd tweede."
     },
     {
       "vraag": "Welke club won in mei 2026 de Champions League?",
       "goed": "Paris Saint-Germain",
-      "fout": ["Arsenal", "Bayern München", "Real Madrid"],
+      "fout": [
+        "Arsenal",
+        "Bayern München",
+        "Real Madrid"
+      ],
       "categorie": "Sport · 2026",
       "weetje": "Na strafschoppen tegen Arsenal, in Boedapest. Voor PSG de tweede titel op rij."
     },
     {
       "vraag": "Wie won de Ballon d'Or van 2026?",
       "goed": "Harry Kane",
-      "fout": ["Lamine Yamal", "Kylian Mbappé", "Ousmane Dembélé"],
+      "fout": [
+        "Lamine Yamal",
+        "Kylian Mbappé",
+        "Ousmane Dembélé"
+      ],
       "categorie": "Sport · 2026",
       "weetje": "De eerste Engelsman sinds Michael Owen in 2001."
     },
     {
       "vraag": "Hoeveel rendieren trekken de slee van de Kerstman, Rudolf niet meegeteld?",
       "goed": "8",
-      "fout": ["6", "10", "12"],
+      "fout": [
+        "6",
+        "10",
+        "12"
+      ],
       "categorie": "Kerst",
       "weetje": "Ze komen uit het gedicht 'A Visit from St. Nicholas' uit 1823."
     },
     {
       "vraag": "In welk land werd 'Stille Nacht' voor het eerst gezongen?",
       "goed": "Oostenrijk",
-      "fout": ["Duitsland", "Zwitserland", "Nederland"],
+      "fout": [
+        "Duitsland",
+        "Zwitserland",
+        "Nederland"
+      ],
       "categorie": "Kerst",
       "weetje": "Op kerstavond 1818 in Oberndorf, vlak bij Salzburg."
     },
     {
       "vraag": "Hoe heet de maretak, waaronder je met kerst moet zoenen, in het Engels?",
       "goed": "Mistletoe",
-      "fout": ["Holly", "Ivy", "Poinsettia"],
+      "fout": [
+        "Holly",
+        "Ivy",
+        "Poinsettia"
+      ],
       "categorie": "Kerst",
       "weetje": "Holly is hulst, ivy is klimop en poinsettia is de kerstster."
     },
     {
       "vraag": "Welke plant heet in het Nederlands 'kerstster'?",
       "goed": "Poinsettia",
-      "fout": ["Amaryllis", "Hulst", "Cyclaam"],
+      "fout": [
+        "Amaryllis",
+        "Hulst",
+        "Cyclaam"
+      ],
       "categorie": "Kerst",
       "weetje": "De rode 'bloemen' zijn eigenlijk gekleurde blaadjes. Het echte bloemetje is piepklein en geel."
     },
     {
       "vraag": "Hoe heet het personage van Will Ferrell in de kerstfilm 'Elf'?",
       "goed": "Buddy",
-      "fout": ["Kevin", "Clark", "Max"],
+      "fout": [
+        "Kevin",
+        "Clark",
+        "Max"
+      ],
       "categorie": "Kerst",
       "weetje": "Buddy groeit op tussen de elfen op de Noordpool en gaat in New York zijn vader zoeken."
     },
     {
       "vraag": "Hoeveel armen heeft een sneeuwvlok?",
       "goed": "6",
-      "fout": ["4", "5", "8"],
+      "fout": [
+        "4",
+        "5",
+        "8"
+      ],
       "categorie": "Kerst",
       "weetje": "Door de manier waarop watermoleculen aan elkaar vastklikken. De kans dat twee vlokken precies hetzelfde zijn is bijna nul."
     },
     {
       "vraag": "Wie schilderde 'Het meisje met de parel'?",
       "goed": "Johannes Vermeer",
-      "fout": ["Rembrandt", "Frans Hals", "Vincent van Gogh"],
+      "fout": [
+        "Rembrandt",
+        "Frans Hals",
+        "Vincent van Gogh"
+      ],
       "categorie": "Algemeen",
       "weetje": "Het hangt in het Mauritshuis in Den Haag."
     },
     {
       "vraag": "Wat is de hoofdstad van Australië?",
       "goed": "Canberra",
-      "fout": ["Sydney", "Melbourne", "Perth"],
+      "fout": [
+        "Sydney",
+        "Melbourne",
+        "Perth"
+      ],
       "categorie": "Algemeen",
       "weetje": "Canberra werd gebouwd als compromis, omdat Sydney en Melbourne het niet eens werden."
     }
