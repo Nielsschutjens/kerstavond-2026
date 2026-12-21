@@ -463,3 +463,7 @@ body.home { font-size: clamp(15px, 4.4vw, 19px); min-height: 100dvh; display: fl
 .home .mascot { width: min(11em, 30vw); flex: none; }
 .home .tag { font-size: 1.3em; }
 .home .bubble { font-size: 1.35em; }
+
+/* geen dubbele titel: het kleine label verdwijnt waar de grote titel er al staat */
+body.player:has(#p-join.on) header { display: none; }
+body.host:has(#s-lobby.on) .topbar .mini-logo { visibility: hidden; }
