@@ -304,6 +304,182 @@
   ],
   "reserve": [
     {
+      "vraag": "Hoeveel harten heeft een octopus?",
+      "goed": "3",
+      "fout": [
+        "1",
+        "2",
+        "8"
+      ],
+      "categorie": "Gek & random",
+      "weetje": "Twee harten pompen bloed langs de kieuwen. Het derde pompt het door de rest van het lijf. En zijn bloed is blauw!"
+    },
+    {
+      "vraag": "Welke kleur heeft de huid van een ijsbeer?",
+      "goed": "Zwart",
+      "fout": [
+        "Wit",
+        "Roze",
+        "Grijs"
+      ],
+      "categorie": "Gek & random",
+      "weetje": "Zijn haren zijn eigenlijk doorzichtig en hol. Ze lijken wit doordat ze het licht weerkaatsen."
+    },
+    {
+      "vraag": "Hoeveel zaadjes zitten er gemiddeld op een aardbei?",
+      "goed": "Zo'n 200",
+      "fout": [
+        "Zo'n 20",
+        "Zo'n 50",
+        "Zo'n 1000"
+      ],
+      "categorie": "Gek & random",
+      "weetje": "Die pitjes zijn eigenlijk de echte vruchtjes. Daarom is een aardbei plantkundig geen bes."
+    },
+    {
+      "vraag": "Hoe lang kan een luiaard zijn adem inhouden?",
+      "goed": "Tot 40 minuten",
+      "fout": [
+        "2 minuten",
+        "10 minuten",
+        "2 uur"
+      ],
+      "categorie": "Gek & random",
+      "weetje": "Luiaards zijn verrassend goede zwemmers. Onder water vertragen ze hun hartslag."
+    },
+    {
+      "vraag": "Welk land heeft de meeste eilanden?",
+      "goed": "Zweden",
+      "fout": [
+        "Indonesië",
+        "Griekenland",
+        "Filipijnen"
+      ],
+      "categorie": "Gek & random",
+      "weetje": "Zweden telt ruim 267.000 eilanden. De meeste zijn piepklein en onbewoond."
+    },
+    {
+      "vraag": "Wat is het enige zoogdier dat echt kan vliegen?",
+      "goed": "De vleermuis",
+      "fout": [
+        "De vliegende eekhoorn",
+        "De vliegende maki",
+        "De suikereekhoorn"
+      ],
+      "categorie": "Gek & random",
+      "weetje": "De andere drie zweven alleen van boom naar boom. Een vleermuis klappert echt met zijn vleugels."
+    },
+    {
+      "vraag": "Welke kleur heeft het zweet van een nijlpaard?",
+      "goed": "Roodoranje",
+      "fout": [
+        "Blauw",
+        "Groen",
+        "Doorzichtig"
+      ],
+      "categorie": "Gek & random",
+      "weetje": "Het is geen bloed. Het werkt als een natuurlijke zonnebrandcrème."
+    },
+    {
+      "vraag": "Hoeveel botten heeft een pasgeboren baby ongeveer?",
+      "goed": "Zo'n 300",
+      "fout": [
+        "Zo'n 100",
+        "206",
+        "Zo'n 500"
+      ],
+      "categorie": "Gek & random",
+      "weetje": "Een volwassene heeft er 206. Veel botjes groeien tijdens het opgroeien aan elkaar vast."
+    },
+    {
+      "vraag": "Hoeveel hoger wordt de Eiffeltoren in de zomer?",
+      "goed": "Zo'n 15 cm",
+      "fout": [
+        "1 millimeter",
+        "2 meter",
+        "Niets"
+      ],
+      "categorie": "Gek & random",
+      "weetje": "IJzer zet uit door de warmte. In de winter krimpt de toren weer."
+    },
+    {
+      "vraag": "Hoe oud werd de oudste kat ooit?",
+      "goed": "38 jaar",
+      "fout": [
+        "21 jaar",
+        "29 jaar",
+        "45 jaar"
+      ],
+      "categorie": "Gek & random",
+      "weetje": "Ze heette Creme Puff en woonde in Texas. Ze werd 38 jaar en 3 dagen."
+    },
+    {
+      "vraag": "Waar zit het hart van een garnaal?",
+      "goed": "In zijn kop",
+      "fout": [
+        "In zijn staart",
+        "In zijn poten",
+        "Hij heeft geen hart"
+      ],
+      "categorie": "Gek & random",
+      "weetje": "Bijna al zijn belangrijke organen zitten in zijn kop."
+    },
+    {
+      "vraag": "Welke smaak kan een kat niet proeven?",
+      "goed": "Zoet",
+      "fout": [
+        "Zout",
+        "Zuur",
+        "Bitter"
+      ],
+      "categorie": "Gek & random",
+      "weetje": "Katten missen het stukje DNA voor zoete smaak. Snoepjes zeggen ze dus niks."
+    },
+    {
+      "vraag": "Hoe lang is de tong van een giraffe ongeveer?",
+      "goed": "Zo'n 50 cm",
+      "fout": [
+        "Zo'n 10 cm",
+        "Zo'n 1 meter",
+        "Zo'n 2 meter"
+      ],
+      "categorie": "Gek & random",
+      "weetje": "De tong is donker blauwpaars. Waarschijnlijk zodat hij niet verbrandt in de zon."
+    },
+    {
+      "vraag": "Hoe heet het puntje op de i?",
+      "goed": "Tittel",
+      "fout": [
+        "Stip",
+        "Pimpel",
+        "Krul"
+      ],
+      "categorie": "Gek & random",
+      "weetje": "Vandaar het gezegde 'geen jota of tittel'. Dat betekent helemaal niks."
+    },
+    {
+      "vraag": "Hoeveel procent van een komkommer is water?",
+      "goed": "Zo'n 96%",
+      "fout": [
+        "Zo'n 50%",
+        "Zo'n 75%",
+        "100%"
+      ],
+      "categorie": "Gek & random",
+      "weetje": "Daarmee is hij een van de natste groenten die er is."
+    },
+    {
+      "vraag": "Hoe heet een groep flamingo's in het Engels?",
+      "goed": "A flamboyance",
+      "fout": [
+        "A pinkie",
+        "A party",
+        "A blush"
+      ],
+      "categorie": "Gek & random",
+      "weetje": "Ze zijn roze door hun eten. Garnaaltjes en algen zitten vol kleurstof."
+    },
+    {
       "vraag": "Wat is het hoogste punt van het Koninkrijk der Nederlanden?",
       "goed": "Mount Scenery",
       "fout": [
