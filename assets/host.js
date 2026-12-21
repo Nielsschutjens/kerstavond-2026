@@ -252,8 +252,8 @@ async function resumeGame(saved) {
 function startGame() {
   if (game.phase !== 'lobby' || playerList().length === 0) return;
   Sound.unlock();
-  const n = Number($('#qcount').value) || data.vragen.length;
-  game.questions = shuffle(data.vragen).slice(0, n).map((q) => {
+  // altijd alle vragen uit 'vragen', in een willekeurige volgorde
+  game.questions = shuffle(data.vragen).map((q) => {
     const opts = shuffle([q.goed, ...q.fout]);
     if (q.afbeelding) new Image().src = q.afbeelding; // alvast laden
     return { text: q.vraag, cat: q.categorie || '', fact: q.weetje || '', img: q.afbeelding || '', answers: opts, correct: opts.indexOf(q.goed) };
@@ -381,7 +381,7 @@ function playAgain() {
 }
 
 /* ---------- lobby ---------- */
-const LOBBY_LINES = ['Wie durft er mee te doen?!', 'Scan die QR-code! 📱', 'Ik heb er zó veel zin in 🎄', 'Pak een oliebol en doe mee!', 'Bedenk een gekke bijnaam 🎲', 'Wie wordt de kerstquiz-koning? 👑'];
+const LOBBY_LINES = ['Wie durft er mee te doen?!', 'Scan die QR-code! 📱', 'Ik heb er zó veel zin in 🎄', 'Pak een oliebol en doe mee!', 'Wie wordt de kerstquiz-koning? 👑'];
 function lobbySay(text) {
   const b = $('#b-lobby');
   b.textContent = text;
@@ -396,9 +396,6 @@ function showLobby() {
   qr.addData(url.href);
   qr.make();
   $('#qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true, alt: 'QR-code om mee te doen' });
-  const total = data.vragen.length;
-  const opts = [10, 15, 20].filter((n) => n < total);
-  $('#qcount').innerHTML = opts.map((n) => `<option value="${n}">${n}</option>`).join('') + `<option value="${total}" selected>Alle ${total}</option>`;
   setMood($('#m-lobby'), 'happy');
   clearInterval(lobbyLineTimer);
   lobbyLineTimer = setInterval(() => { if (game.phase === 'lobby') lobbySay(pick(LOBBY_LINES)); }, 7000);
