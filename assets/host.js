@@ -390,7 +390,8 @@ function lobbySay(text) {
 function showLobby() {
   show('s-lobby');
   const url = new URL('join.html?pin=' + game.pin, location.href);
-  $('#join-url').textContent = url.host + url.pathname.replace(/\/join\.html$/, '/join.html');
+  // mag na elke / afbreken, zodat het adres netjes onder de QR-code past
+  $('#join-url').innerHTML = esc(url.host + url.pathname).replace(/\//g, '/<wbr>');
   $('#pin').textContent = game.pin;
   const qr = qrcode(0, 'M');
   qr.addData(url.href);

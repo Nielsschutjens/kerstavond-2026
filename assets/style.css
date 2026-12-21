@@ -169,44 +169,44 @@ body.host {
 #s-start .card { padding: 1.4em 2em; max-width: 30em; }
 #s-start h2 { font-family: var(--title); margin: .2em 0; font-size: 1.8em; }
 
-/* lobby */
-#s-lobby .lobby-title { text-align: center; font-size: 3.3em; line-height: 1; margin-top: .1em; }
+/* lobby
+   Titel bovenaan in het midden. Daaronder één gecentreerd blok (QR-code + spelers) en onderin
+   een balk met dezelfde breedte: Start links (lijnt met de QR-code), Kwibus rechts (lijnt met de spelers).
+   Vaste maten: 1.6em tussen blokken, ±0.6em binnen een blok. */
+#s-lobby { padding-bottom: 1.6em; --lobby-w: min(100%, 60em); }
+#s-lobby .lobby-title { text-align: center; font-size: 3.3em; line-height: 1; margin: .15em 0 0; }
 #s-lobby .lobby-title .yr { color: var(--xred); }
-#s-lobby .lobby-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: auto 1fr; gap: 2.2em; margin-top: 1.9em; align-items: start; }
-.qr-card { padding: .8em .8em .4em; transform: rotate(-2deg); display: flex; flex-direction: column; align-items: center; background: #fff; }
-.qr-card #qr { width: min(39vh, 34vw); aspect-ratio: 1; }
+#s-lobby .lobby-grid { flex: 1; min-height: 0; width: var(--lobby-w); margin: 1.6em auto 0; display: grid; grid-template-columns: auto 1fr; column-gap: 3.2em; align-items: start; }
+.qr-col { width: min-content; display: flex; flex-direction: column; align-items: center; }
+.qr-card { padding: .8em .8em .6em; display: flex; flex-direction: column; align-items: center; background: #fff; }
+.qr-card #qr { width: min(38vh, 32vw); aspect-ratio: 1; }
 .qr-card #qr svg { width: 100%; height: 100%; display: block; }
-.qr-card .cap { font-family: var(--title); font-size: 1.35em; margin-top: .15em; }
-.join-col { display: flex; flex-direction: column; min-height: 0; height: 100%; }
-.join-how { font-family: var(--title); font-size: 2em; line-height: 1.15; }
-.join-alt { font-size: 1.05em; opacity: .7; margin-top: .3em; }
-.join-alt b { font-family: var(--title); white-space: nowrap; }
-.join-alt #pin { letter-spacing: .08em; }
-.players-head { font-family: var(--title); font-size: 1.3em; margin-top: 1em; display: flex; gap: .5em; align-items: baseline; }
-.players-head small { font-family: var(--hand); font-size: .65em; opacity: .6; }
-.players { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-wrap: wrap; align-content: flex-start; gap: .5em .6em; padding: .4em .2em; }
+.qr-card .cap { font-family: var(--title); font-size: 1.6em; line-height: 1; margin-top: .4em; white-space: nowrap; }
+.join-alt { margin-top: .7em; text-align: center; font-size: 1em; line-height: 1.35; opacity: .7; }
+.join-alt b { font-family: var(--title); }
+.join-alt #pin { letter-spacing: .08em; white-space: nowrap; }
+.join-col { display: flex; flex-direction: column; min-width: 0; min-height: 0; height: 100%; padding-top: .3em; }
+.players-head { font-family: var(--title); font-size: 1.6em; line-height: 1; }
+.players { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-wrap: wrap; align-content: flex-start; gap: .6em; margin-top: .6em; padding: .15em .1em .3em; }
 .player-bubble {
-  font-family: var(--title); font-size: 1.4em; background: #fff; border: 2.5px solid var(--ink); border-radius: var(--wob3);
-  padding: .15em .8em .2em; box-shadow: 3px 3px 0 var(--ink); cursor: pointer; animation: bubble-in .5s cubic-bezier(.3, 1.7, .5, 1) both;
+  font-family: var(--title); font-size: 1.4em; line-height: 1.1; background: #fff; border: 2.5px solid var(--ink); border-radius: var(--wob3);
+  padding: .2em .75em .25em; box-shadow: 3px 3px 0 var(--ink); cursor: pointer; animation: bubble-in .5s cubic-bezier(.3, 1.7, .5, 1) both;
 }
-.player-bubble:nth-child(4n+1) { background: #ffe3e3; transform: rotate(-2deg); }
-.player-bubble:nth-child(4n+2) { background: #d0ebff; transform: rotate(1.5deg); }
-.player-bubble:nth-child(4n+3) { background: #fff3bf; transform: rotate(-1deg); }
-.player-bubble:nth-child(4n) { background: #d3f9d8; transform: rotate(2deg); }
+.player-bubble:nth-child(4n+1) { background: #ffe3e3; transform: rotate(-1.2deg); }
+.player-bubble:nth-child(4n+2) { background: #d0ebff; transform: rotate(1deg); }
+.player-bubble:nth-child(4n+3) { background: #fff3bf; transform: rotate(-.6deg); }
+.player-bubble:nth-child(4n) { background: #d3f9d8; transform: rotate(1.2deg); }
 .player-bubble.off { opacity: .4; }
 .player-bubble:hover { text-decoration: line-through; }
 @keyframes bubble-in { 0% { opacity: 0; scale: .2; } 100% { opacity: 1; scale: 1; } }
 .empty-hint { opacity: .55; font-size: 1.1em; padding: .3em 0; }
-.lobby-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 1em; }
+.lobby-foot { position: relative; width: var(--lobby-w); margin: 1.6em auto 0; display: flex; align-items: flex-end; }
 .mascot-wrap { display: flex; align-items: center; gap: 1em; }
 .mascot-wrap .mascot { width: 7.2em; }
-.start-box { display: flex; align-items: center; gap: 1.2em; }
-/* lobby: Start-knop links, Kwibus (groter) rechtsonder met het wolkje links van hem */
-.lobby-foot .mascot-wrap { flex-direction: row-reverse; }
+.start-box { display: flex; align-items: center; }
+.lobby-foot .mascot-wrap { position: absolute; right: 0; bottom: 0; flex-direction: row-reverse; gap: 1.2em; }
 .lobby-foot .mascot { width: 9em; }
 .lobby-foot .bubble::before { left: auto; right: -12px; border-left: none; border-bottom: none; border-right: 3px solid var(--ink); border-top: 3px solid var(--ink); }
-.start-box label { font-size: 1.05em; display: flex; flex-direction: column; align-items: flex-end; }
-.start-box select { font-family: var(--title); font-size: 1.1em; border: 2.5px solid var(--ink); border-radius: var(--wob2); padding: .1em .5em; background: #fff; }
 
 /* vraagscherm */
 .q-head { display: flex; align-items: center; justify-content: space-between; gap: 1em; }

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&family=Rubik+Doodle+Shadow&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=9">
+  <link rel="stylesheet" href="assets/style.css?v=12">
 </head>
 <body class="host">
   <div id="garland"></div>
@@ -36,14 +36,15 @@
     <section class="screen" id="s-lobby">
       <h1 class="logo lobby-title boil">De Grote Kerstavond Quiz <span class="yr">2026</span></h1>
       <div class="lobby-grid">
-        <div class="qr-card doodle">
-          <div id="qr"></div>
-          <div class="cap">Scan mij!</div>
+        <div class="qr-col">
+          <div class="qr-card doodle">
+            <div id="qr"></div>
+            <div class="cap">Scan de QR-code</div>
+          </div>
+          <div class="join-alt">Lukt scannen niet? Ga naar <b id="join-url">…</b> en typ de code <b id="pin">·····</b></div>
         </div>
         <div class="join-col">
-          <div class="join-how">Scan de QR-code</div>
-          <div class="join-alt">Lukt scannen niet? Ga naar <b id="join-url">…</b> en typ de code <b id="pin">·····</b></div>
-          <div class="players-head"><span><b id="pcount">0</b> spelers</span></div>
+          <div class="players-head"><b id="pcount">0</b> spelers</div>
           <div class="players" id="players"></div>
         </div>
       </div>
@@ -110,7 +111,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.js"></script>
-  <script src="assets/common.js?v=9"></script>
-  <script src="assets/host.js?v=9"></script>
+  <script src="assets/common.js?v=12"></script>
+  <script src="assets/host.js?v=12"></script>
 </body>
 </html>
