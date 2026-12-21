@@ -173,13 +173,13 @@ body.host {
    Titel bovenaan in het midden. Daaronder één gecentreerd blok (QR-code + spelers) en onderin
    een balk met dezelfde breedte: Start links (lijnt met de QR-code), Kwibus rechts (lijnt met de spelers).
    Vaste maten: 1.6em tussen blokken, ±0.6em binnen een blok. */
-#s-lobby { padding-bottom: 1.6em; --lobby-w: min(100%, 60em); }
-#s-lobby .lobby-title { text-align: center; font-size: 3.3em; line-height: 1; margin: .15em 0 0; }
+#s-lobby { padding-bottom: 1.6em; --lobby-w: min(100%, 60em); --qr-w: min(35vh, 32vw); }
+#s-lobby .lobby-title { text-align: center; font-size: 3.3em; line-height: 1; margin: -.15em 0 0; }
 #s-lobby .lobby-title .yr { color: var(--xred); }
-#s-lobby .lobby-grid { flex: 1; min-height: 0; width: var(--lobby-w); margin: 1.6em auto 0; display: grid; grid-template-columns: auto 1fr; column-gap: 3.2em; align-items: start; }
+#s-lobby .lobby-grid { flex: 1; min-height: 0; width: var(--lobby-w); margin: 3.6em auto 0; display: grid; grid-template-columns: auto 1fr; column-gap: 3.2em; align-items: start; }
 .qr-col { width: min-content; display: flex; flex-direction: column; align-items: center; }
 .qr-card { padding: .8em .8em .6em; display: flex; flex-direction: column; align-items: center; background: #fff; }
-.qr-card #qr { width: min(38vh, 32vw); aspect-ratio: 1; }
+.qr-card #qr { width: var(--qr-w); aspect-ratio: 1; }
 .qr-card #qr svg { width: 100%; height: 100%; display: block; }
 .qr-card .cap { font-family: var(--title); font-size: 1.6em; line-height: 1; margin-top: .4em; white-space: nowrap; }
 .join-alt { margin-top: .7em; text-align: center; font-size: 1em; line-height: 1.35; opacity: .7; }
@@ -204,6 +204,7 @@ body.host {
 .mascot-wrap { display: flex; align-items: center; gap: 1em; }
 .mascot-wrap .mascot { width: 7.2em; }
 .start-box { display: flex; align-items: center; }
+.lobby-foot .start-box { width: calc(var(--qr-w) + 1.6em + 5px); justify-content: center; } /* precies onder de QR-code */
 .lobby-foot .mascot-wrap { position: absolute; right: 0; bottom: 0; flex-direction: row-reverse; gap: 1.2em; }
 .lobby-foot .mascot { width: 9em; }
 .lobby-foot .bubble::before { left: auto; right: -12px; border-left: none; border-bottom: none; border-right: 3px solid var(--ink); border-top: 3px solid var(--ink); }

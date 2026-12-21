@@ -201,9 +201,8 @@ function render() {
   }
 }
 function renderLobby() {
-  const n = st.pl.length;
-  showWait(`Je bent binnen! 🎉`, 'Kijk naar het grote scherm.<br>We wachten tot de host op Start drukt…', 'happy',
-    `<p class="hint">${n} ${n === 1 ? 'speler' : 'spelers'} in de lobby</p><button class="linkish" id="other-name">Andere naam kiezen</button>`);
+  showWait(`Je bent binnen! 🎉`, 'Kijk naar het grote scherm.', 'happy',
+    `<button class="linkish" id="other-name">Andere naam kiezen</button>`);
   $('#other-name').onclick = changeName;
 }
 function renderIntro() {

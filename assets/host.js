@@ -386,6 +386,7 @@ function lobbySay(text) {
   const b = $('#b-lobby');
   b.textContent = text;
   b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+  fitPlayers(); // een langer zinnetje kan het wolkje hoger maken
 }
 function showLobby() {
   show('s-lobby');
@@ -426,7 +427,31 @@ function renderPlayers() {
   if (!list.length) box.insertAdjacentHTML('beforeend', '<div class="empty-hint">Nog niemand… scan de QR-code om mee te doen! 👀</div>');
   $('#pcount').textContent = list.length;
   $('#btn-start').disabled = list.length === 0;
+  fitPlayers();
 }
+/* Veel spelers? Maak de naamballonnetjes kleiner tot ze boven het wolkje van Kwibus passen. */
+function fitPlayers() {
+  const box = $('#players');
+  if (!box || !$('#s-lobby').classList.contains('on')) return;
+  const bubbles = $$('.player-bubble', box);
+  const boxRect = box.getBoundingClientRect();
+  const kwibus = $('.lobby-foot .mascot-wrap').getBoundingClientRect(); // Kwibus + wolkje rechtsonder
+  // gemeten met offsetTop/offsetLeft: die negeren de pop-animatie van nieuwe ballonnetjes
+  const fits = () => bubbles.every((el) => {
+    const bottom = boxRect.top + (el.offsetTop - box.offsetTop) + el.offsetHeight;
+    const right = boxRect.left + (el.offsetLeft - box.offsetLeft) + el.offsetWidth;
+    if (bottom > boxRect.bottom) return false;
+    return right < kwibus.left || bottom < kwibus.top - 12;
+  });
+  let size = 1;
+  box.style.fontSize = '';
+  while (size > 0.6 && !fits()) {
+    size -= 0.05;
+    box.style.fontSize = size.toFixed(2) + 'em';
+  }
+}
+addEventListener('resize', fitPlayers);
+document.fonts?.ready.then(fitPlayers);
 function kick(id) {
   const p = game.players[id];
   if (!p || !confirm(`${p.name} uit het spel zetten?`)) return;
