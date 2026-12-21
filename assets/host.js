@@ -387,12 +387,16 @@ function playAgain() {
 }
 
 /* ---------- lobby ---------- */
-const LOBBY_LINES = ['Wie durft er mee te doen?!', 'Ik heb er zó veel zin in 🎄', 'Wie wordt de kerstquiz-koning? 👑', 'Ik heb stiekem al gespiekt… grapje! 🙈', 'Nog even en dan gaan we los!', 'Snel nog een kerstkransje pakken 🍪', 'Ik ben de jury én de mascotte 😎'];
+const LOBBY_LINES = ['Wie durft er mee te doen?!', 'Ik heb er zó veel zin in 🎄', 'Wie wint de kerstquiz? 🏆', 'Ik heb stiekem al gespiekt… grapje! 🙈', 'Nog even en dan gaan we los!', 'Snel nog een kerstkransje pakken 🍪', 'Ik ben de jury én de mascotte 😎'];
 function lobbySay(text) {
   const b = $('#b-lobby');
   b.textContent = text;
   b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
-  fitPlayers(); // een langer zinnetje kan het wolkje hoger maken
+  // altijd op één regel: bij een lange naam worden de letters iets kleiner, zodat het wolkje niet tegen Start aan komt
+  b.style.fontSize = '';
+  const room = () => b.getBoundingClientRect().left - $('#btn-start').getBoundingClientRect().right;
+  for (let s = 1; s > 0.6 && room() < 24; s -= 0.05) b.style.fontSize = `${(1.3 * (s - 0.05)).toFixed(2)}em`;
+  fitPlayers();
 }
 function showLobby() {
   show('s-lobby');
