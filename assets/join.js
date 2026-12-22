@@ -381,7 +381,7 @@ function renderPodium() {
   const score = idx >= 0 ? st.pl[idx][2] : 0;
   if (pos >= 1 && pos <= 3 && revealed) {
     const t = pos === 1 ? 'Jij hebt gewonnen!!! 🏆' : `Jij bent ${pos}e! Op het podium!`;
-    showWait(`${medal} ${t}`, `${score} punten. ${pos === 1 ? 'Kerstquiz-koning(in)! 👑' : 'Wat een topper! 🎄'}`, 'cheer');
+    showWait(`${medal} ${t}`, `${score} punten. ${pos === 1 ? 'Quizkampioen! 👑' : 'Wat een topper! 🎄'}`, 'cheer');
     confettiRain(pos === 1 ? 4000 : 2000);
     buzz([60, 40, 60, 40, 120]);
   } else if (step < 3) {
