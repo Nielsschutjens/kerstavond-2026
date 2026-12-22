@@ -32,7 +32,7 @@ mountMascot($('#m-intro'), 'think');
 mountMascot($('#m-board'), 'idle');
 mountMascot($('#m-podium'), 'idle');
 $('#q-center').innerHTML = `
-  <figure class="photo-card" id="q-photo" hidden><div class="pc-pic"><img alt=""><video muted playsinline preload="auto" hidden></video></div><figcaption></figcaption><div class="pc-kwibus"></div></figure>
+  <figure class="photo-card" id="q-photo" hidden><div class="pc-pic"><img alt=""><video muted playsinline preload="auto" hidden></video></div><div class="pc-kwibus"></div></figure>
   <div class="mascot-wrap" id="q-think"><div id="m-q"></div><div class="bubble" id="b-q">Hmm… 🤔</div></div>
   <div class="chart" id="chart" hidden></div>`;
 mountMascot($('#m-q'), 'think');
@@ -274,7 +274,7 @@ function startGame() {
   game.questions = shuffle(data.vragen).map((q) => {
     const opts = shuffle([q.goed, ...q.fout]);
     if (q.afbeelding) preload(q.afbeelding); // alvast laden
-    return { text: q.vraag, cat: q.categorie || '', fact: q.weetje || '', img: q.afbeelding || '', credit: q.fotobron || '',
+    return { text: q.vraag, cat: q.categorie || '', fact: q.weetje || '', img: q.afbeelding || '',
       fit: q.fotopas || '', bg: q.fotoachtergrond || '', focus: q.fotofocus || '', start: +q.fotostart || 0, answers: opts, correct: opts.indexOf(q.goed) };
   });
   for (const p of playerList()) { p.score = 0; p.streak = 0; p.best = 0; p.answers = {}; }
@@ -518,7 +518,6 @@ function renderQ() {
     card.hidden = !q.img;
     card.style.setProperty('--pc-bg', q.bg || '');
     card.style.setProperty('--pc-focus', q.focus || '');
-    $('figcaption', card).textContent = q.credit || '';
     card.classList.toggle('left', game.qi % 2 === 1); // Kwibus de ene keer links, de andere keer rechts
     card.classList.toggle('contain', q.fit === 'heel' || /\.svg$/i.test(q.img)); // vlag, fles e.d. helemaal laten zien
     setMood($('.pc-kwibus', card), game.phase === 'intro' ? ['shock', 'happy', 'think'][game.qi % 3] : 'think');
@@ -667,12 +666,12 @@ function renderPodium(final) {
     $('#podium-title').textContent = r[0] ? `🎉 ${r[0].name} wint de Kerstavond Quiz! 🎉` : 'Klaar! 🎉';
     setMood($('#m-podium'), 'cheer');
     $('#rest').innerHTML = r.slice(3, 10).map((p) => `${p.rank}. ${esc(p.name)} (${p.score})`).join(' · ');
-    $('#btn-new').hidden = false;
+    $('#podium-end').hidden = false;
   } else {
     $('#podium-title').textContent = '🥁 Tromgeroffel…';
     setMood($('#m-podium'), 'think');
     $('#rest').textContent = '';
-    $('#btn-new').hidden = true;
+    $('#podium-end').hidden = true;
   }
 }
 async function runPodium() {
