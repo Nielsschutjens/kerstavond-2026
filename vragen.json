@@ -1,5 +1,5 @@
 {
-  "_uitleg": "Alle vragen onder 'vragen' doen mee (in willekeurige volgorde, antwoorden worden ook geschud). 'reserve' doet NIET mee: verplaats een vraag tussen de twee lijsten om te wisselen. Elke vraag: vraag, goed (1 antwoord), fout (precies 3 antwoorden), categorie, een optioneel weetje dat na de vraag op het grote scherm verschijnt en een optionele afbeelding (pad naar een plaatje, bijvoorbeeld assets/vlaggen/nepal.svg). Optioneel bij een afbeelding: fotobron (maker en licentie, staat niet op het scherm; zet hem ook in de lijst in de README), fotopas 'heel' (niet bijsnijden), fotoachtergrond (kleur naast een hele foto) en fotofocus (welk deel zichtbaar blijft bij bijsnijden, bijvoorbeeld '50% 20%'). Een .webm of .mp4 speelt als stil filmpje in een lus, vanaf fotostart seconden.",
+  "_uitleg": "Alle vragen onder 'vragen' doen mee (in willekeurige volgorde, antwoorden worden ook geschud). 'reserve' doet NIET mee: verplaats een vraag tussen de twee lijsten om te wisselen. Elke vraag: vraag, goed (1 antwoord), fout (precies 3 antwoorden), categorie, een optioneel weetje dat na de vraag op het grote scherm verschijnt en een optionele afbeelding (pad naar een plaatje, bijvoorbeeld assets/vlaggen/nepal.svg). Optioneel bij een afbeelding: fotobron (maker en licentie, staat niet op het scherm; zet hem ook in de lijst in de README), fotopas 'heel' (niet bijsnijden), fotoachtergrond (kleur naast een hele foto) en fotofocus (welk deel zichtbaar blijft bij bijsnijden, bijvoorbeeld '50% 20%'). Een .webm of .mp4 speelt als stil filmpje in een lus, vanaf fotostart seconden. Met kwibusopfoto true staat er geen losse Kwibus naast de foto (handig als hij er zelf al op staat).",
   "titel": "De Grote Kerstavond Quiz 2026",
   "tijdPerVraag": 20,
   "vragen": [
@@ -22,13 +22,12 @@
       "fout": [
         "De Basiliek",
         "Bar le Duc",
-        "De Ridder"
+        "Bossche Brouwers"
       ],
       "categorie": "Zoute Bek",
-      "weetje": "Het Veulen zit aan de Korenbrugstraat. Bossche Brouwers schenkt 'm ook. Daarom staat die er niet tussen 😉",
-      "afbeelding": "assets/fotos/zoute-bek.webp",
-      "fotopas": "heel",
-      "fotoachtergrond": "#fff"
+      "weetje": "Het Veulen zit aan de Korenbrugstraat. Proost! 🍻",
+      "afbeelding": "assets/fotos/q02-kwibus-en-eend.gif",
+      "kwibusopfoto": true
     },
     {
       "vraag": "Hoeveel procent alcohol zit er in Zoute Bek?",

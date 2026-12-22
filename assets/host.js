@@ -32,12 +32,11 @@ mountMascot($('#m-intro'), 'think');
 mountMascot($('#m-board'), 'idle');
 mountMascot($('#m-podium'), 'idle');
 $('#q-center').innerHTML = `
-  <figure class="photo-card" id="q-photo" hidden><div class="pc-pic"><img alt=""><video muted playsinline preload="auto" hidden></video></div><div class="pc-kwibus"></div></figure>
+  <figure class="photo-card" id="q-photo" hidden><div class="pc-pic"><img alt=""><video muted playsinline preload="auto" hidden></video></div></figure>
   <div class="mascot-wrap" id="q-think"><div id="m-q"></div><div class="bubble" id="b-q">Hmm… 🤔</div></div>
   <div class="chart" id="chart" hidden></div>`;
 mountMascot($('#m-q'), 'think');
 // Kwibus staat bij elke foto op de hoek van het fotokaartje
-for (const k of $$('.pc-kwibus')) mountMascot(k, 'think');
 // filmpjes lopen in een lus vanaf 'fotostart' (zo sla je bijv. een titelkaart over)
 for (const v of $$('.photo-card video')) {
   v.addEventListener('loadedmetadata', () => { const s = +v.dataset.start || 0; if (s && v.currentTime < s) v.currentTime = s; });
@@ -205,9 +204,18 @@ function onAnswer({ id, name, q, c }) {
   p.answers[q] = { c, ok, pts, ms: elapsed };
   ack();
   Sound.click();
-  $('#ans-count').textContent = playerList().filter((x) => x.answers[q]).length;
+  showAnswerCount(true);
   save();
   checkAllAnswered();
+}
+/* teller rechts; Kwibus duikt ernaast op zodra het eerste antwoord binnen is en springt bij elk volgend antwoord.
+   Zijn gezicht wisselt gewoon af en verklapt dus niet of een antwoord goed was. */
+function showAnswerCount(fresh) {
+  const n = playerList().filter((x) => x.answers[game.qi]).length;
+  $('#ans-count').textContent = n;
+  const k = $('#m-ans');
+  k.hidden = n === 0 || !!game.questions[game.qi].kwibus; // staat hij al op de foto, dan niet nog een keer
+  if (n) setMood(k, fresh ? ['happy', 'cheer', 'shock'][(n - 1) % 3] : 'happy');
 }
 function checkAllAnswered() {
   const ids = [...online.keys()].filter((id) => game.players[id]);
@@ -275,7 +283,7 @@ function startGame() {
     const opts = shuffle([q.goed, ...q.fout]);
     if (q.afbeelding) preload(q.afbeelding); // alvast laden
     return { text: q.vraag, cat: q.categorie || '', fact: q.weetje || '', img: q.afbeelding || '',
-      fit: q.fotopas || '', bg: q.fotoachtergrond || '', focus: q.fotofocus || '', start: +q.fotostart || 0, answers: opts, correct: opts.indexOf(q.goed) };
+      fit: q.fotopas || '', bg: q.fotoachtergrond || '', focus: q.fotofocus || '', start: +q.fotostart || 0, kwibus: !!q.kwibusopfoto, answers: opts, correct: opts.indexOf(q.goed) };
   });
   for (const p of playerList()) { p.score = 0; p.streak = 0; p.best = 0; p.answers = {}; }
   game.qi = -1;
@@ -518,9 +526,8 @@ function renderQ() {
     card.hidden = !q.img;
     card.style.setProperty('--pc-bg', q.bg || '');
     card.style.setProperty('--pc-focus', q.focus || '');
-    card.classList.toggle('left', game.qi % 2 === 1); // Kwibus de ene keer links, de andere keer rechts
+    card.classList.toggle('left', game.qi % 2 === 1); // de ene keer naar links gekanteld, de andere keer naar rechts
     card.classList.toggle('contain', q.fit === 'heel' || /\.svg$/i.test(q.img)); // vlag, fles e.d. helemaal laten zien
-    setMood($('.pc-kwibus', card), game.phase === 'intro' ? ['shock', 'happy', 'think'][game.qi % 3] : 'think');
   }
   scr.classList.toggle('has-img', !!q.img);
 
@@ -541,7 +548,7 @@ function renderQ() {
     return `<div class="ans a${i} ${cls}" style="${reveal ? 'animation:none' : ''}">${shapeSVG(i)}<span>${esc(t)}</span>${reveal && i === q.correct ? '<span class="stamp">✓</span>' : ''}</div>`;
   }).join('');
   $('#timer').hidden = reveal;
-  $('#m-r').hidden = !reveal;
+  $('#m-r').hidden = !reveal || !!q.kwibus;
   $('#q-think').hidden = reveal || !!q.img;
   $('#chart').hidden = !reveal;
   $('#q-foot').hidden = !reveal;
@@ -549,7 +556,9 @@ function renderQ() {
   if (!reveal) {
     setMood($('#m-q'), 'think');
     $('#b-q').textContent = pick(['Hmm… 🤔', 'Denk goed na!', 'Tik tak, tik tak…', 'Ik weet het! …denk ik', 'Niet spieken hè 👀']);
-    $('#q-right').innerHTML = `<b id="ans-count">${playerList().filter((p) => p.answers[game.qi]).length}</b><span>antwoorden</span>`;
+    $('#q-right').innerHTML = '<div id="m-ans" hidden></div><b id="ans-count">0</b><span>antwoorden</span>';
+    mountMascot($('#m-ans'), 'happy');
+    showAnswerCount(false);
     return;
   }
 

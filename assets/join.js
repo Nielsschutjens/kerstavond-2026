@@ -40,13 +40,15 @@ function savePending() { sessionStorage.setItem(`kerstquiz-antwoord-${pin}`, JSO
 
 /* ---------- schermen ---------- */
 function show(id) { $$('.pscreen').forEach((s) => s.classList.toggle('on', s.id === id)); window.scrollTo(0, 0); }
+/* mood null = zonder Kwibus: tijdens een vraag verschijnt hij pas als je antwoord hebt gegeven */
 function showWait(title, sub, mood = 'idle', extra = '') {
   stopBar();
   show('p-wait');
   $('#wait-title').innerHTML = title;
   $('#wait-sub').innerHTML = sub;
   $('#wait-extra').innerHTML = extra;
-  setMood($('#m-wait'), mood);
+  $('#m-wait').hidden = !mood;
+  if (mood) setMood($('#m-wait'), mood);
 }
 function showJoin(error = '') {
   stopBar();
@@ -271,7 +273,7 @@ function renderLobby() {
   $('#other-name').onclick = changeName;
 }
 function renderIntro() {
-  showWait(`Vraag ${st.qi + 1} van ${st.qn}`, 'Kijk naar het grote scherm… 👀<br>De knoppen komen zo!', 'think',
+  showWait(`Vraag ${st.qi + 1} van ${st.qn}`, 'Kijk naar het grote scherm… 👀<br>De knoppen komen zo!', null,
     `<p class="big-msg" style="font-size:1.3em">${pick(['Maak je klaar!', 'Vingers warm? 🖐️', 'Daar gaan we!', 'Focus! 🧠'])}</p>`);
 }
 function answeredNow() {
@@ -283,7 +285,7 @@ function renderQuestion(changed) {
     return;
   }
   const remain = st.rem ?? 0;
-  if (remain <= 0) { showWait('Tijd is op! ⏰', 'Wachten op de uitslag…', 'shock'); return; }
+  if (remain <= 0) { showWait('Tijd is op! ⏰', 'Wachten op de uitslag…', null); return; }
   if (changed || !$('#p-q').classList.contains('on')) {
     $('#pq-num').textContent = `Vraag ${st.qi + 1}/${st.qn}`;
     $('#pad').innerHTML = ANSWERS.map((a, i) => `<button class="${a.cls}" data-c="${i}" aria-label="${a.name}">${shapeSVG(i)}</button>`).join('');
@@ -305,7 +307,7 @@ function startBar(deadline, total) {
     const rem = deadline - performance.now();
     bar.style.transform = `scaleX(${Math.max(0, rem / total)})`;
     bar.style.background = rem < 5000 ? 'var(--xred)' : 'var(--xgreen)';
-    if (rem <= 0) { stopBar(); if (st.phase === 'question' && !answeredNow()) showWait('Tijd is op! ⏰', 'Wachten op de uitslag…', 'shock'); return; }
+    if (rem <= 0) { stopBar(); if (st.phase === 'question' && !answeredNow()) showWait('Tijd is op! ⏰', 'Wachten op de uitslag…', null); return; }
     barRAF = requestAnimationFrame(f);
   };
   f();

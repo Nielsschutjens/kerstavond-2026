@@ -33,13 +33,13 @@ Per vraag:
 }
 ```
 
-`fout` heeft altijd precies 3 antwoorden. `weetje` en `afbeelding` zijn optioneel. Een afbeelding mag een foto, GIF of stil filmpje (`.webm`/`.mp4`) zijn; die staat op een polaroid met Kwibus op de hoek. Extra knoppen bij een afbeelding: `fotobron` (maker en licentie, komt niet op het scherm; zet hem ook in de lijst hieronder), `fotopas: "heel"` (niet bijsnijden), `fotoachtergrond` (kleur naast een hele foto), `fotofocus` (welk stuk zichtbaar blijft bij bijsnijden, bijv. `"50% 20%"`) en `fotostart` (filmpje vanaf zoveel seconden laten lopen). Let op de komma's tussen de vragen: als het bestand niet klopt, meldt het host-scherm dat.
+`fout` heeft altijd precies 3 antwoorden. `weetje` en `afbeelding` zijn optioneel. Een afbeelding mag een foto, GIF of stil filmpje (`.webm`/`.mp4`) zijn; die staat groot op een polaroid. Extra knoppen bij een afbeelding: `fotobron` (maker en licentie, komt niet op het scherm; zet hem ook in de lijst hieronder), `fotopas: "heel"` (niet bijsnijden), `fotoachtergrond` (kleur naast een hele foto), `fotofocus` (welk stuk zichtbaar blijft bij bijsnijden, bijv. `"50% 20%"`), `fotostart` (filmpje vanaf zoveel seconden laten lopen) en `kwibusopfoto: true` (geen losse Kwibus ernaast, omdat hij al op de foto staat). Let op de komma's tussen de vragen: als het bestand niet klopt, meldt het host-scherm dat.
 
 ## Foto's en GIF's
 
-Het linkje "Fotobronnen" op het eindscherm van de quiz wijst naar deze lijst. De beelden in de tabel komen van Wikimedia Commons en zijn vrij te gebruiken (publiek domein, CC0, CC BY of CC BY-SA). Sommige zijn verkleind of bijgesneden (de beker, de maan). `zoute-bek.webp` is aangeleverd door de organisatie; het alcoholpercentage is van het etiket gehaald, want dat is het antwoord op een andere vraag.
+Het linkje "Fotobronnen" op het eindscherm van de quiz wijst naar deze lijst. De beelden in de tabel komen van Wikimedia Commons en zijn vrij te gebruiken (publiek domein, CC0, CC BY of CC BY-SA). Sommige zijn verkleind of bijgesneden (de beker, de maan).
 
-Deze 8 GIF's zijn voor deze quiz met AI gemaakt (Higgsfield): `q10-wombat-wc.gif`, `q11-fruitdisco.gif`, `q14-wacht-kat.gif`, `q15-kipkoekoek.gif`, `q19-coole-bij.gif`, `q20-slaapplaneet.gif`, `q23-elandcamper.gif`, `q25-darts.gif`.
+Deze 9 GIF's zijn voor deze quiz met AI gemaakt (Higgsfield): `q02-kwibus-en-eend.gif` (Kwibus met de eend van de organisatie), `q10-wombat-wc.gif`, `q11-fruitdisco.gif`, `q14-wacht-kat.gif`, `q15-kipkoekoek.gif`, `q19-coole-bij.gif`, `q20-slaapplaneet.gif`, `q23-elandcamper.gif`, `q25-darts.gif`.
 
 | Bestand | Maker | Licentie | Bron |
 |---|---|---|---|
