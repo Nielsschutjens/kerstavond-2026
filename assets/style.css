@@ -495,7 +495,8 @@ body.home { font-size: clamp(15px, 4.4vw, 19px); min-height: 100dvh; display: fl
 .home .mascot-wrap { justify-content: center; max-width: 100%; }
 .home .mascot { width: min(11em, 30vw); flex: none; }
 .home .tag { font-size: 1.3em; }
-.home .bubble { font-size: 1.35em; }
+.home .bubble { font-size: min(1.35em, 3.8vw); white-space: nowrap; max-width: none; } /* altijd op één regel */
+@media (max-width: 520px) { .home .mascot { width: 23vw; } .home .mascot-wrap { gap: .7em; } }
 
 /* geen dubbele titel: het kleine label verdwijnt waar de grote titel er al staat */
 body.player:has(#p-join.on) header { display: none; }
