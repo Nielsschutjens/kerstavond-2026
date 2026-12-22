@@ -400,7 +400,7 @@ function playAgain() {
 }
 
 /* ---------- lobby ---------- */
-const LOBBY_LINES = ['Wie durft er mee te doen?!', 'Ik heb er zó veel zin in 🎄', 'Wie wint de kerstquiz? 🏆', 'Ik heb stiekem al gespiekt… grapje! 🙈', 'Nog even en dan gaan we los!', 'Snel nog een kerstkransje pakken 🍩', 'Ik ben de jury én de mascotte 😎'];
+const LOBBY_LINES = ['Wie durft er mee te doen?!', 'Wie verliest, doet de afwas 🧽', 'Wie wint de kerstquiz? 🏆', 'Ik heb stiekem al gespiekt… grapje! 🙈', 'Nog even en dan gaan we los!', 'Snel nog een kerstkransje pakken 🍩', 'Ik ben de jury én de mascotte 😎'];
 function lobbySay(text) {
   const b = $('#b-lobby');
   b.textContent = text;
