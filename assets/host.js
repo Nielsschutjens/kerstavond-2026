@@ -17,7 +17,6 @@ let phaseTimer = null;
 let stateTimer = null;
 let lastSec = null;
 let podiumToken = 0;
-let lobbyLineTimer = null;
 
 /* ---------- opbouw ---------- */
 injectDoodleDefs();
@@ -171,10 +170,7 @@ function addPlayer(id, rawName) {
   const p = { id, name, score: 0, streak: 0, best: 0, answers: {}, joinedAt: Date.now() };
   game.players[id] = p;
   Sound.funny(); // nieuwe speler: willekeurig grappig geluidje
-  if (game.phase === 'lobby') {
-    setMood($('#m-lobby'), 'cheer');
-    lobbySay(`Welkom, ${name}! 👋`);
-  }
+  if (game.phase === 'lobby') setMood($('#m-lobby'), 'cheer');
   save();
   return p;
 }
@@ -282,7 +278,6 @@ function startGame() {
   game.leaderId = null;
   game.boardSnap = { leaderId: null, players: {} }; // stand bij de vorige tussenstand
   game.boardPrev = null;
-  clearInterval(lobbyLineTimer);
   Sound.sleigh();
   nextQuestion();
 }
@@ -400,17 +395,6 @@ function playAgain() {
 }
 
 /* ---------- lobby ---------- */
-const LOBBY_LINES = ['Wie durft er mee te doen?!', 'Wie verliest, doet de afwas 🧽', 'Wie wint de kerstquiz? 🏆', 'Ik heb stiekem al gespiekt… grapje! 🙈', 'Nog even en dan gaan we los!', 'Snel nog een kerstkransje pakken 🍩', 'Ik ben de jury én de mascotte 😎'];
-function lobbySay(text) {
-  const b = $('#b-lobby');
-  b.textContent = text;
-  b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
-  // altijd op één regel: bij een lange naam worden de letters iets kleiner, zodat het wolkje niet tegen Start aan komt
-  b.style.fontSize = '';
-  const room = () => b.getBoundingClientRect().left - $('#btn-start').getBoundingClientRect().right;
-  for (let s = 1; s > 0.6 && room() < 24; s -= 0.05) b.style.fontSize = `${(1.3 * (s - 0.05)).toFixed(2)}em`;
-  fitPlayers();
-}
 function showLobby() {
   show('s-lobby');
   // GitHub Pages opent join.html ook als /join: korter adres en een rustigere QR-code
@@ -424,8 +408,6 @@ function showLobby() {
   qr.make();
   $('#qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true, alt: 'QR-code om mee te doen' });
   setMood($('#m-lobby'), 'happy');
-  clearInterval(lobbyLineTimer);
-  lobbyLineTimer = setInterval(() => { if (game.phase === 'lobby') lobbySay(pick(LOBBY_LINES)); }, 7000);
   renderPlayers();
   updateChips();
 }
