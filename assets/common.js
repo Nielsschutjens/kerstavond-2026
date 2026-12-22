@@ -10,6 +10,15 @@ const CONFIG = {
   channelPrefix: 'kerstquiz-',
 };
 
+/* ---------- nette adressen (zonder .html) ---------- */
+// GitHub Pages opent host.html ook als /host; een gewone lokale server kent alleen de bestandsnaam.
+const CLEAN_URLS = location.hostname.endsWith('github.io');
+const pageUrl = (name) => (CLEAN_URLS ? name : name + '.html');
+const cleanPath = (path) => path.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+if (CLEAN_URLS && location.pathname.endsWith('.html')) {
+  history.replaceState(history.state, '', cleanPath(location.pathname) + location.search + location.hash);
+}
+
 /* ---------- kleine hulpjes ---------- */
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];

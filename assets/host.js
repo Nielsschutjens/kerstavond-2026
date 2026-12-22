@@ -397,9 +397,8 @@ function playAgain() {
 /* ---------- lobby ---------- */
 function showLobby() {
   show('s-lobby');
-  // GitHub Pages opent join.html ook als /join: korter adres en een rustigere QR-code
-  const page = location.hostname.endsWith('github.io') ? 'join' : 'join.html';
-  const url = new URL(page + '?pin=' + game.pin, location.href);
+  // kort adres (/join), dus ook een rustigere QR-code
+  const url = new URL(pageUrl('join') + '?pin=' + game.pin, location.href);
   // mag na elke / afbreken, zodat het adres netjes onder de QR-code past
   $('#join-url').innerHTML = esc(url.host + url.pathname).replace(/\//g, '/<wbr>');
   $('#pin').textContent = game.pin;

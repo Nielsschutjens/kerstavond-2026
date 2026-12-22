@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&family=Rubik+Doodle+Shadow&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=37">
+  <link rel="stylesheet" href="assets/style.css?v=38">
 </head>
 <body class="home">
   <div id="garland"></div>
@@ -17,17 +17,18 @@
     <h1 class="logo boil">De Grote<br>Kerstavond Quiz <span class="yr">2026</span></h1>
     <div class="mascot-wrap"><div id="m-home"></div><div class="bubble">Wie durft er mee te doen?!</div></div>
     <div class="choices">
-      <a class="btn green big" href="join.html">📱 Ik doe mee</a>
-      <a class="btn big" href="host.html">🖥️ Spel hosten</a>
+      <a class="btn green big" href="join">📱 Ik doe mee</a>
+      <a class="btn big" href="host">🖥️ Spel hosten</a>
     </div>
     <p class="tag">Host: open dit op de laptop of beamer. Spelers: scan de QR-code op het grote scherm.</p>
   </main>
-  <script src="assets/common.js?v=37"></script>
+  <script src="assets/common.js?v=38"></script>
   <script>
     injectDoodleDefs();
     $('#garland').innerHTML = garlandSVG(window.innerWidth < 700 ? 4 : 8);
     addSnow(10);
     mountMascot($('#m-home'), 'happy');
+    $$('.choices a').forEach((a) => { a.href = pageUrl(a.getAttribute('href')); });
   </script>
 </body>
 </html>

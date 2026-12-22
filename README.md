@@ -6,8 +6,8 @@ Live: https://nielsschutjens.github.io/kerstavond-2026/
 
 ## Zo speel je
 
-1. Open op de laptop of tv **Spel hosten** (`host.html`). Je krijgt een PIN en een QR-code.
-2. Spelers scannen de QR-code (of gaan naar `join.html` en typen de PIN), kiezen een naam (of gooien de 🎲) en zitten in de lobby.
+1. Open op de laptop of tv **Spel hosten** (`/host`). Je krijgt een PIN en een QR-code.
+2. Spelers scannen de QR-code (of gaan naar `/join` en typen de PIN), kiezen een naam (of gooien de 🎲) en zitten in de lobby.
 3. Druk op **Start!**. De vraag staat op het grote scherm, op de telefoons staan alleen de 4 gekleurde knoppen.
 4. Sneller goed antwoorden = meer punten (max 1000). Na 7, 14 en 20 vragen komt de tussenstand, aan het eind het podium met tromgeroffel.
 
