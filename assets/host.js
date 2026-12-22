@@ -42,8 +42,6 @@ for (const v of $$('.photo-card video')) {
   v.addEventListener('loadedmetadata', () => { const s = +v.dataset.start || 0; if (s && v.currentTime < s) v.currentTime = s; });
   v.addEventListener('ended', () => { v.currentTime = +v.dataset.start || 0; v.play().catch(() => {}); });
 }
-$('.q-left').insertAdjacentHTML('beforeend', '<div id="m-r" hidden></div>');
-mountMascot($('#m-r'), 'happy');
 
 /* ---------- hulpjes ---------- */
 function show(id) {
@@ -204,18 +202,12 @@ function onAnswer({ id, name, q, c }) {
   p.answers[q] = { c, ok, pts, ms: elapsed };
   ack();
   Sound.click();
-  showAnswerCount(true);
+  showAnswerCount();
   save();
   checkAllAnswered();
 }
-/* teller rechts; Kwibus duikt ernaast op zodra het eerste antwoord binnen is en springt bij elk volgend antwoord.
-   Zijn gezicht wisselt gewoon af en verklapt dus niet of een antwoord goed was. */
-function showAnswerCount(fresh) {
-  const n = playerList().filter((x) => x.answers[game.qi]).length;
-  $('#ans-count').textContent = n;
-  const k = $('#m-ans');
-  k.hidden = n === 0 || !!game.questions[game.qi].kwibus; // staat hij al op de foto, dan niet nog een keer
-  if (n) setMood(k, fresh ? ['happy', 'cheer', 'shock'][(n - 1) % 3] : 'happy');
+function showAnswerCount() {
+  $('#ans-count').textContent = playerList().filter((x) => x.answers[game.qi]).length;
 }
 function checkAllAnswered() {
   const ids = [...online.keys()].filter((id) => game.players[id]);
@@ -548,7 +540,6 @@ function renderQ() {
     return `<div class="ans a${i} ${cls}" style="${reveal ? 'animation:none' : ''}">${shapeSVG(i)}<span>${esc(t)}</span>${reveal && i === q.correct ? '<span class="stamp">✓</span>' : ''}</div>`;
   }).join('');
   $('#timer').hidden = reveal;
-  $('#m-r').hidden = !reveal || !!q.kwibus;
   $('#q-think').hidden = reveal || !!q.img;
   $('#chart').hidden = !reveal;
   $('#q-foot').hidden = !reveal;
@@ -556,9 +547,8 @@ function renderQ() {
   if (!reveal) {
     setMood($('#m-q'), 'think');
     $('#b-q').textContent = pick(['Hmm… 🤔', 'Denk goed na!', 'Tik tak, tik tak…', 'Ik weet het! …denk ik', 'Niet spieken hè 👀']);
-    $('#q-right').innerHTML = '<div id="m-ans" hidden></div><b id="ans-count">0</b><span>antwoorden</span>';
-    mountMascot($('#m-ans'), 'happy');
-    showAnswerCount(false);
+    $('#q-right').innerHTML = '<b id="ans-count">0</b><span>antwoorden</span>';
+    showAnswerCount();
     return;
   }
 
@@ -581,16 +571,20 @@ function renderQ() {
   }));
   const total = players.length;
   const ratio = total ? correct / total : 0;
-  let mood, comment;
-  if (!total) { mood = 'idle'; comment = ''; }
+  let mood = 'idle', comment = '';
+  if (!total) { /* niemand deed mee */ }
   else if (ratio >= 0.75) { mood = 'cheer'; comment = pick(['Wauw, wat een slimmeriken! 🤓', 'Kerstgenieën, allemaal! 🎓', 'Te makkelijk zeker? 😎']); }
   else if (ratio >= 0.4) { mood = 'happy'; comment = pick(['Netjes hoor! 👏', 'Niet slecht, niet slecht…', 'Prima gedaan, elfjes! 🧝']); }
   else if (correct > 0) { mood = 'shock'; comment = pick(['Oei, lastige! 😬', 'Pfoe, die was pittig!', 'Slechts een paar bollebozen…']); }
   else { mood = 'sad'; comment = pick(['Niemand?! 🙈', 'Echt níemand? Ik schaam me…', 'Oké, die was te moeilijk 😅']); }
-  setMood($('#m-r'), mood);
   const streaks = players.filter((p) => p.streak >= 3).sort((a, b) => b.streak - a.streak).slice(0, 2);
-  $('#q-right').innerHTML = `<div class="result-line"><big>${correct}/${total}</big>goed! <div style="font-size:.75em">${comment}</div></div>` +
+  // Kwibus zegt het zelf, behalve als hij al op de foto staat
+  const score = `<big>${correct}/${total}</big>goed!`;
+  $('#q-right').innerHTML = (q.kwibus
+    ? `<div class="result-line">${score} <div style="font-size:.75em">${comment}</div></div>`
+    : `${comment ? `<div class="bubble">${comment}</div>` : ''}<div class="res-row"><div id="m-r"></div><div class="result-line">${score}</div></div>`) +
     (streaks.length ? `<div class="streaks">${streaks.map((p) => `🔥 ${esc(p.name)}: ${p.streak} op rij!`).join('<br>')}</div>` : '');
+  if (!q.kwibus) { mountMascot($('#m-r'), mood); setMood($('#m-r'), mood); }
   $('#weetje').innerHTML = q.fact ? `<b>Wist je dat?</b> ${esc(q.fact)}` : '<b>Op naar de volgende!</b>';
   const last = game.qi >= game.questions.length - 1;
   $('#btn-next').textContent = last ? 'Naar het podium 🥁' : boardAfter(game.qi) ? 'Tussenstand 📋 ➜' : `Vraag ${game.qi + 2} ➜`;
