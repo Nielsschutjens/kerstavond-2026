@@ -55,7 +55,7 @@ Deze 10 GIF's zijn voor deze quiz met AI gemaakt (Higgsfield): `q02-kwibus-en-ee
 
 | Bestand | Maker | Licentie | Bron |
 |---|---|---|---|
-| `q01-typemachine.gif` | Phrontis | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Erika_Typenbewegung_Animation.gif) |
+| `q01-van-dale.jpg` | Donald Trung Quoc Don (bijgesneden) | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Van_Dale_Groot_Woordenboek_der_Nederlandse_Taal_gratis_at_a_public_bookcase,_Provenierswijk,_Rotterdam_%282021%29_02.jpg) |
 | `q04-oranjefans.jpg` | FvS | Publiek domein | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Netherlands-Australia_02.JPG) |
 | `q05-discobal.gif` | Esteban Ultimanet | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Disco-ball.gif) |
 | `q06-schaatser.jpg` | FaceMePLS | CC BY 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rechtsom_(3186816641).jpg) |
@@ -68,7 +68,7 @@ Deze 10 GIF's zijn voor deze quiz met AI gemaakt (Higgsfield): `q02-kwibus-en-ee
 | `q17-oscar.jpg` | onbekend | Publiek domein | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gregory_Peck_Jean_Hersholt_Humanitarian_Award.jpg) |
 | `q18-ballenjongen.jpg` | Carine06 | CC BY-SA 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Court_3_ballboy_(9156709974).jpg) |
 | `q21-kerstmanhond.jpg` | Mdk572 | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Acd_santa.jpg) |
-| `q22-roodborstje.jpg` | Tony Hisgett | CC BY 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Robin_in_the_snow_3_(4250400943).jpg) |
+| `q22-kerstkaarten.jpg` | Annie Spratt | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Annie_Spratt_2016-12-06_%28Unsplash%29.jpg) |
 | `q26-beker.jpg` | Damine178 | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Europa_league_trophy.jpg) |
 | `q27-sint-jan.jpg` | Gerd Eichmann | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%27s-Hertogenbosch-Sint-Janskathedraal-06-Ostchor-2010-gje.jpg) |
 | `q28-binkie.mp4` | eigen filmpje | alle rechten voorbehouden | niet van toepassing |
