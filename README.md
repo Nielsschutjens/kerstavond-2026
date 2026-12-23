@@ -33,13 +33,15 @@ Per vraag:
 }
 ```
 
-`fout` heeft altijd precies 3 antwoorden (behalve bij een inschattingsvraag, zie hieronder). `weetje` en `afbeelding` zijn optioneel. Een afbeelding mag een foto, GIF of stil filmpje (`.webm`/`.mp4`) zijn; die staat groot op een polaroid. Extra knoppen bij een afbeelding: `fotobron` (maker en licentie, komt niet op het scherm; zet hem ook in de lijst hieronder), `fotopas: "heel"` (niet bijsnijden), `fotoachtergrond` (kleur naast een hele foto), `fotofocus` (welk stuk zichtbaar blijft bij bijsnijden, bijv. `"50% 20%"`), `fotostart` (filmpje vanaf zoveel seconden laten lopen) en `kwibusopfoto: true` (bij de uitslag geen losse Kwibus, omdat hij al op de foto staat). Met `tijd: 30` krijgt een vraag een eigen aantal seconden. Let op de komma's tussen de vragen: als het bestand niet klopt, meldt het host-scherm dat.
+`fout` heeft altijd precies 3 antwoorden (behalve bij `inschatting` en `invullen`, zie hieronder). `weetje` en `afbeelding` zijn optioneel. Een afbeelding mag een foto, GIF of stil filmpje (`.webm`/`.mp4`) zijn; die staat groot op een polaroid. Extra knoppen bij een afbeelding: `fotobron` (maker en licentie, komt niet op het scherm; zet hem ook in de lijst hieronder), `fotopas: "heel"` (niet bijsnijden), `fotoachtergrond` (kleur naast een hele foto), `fotofocus` (welk stuk zichtbaar blijft bij bijsnijden, bijv. `"50% 20%"`), `fotostart` (filmpje vanaf zoveel seconden laten lopen) en `kwibusopfoto: true` (bij de uitslag geen losse Kwibus, omdat hij al op de foto staat). Met `tijd: 30` krijgt een vraag een eigen aantal seconden. Let op de komma's tussen de vragen: als het bestand niet klopt, meldt het host-scherm dat.
 
 ### Inschattingsvragen
 
 Bij `"soort": "inschatting"` typen de spelers zelf een getal. Zet bij `goed` een heel getal, laat `fout` weg en geef een `eenheid` (bijv. `"meter"`) of `"jaartal": true`. Spelers krijgen 30 seconden (`tijdPerInschatting`).
 
-De punten hangen alleen af van hoe dichtbij je zit, niet van hoe snel je bent: `1000 × 0,5^(jouw afwijking / middelste afwijking)`. Precies goed is 1000 punten, de middelste speler krijgt 500, wie er twee keer zo ver naast zit 250.
+Bij `"soort": "invullen"` typen de spelers ook zelf een getal, maar telt alleen precies goed (met punten voor snelheid, net als bij een gewone vraag). Gebruik dit voor bijvoorbeeld een som.
+
+Bij een inschatting: de punten hangen alleen af van hoe dichtbij je zit, niet van hoe snel je bent: `1000 × 0,5^(jouw afwijking / middelste afwijking)`. Precies goed is 1000 punten, de middelste speler krijgt 500, wie er twee keer zo ver naast zit 250.
 
 ## Foto's en GIF's
 

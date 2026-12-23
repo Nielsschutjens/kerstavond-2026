@@ -197,7 +197,7 @@ function onAnswer({ id, name, q, c }) {
   const limit = limitOf(game.questions[q]) * 1000;
   const elapsed = Math.max(0, Date.now() - game.qStart);
   if (elapsed > limit + 1500) return;
-  const ok = !est && c === game.questions[q].correct; // inschatting: punten volgen als iedereen klaar is (scoreEstimates)
+  const ok = (!est || est.exact) && c === game.questions[q].correct; // inschatting: punten volgen als iedereen klaar is (scoreEstimates)
   const pts = ok ? Math.round(1000 * (1 - 0.5 * Math.min(elapsed, limit) / limit)) : 0;
   p.answers[q] = { c, ok, pts, ms: elapsed };
   ack();
@@ -291,12 +291,13 @@ function startGame() {
   Sound.unlock();
   // altijd alle vragen uit 'vragen', in een willekeurige volgorde
   game.questions = mixQuestions(data.vragen).map((q) => {
-    const isEst = q.soort === 'inschatting'; // zelf een getal invullen, dus geen vier antwoorden
+    const exact = q.soort === 'invullen'; // zelf invullen, maar alleen precies goed telt
+    const isEst = exact || q.soort === 'inschatting'; // zelf een getal invullen, dus geen vier antwoorden
     const opts = isEst ? [] : shuffle([q.goed, ...q.fout]);
     if (q.afbeelding) preload(q.afbeelding); // alvast laden
     return { text: q.vraag, cat: q.categorie || '', fact: q.weetje || '', img: q.afbeelding || '',
       fit: q.fotopas || '', bg: q.fotoachtergrond || '', focus: q.fotofocus || '', start: +q.fotostart || 0, kwibus: !!q.kwibusopfoto, answers: opts, correct: isEst ? Number(q.goed) : opts.indexOf(q.goed),
-      est: isEst ? { unit: q.eenheid || '', year: !!q.jaartal } : null, limit: Number(q.tijd) || (isEst ? Number(data.tijdPerInschatting) || 30 : 0) };
+      est: isEst ? { unit: q.eenheid || '', year: !!q.jaartal, exact } : null, limit: Number(q.tijd) || (isEst ? Number(data.tijdPerInschatting) || 30 : 0) };
   });
   for (const p of playerList()) { p.score = 0; p.streak = 0; p.best = 0; p.answers = {}; }
   game.qi = -1;
@@ -367,10 +368,11 @@ function endQuestion() {
   ranking().forEach((p) => { before[p.id] = p.rank; });
   game.prevRanks = before;
   const q = game.questions[game.qi];
-  if (q.est) scoreEstimates(q, game.qi);
+  const near = q.est && !q.est.exact; // inschatting: punten voor hoe dichtbij je zit
+  if (near) scoreEstimates(q, game.qi);
   for (const p of playerList()) {
     const a = p.answers[game.qi];
-    if (q.est) p.score += a ? a.pts : 0; // de 🔥-reeks blijft bij een inschatting zoals hij was
+    if (near) p.score += a ? a.pts : 0; // de 🔥-reeks blijft bij een inschatting zoals hij was
     else if (a && a.ok) { p.score += a.pts; p.streak += 1; p.best = Math.max(p.best, p.streak); } else p.streak = 0;
   }
   const after = ranking();
@@ -575,7 +577,8 @@ function renderQ() {
   }
 
   $('#chart').classList.toggle('est', !!q.est);
-  if (q.est) { renderEstResult(q); renderFoot(q); return; }
+  const exact = q.est && q.est.exact;
+  if (q.est && !exact) { renderEstResult(q); renderFoot(q); return; }
 
   // uitslag
   const counts = [0, 0, 0, 0];
@@ -583,10 +586,10 @@ function renderQ() {
   const players = playerList();
   for (const p of players) {
     const a = p.answers[game.qi];
-    if (a) { counts[a.c]++; if (a.ok) correct++; }
+    if (a) { if (!exact) counts[a.c]++; if (a.ok) correct++; }
   }
   const max = Math.max(1, ...counts);
-  $('#chart').innerHTML = counts.map((n, i) => `
+  $('#chart').innerHTML = exact ? givenAnswers(q, players) : counts.map((n, i) => `
     <div class="bar a${i} ${i === q.correct ? 'correct' : 'dim'}">
       <div class="cnt">${n}</div><div class="col" data-h="${Math.round((n / max) * 100)}"></div>
       <div class="foot">${shapeSVG(i)}</div>
@@ -622,7 +625,14 @@ function renderFoot(q) {
 function estBox(q, reveal) {
   return reveal
     ? `<div class="ans a3 correct" style="animation:none"><span>${esc(fmtEst(q.correct, q.est))}</span><span class="stamp">✓</span></div>`
-    : `<div class="ans a2"><span>✍️ Vul je inschatting in op je telefoon${q.est.unit ? ` (${esc(q.est.unit)})` : ''}</span></div>`;
+    : `<div class="ans a2"><span>✍️ Vul je ${q.est.exact ? 'antwoord' : 'inschatting'} in op je telefoon${q.est.unit ? ` (${esc(q.est.unit)})` : ''}</span></div>`;
+}
+// zelf ingevuld: welke antwoorden kwamen het vaakst voor?
+function givenAnswers(q, players) {
+  const n = new Map();
+  for (const p of players) { const a = p.answers[game.qi]; if (a) n.set(a.c, (n.get(a.c) || 0) + 1); }
+  const top = [...n].sort((a, b) => (b[0] === q.correct) - (a[0] === q.correct) || b[1] - a[1]).slice(0, 4);
+  return top.length ? `<ol class="est-top given">${top.map(([c, k]) => `<li class="${c === q.correct ? 'ok' : ''}"><span class="nm">${fmtNum(c, q.est.year)}${c === q.correct ? ' ✓' : ''}</span><b>${k}×</b></li>`).join('')}</ol>` : '';
 }
 function renderEstResult(q) {
   const list = playerList().map((p) => ({ name: p.name, a: p.answers[game.qi] })).filter((x) => x.a)

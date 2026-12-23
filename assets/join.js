@@ -273,7 +273,7 @@ function renderLobby() {
   $('#other-name').onclick = changeName;
 }
 function renderIntro() {
-  showWait(`Vraag ${st.qi + 1} van ${st.qn}`, `Kijk naar het grote scherm… 👀<br>${st.est ? 'Straks vul je zelf een getal in!' : 'De knoppen komen zo!'}`, null,
+  showWait(`Vraag ${st.qi + 1} van ${st.qn}`, `Kijk naar het grote scherm… 👀<br>${st.est ? 'Straks typ je zelf een getal!' : 'De knoppen komen zo!'}`, null,
     `<p class="big-msg" style="font-size:1.3em">${pick(['Maak je klaar!', 'Vingers warm? 🖐️', 'Daar gaan we!', 'Focus! 🧠'])}</p>`);
 }
 function answeredNow() {
@@ -290,7 +290,7 @@ function renderQuestion(changed) {
     $('#pq-num').textContent = `Vraag ${st.qi + 1}/${st.qn}`;
     $('#pad').hidden = !!st.est;
     $('#est').hidden = !st.est;
-    if (st.est) { $('#est-input').value = ''; $('#est-unit').textContent = st.est.unit ? `(${st.est.unit})` : ''; showEst(); }
+    if (st.est) { $('#est-input').value = ''; $('#est-word').textContent = st.est.exact ? 'antwoord' : 'inschatting'; $('#est-unit').textContent = st.est.unit ? `(${st.est.unit})` : ''; showEst(); }
     else $('#pad').innerHTML = ANSWERS.map((a, i) => `<button class="${a.cls}" data-c="${i}" aria-label="${a.name}">${shapeSVG(i)}</button>`).join('');
     show('p-q');
   }
@@ -361,7 +361,7 @@ function renderResult(board) {
   const est = st.est;
   const diff = est && r ? estDiff(r[2], st.cor) : null;
   if (!r) { cls = 'late'; head = 'Te laat! ⏰'; joke = pick(TEXTS.telaat); mood = 'sad'; }
-  else if (est) {
+  else if (est && !est.exact) {
     cls = r[1] >= 500 ? 'good' : 'late'; mood = r[1] >= 500 ? 'cheer' : 'happy';
     head = diff === 0 ? 'Precies goed! 🎯' : fmtNum(r[2], est.year);
     joke = diff === 0 ? 'Hoe wist je dat?!' : `Je zat er ${fmtNum(diff)}${est.year ? ' jaar' : ''} naast.`;
@@ -374,8 +374,8 @@ function renderResult(board) {
     html += `<div class="res-head ${cls}">${head}</div>`;
     html += `<div class="res-points">+${r ? r[1] : 0} punten</div>`;
     html += `<div class="res-joke">${joke}</div>`;
-    if (est) html += `<div class="hint">Het goede antwoord was: <b>${esc(fmtEst(st.cor, est))}</b></div>`;
-    else if (!r || !r[0]) html += `<div class="hint" style="display:flex;align-items:center;gap:.5em">Het goede antwoord was: <span class="mini-ans ${ANSWERS[st.cor].cls}">${shapeSVG(st.cor)}</span></div>`;
+    if (est && !(est.exact && r && r[0])) html += `<div class="hint">Het goede antwoord was: <b>${esc(fmtEst(st.cor, est))}</b></div>`;
+    else if (!est && (!r || !r[0])) html += `<div class="hint" style="display:flex;align-items:center;gap:.5em">Het goede antwoord was: <span class="mini-ans ${ANSWERS[st.cor].cls}">${shapeSVG(st.cor)}</span></div>`;
   } else {
     html += `<div class="big-msg">Je staat ${rank}e! ${rank === 1 ? '🏆' : rank <= 3 ? '🎖️' : ''}</div>`;
     html += `<div class="sub-msg">Kijk naar de tussenstand op het grote scherm 📋</div>`;
@@ -387,8 +387,8 @@ function renderResult(board) {
   mountMascot($('#m-res'), board ? (leadNew ? 'cheer' : 'happy') : mood);
   $('#m-res').style.width = 'min(7.5em, 19vh)';
   show('p-res');
-  if (!board && r && (est ? r[1] >= 700 : r[0])) { buzz([40, 60, 40]); confettiBurst({ particleCount: 60, origin: { y: 0.35 } }); }
-  if (!board && r && !est && !r[0]) buzz(200);
+  if (!board && r && (est && !est.exact ? r[1] >= 700 : r[0])) { buzz([40, 60, 40]); confettiBurst({ particleCount: 60, origin: { y: 0.35 } }); }
+  if (!board && r && (!est || est.exact) && !r[0]) buzz(200);
   if (leadNew) setTimeout(() => confettiBurst({ particleCount: 90, origin: { y: 0.3 }, colors: ['#f7b801', '#ffd43b', '#ffffff'] }), 300);
 }
 function renderPodium() {

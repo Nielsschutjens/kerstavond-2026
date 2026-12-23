@@ -8,9 +8,10 @@
   --margin: rgba(230, 57, 70, .4);
   --red: #ff6b6b; --blue: #4dabf7; --yellow: #ffd43b; --green: #51cf66;
   --xred: #e63946; --xgreen: #2b9348; --gold: #f7b801; --pink: #ff8fab;
-  --hand: 'Patrick Hand', 'Comic Sans MS', 'Chalkboard SE', cursive;
-  --title: 'Gochi Hand', 'Patrick Hand', 'Comic Sans MS', cursive;
-  --logo: 'Rubik Doodle Shadow', 'Gochi Hand', cursive;
+  /* strak en rond, goed te lezen van een afstand (ook op een kleine tv) */
+  --hand: 'Fredoka', 'Nunito', 'Trebuchet MS', Verdana, sans-serif;
+  --title: var(--hand);
+  --logo: 'Rubik Doodle Shadow', 'Fredoka', sans-serif;
   --wob1: 255px 15px 225px 15px / 15px 225px 15px 255px;
   --wob2: 15px 225px 15px 255px / 255px 15px 225px 15px;
   --wob3: 225px 25px 205px 35px / 25px 205px 35px 225px;
@@ -20,7 +21,7 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; }
 body {
-  font-family: var(--hand);
+  font-family: var(--hand); font-weight: 500;
   color: var(--ink);
   background-color: var(--paper);
   background-image:
@@ -522,3 +523,34 @@ body.player:has(#p-join.on) header { display: none; }
 .est-form .btn:disabled { opacity: .45; }
 .est-show { min-height: 1.4em; text-align: center; font-family: var(--title); font-size: 1.4em; }
 .est-mine { font-family: var(--title); font-size: 1.8em; padding: .3em .8em; background: var(--yellow); border: 4px solid var(--ink); border-radius: var(--wob1); box-shadow: 5px 6px 0 var(--ink); }
+.est-top.given li { grid-template-columns: minmax(0, 1fr) auto; background: #fff; }
+.est-top.given li.ok { background: #d3f9d8; }
+
+/* ---------- goed leesbaar op een kleine tv: vragen en antwoorden groot en dik ---------- */
+.host .q-card, .host .ans, .host .timer .num, .host .answered, .host .title, .host .board li, .host .est-top li,
+.host .topbar .q-num, .host .btn, .host .player-bubble, .host .bar .cnt, .host .weetje b { font-weight: 600; }
+.host .q-card { font-size: 3.1em; line-height: 1.12; }
+#s-q.intro .q-card, #s-q.has-img.intro .q-card { font-size: 3.4em; }
+#s-q.has-img:not(.reveal):not(.intro) .q-card { font-size: 3em; padding: .3em .7em .35em; margin-top: .1em; text-wrap: balance; }
+.host .ans { font-size: 2.3em; min-height: 2.05em; padding: .15em .5em .2em .5em; gap: .45em; line-height: 1.05; }
+.host .ans .shape { width: 1.35em; height: 1.35em; }
+.host .answers { gap: .6em 1em; }
+.answered span { font-size: 1.45em; }
+.host .topbar .q-num { font-size: 1.7em; }
+#s-q.reveal .q-card { font-size: 2.4em; padding: .3em .8em .35em; margin-top: .1em; text-wrap: balance; }
+#s-q.reveal .ans { font-size: 1.9em; min-height: 1.85em; padding-right: 2em; }
+#s-q.reveal .ans .stamp { font-size: 1em; }
+.weetje { font-size: 1.6em; line-height: 1.15; }
+.est-top li { font-size: 1.6em; }
+.chart.est { max-width: 28em; }
+.bar .cnt { font-size: 1.9em; }
+.answered .bubble { font-size: 1.2em; line-height: 1.1; margin-bottom: .6em; }
+.join-alt { font-size: 1em; opacity: .8; }
+.result-line { font-size: 1.6em; }
+.board li { font-size: 1.65em; padding-top: .12em; padding-bottom: .12em; }
+.host .title { font-size: 2.4em; }
+.board .rk { font-size: 1.05em; }
+.board { gap: .4em; width: min(100%, 52em); }
+/* telefoon: emoji's blijven bij de tekst */
+.player .big-msg { font-size: 1.7em; }
+.player .res-joke, .player .sub-msg { text-wrap: balance; }

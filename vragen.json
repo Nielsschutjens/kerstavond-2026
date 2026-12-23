@@ -1,5 +1,5 @@
 {
-  "_uitleg": "Alle vragen onder 'vragen' doen mee (in willekeurige volgorde, antwoorden worden ook geschud). 'reserve' doet NIET mee: verplaats een vraag tussen de twee lijsten om te wisselen. Elke vraag: vraag, goed (1 antwoord), fout (precies 3 antwoorden), categorie, een optioneel weetje dat na de vraag op het grote scherm verschijnt en een optionele afbeelding (pad naar een plaatje, bijvoorbeeld assets/vlaggen/nepal.svg). Optioneel bij een afbeelding: fotobron (maker en licentie, staat niet op het scherm; zet hem ook in de lijst in de README), fotopas 'heel' (niet bijsnijden), fotoachtergrond (kleur naast een hele foto) en fotofocus (welk deel zichtbaar blijft bij bijsnijden, bijvoorbeeld '50% 20%'). Een .webm of .mp4 speelt als stil filmpje in een lus, vanaf fotostart seconden. Een inschattingsvraag heeft soort 'inschatting', bij goed een heel getal, geen fout, en een eenheid (bijvoorbeeld 'meter') of jaartal true; spelers typen dan zelf een getal. Met kwibusopfoto true staat er bij de uitslag geen losse Kwibus (handig als hij zelf al op de foto staat). Met plek (bijvoorbeeld 5) komt een vraag altijd op die plek in de quiz. Met tijd (bijvoorbeeld 30) krijgt een vraag een eigen aantal seconden.",
+  "_uitleg": "Alle vragen onder 'vragen' doen mee (in willekeurige volgorde, antwoorden worden ook geschud). 'reserve' doet NIET mee: verplaats een vraag tussen de twee lijsten om te wisselen. Elke vraag: vraag, goed (1 antwoord), fout (precies 3 antwoorden), categorie, een optioneel weetje dat na de vraag op het grote scherm verschijnt en een optionele afbeelding (pad naar een plaatje, bijvoorbeeld assets/vlaggen/nepal.svg). Optioneel bij een afbeelding: fotobron (maker en licentie, staat niet op het scherm; zet hem ook in de lijst in de README), fotopas 'heel' (niet bijsnijden), fotoachtergrond (kleur naast een hele foto) en fotofocus (welk deel zichtbaar blijft bij bijsnijden, bijvoorbeeld '50% 20%'). Een .webm of .mp4 speelt als stil filmpje in een lus, vanaf fotostart seconden. Een inschattingsvraag heeft soort 'inschatting', bij goed een heel getal, geen fout, en een eenheid (bijvoorbeeld 'meter') of jaartal true; spelers typen dan zelf een getal. Met kwibusopfoto true staat er bij de uitslag geen losse Kwibus (handig als hij zelf al op de foto staat). Met plek (bijvoorbeeld 5) komt een vraag altijd op die plek in de quiz. Met tijd (bijvoorbeeld 30) krijgt een vraag een eigen aantal seconden. Met soort invullen typen spelers zelf een getal, en telt alleen precies goed.",
   "titel": "De Grote Kerstavond Quiz 2026",
   "tijdPerVraag": 20,
   "tijdPerInschatting": 30,
@@ -473,18 +473,14 @@
     },
     {
       "vraag": "Hoeveel is 17 + 8 × 7 − 9 × 4?",
-      "goed": "37",
-      "fout": [
-        "47",
-        "139",
-        "664"
-      ],
+      "goed": 37,
       "categorie": "Rekenen",
       "weetje": "Eerst keer, dan pas plus en min. Van links naar rechts kom je op 664! 🧮",
       "afbeelding": "assets/fotos/q39-rekenklas.jpg",
       "fotobron": "Nikolaj Bogdanov-Belski · publiek domein · Wikimedia Commons",
       "tijd": 30,
-      "plek": 11
+      "plek": 11,
+      "soort": "invullen"
     },
     {
       "vraag": "Hoeveel is 14 × 15 − 13 × 12?",
