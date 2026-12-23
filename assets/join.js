@@ -292,7 +292,7 @@ function renderQuestion(changed) {
     $('#map').hidden = !st.map;
     $('#vote').hidden = !st.vote;
     $('#est').hidden = !st.est;
-    if (st.map) setPin(null);
+    if (st.map) { const m = MAPS[st.map], img = $('#map-box img'); img.src = m.img; img.alt = m.alt; setPin(null); }
     else if (st.vote) $('#vote').innerHTML = st.pl.slice().sort((a, b) => a[1].localeCompare(b[1])).map((p) => `<button type="button" data-id="${esc(p[0])}">${esc(p[1])}${p[0] === me.id ? ' (ik)' : ''}</button>`).join('');
     else if (st.est) { $('#est-input').value = estText = ''; estComma = false; $('#est-word').textContent = st.est.exact ? 'antwoord' : 'inschatting'; $('#est-unit').textContent = st.est.unit ? `(${st.est.unit})` : ''; showEst(); }
     else $('#pad').innerHTML = ANSWERS.map((a, i) => `<button class="${a.cls}" data-c="${i}" aria-label="${a.name}">${shapeSVG(i)}</button>`).join('');
@@ -399,9 +399,9 @@ function renderResult(board) {
   const diff = est && r ? estDiff(r[2], st.cor) : null;
   if (!r) { cls = 'late'; head = 'Te laat! ⏰'; joke = pick(TEXTS.telaat); mood = 'sad'; }
   else if (st.map) {
-    const km = mapKm(r[2], st.cor);
+    const m = MAPS[st.map], dist = mapDist(r[2], st.cor, m);
     cls = r[1] >= 500 ? 'good' : 'late'; mood = r[1] >= 500 ? 'cheer' : 'happy';
-    head = km <= 5 ? 'Raak! 🎯' : `${km} km ernaast`;
+    head = dist <= m.raak ? 'Raak! 🎯' : `${fmtDist(dist, m)} ernaast`;
     joke = 'Kijk op het grote scherm waar het ligt 📍';
   }
   else if (st.vote) {

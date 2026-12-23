@@ -495,7 +495,7 @@
       "afbeelding": "assets/fotos/q40-slimme-hans.jpg",
       "fotobron": "onbekend · publiek domein · Wikimedia Commons",
       "tijd": 30,
-      "plek": 35
+      "plek": 36
     },
     {
       "vraag": "In welke stad begon de Tour de France van 2026?",
@@ -649,6 +649,23 @@
       "fotobron": "Lencer · CC BY-SA 3.0 · Wikimedia Commons",
       "tijd": 30,
       "plek": 43
+    },
+    {
+      "vraag": "Waar in Den Bosch is deze poort?",
+      "naam": "Gasthuisstraat",
+      "goed": "In de Gasthuisstraat",
+      "soort": "kaart",
+      "kaart": "denbosch",
+      "plaats": [
+        51.689457,
+        5.305322
+      ],
+      "categorie": "Den Bosch",
+      "weetje": "Dit was de ingang van het Groot Ziekengasthuis. 🏥",
+      "afbeelding": "assets/fotos/q52-poort.jpg",
+      "fotobron": "Google Street View · © 2026 Google",
+      "tijd": 30,
+      "plek": 17
     }
   ],
   "reserve": [

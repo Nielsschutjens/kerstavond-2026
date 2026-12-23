@@ -9,7 +9,7 @@ Live: https://nielsschutjens.github.io/kerstavond-2026/
 1. Open op de laptop of tv **Spel hosten** (`/host`). Je krijgt een PIN en een QR-code.
 2. Spelers scannen de QR-code (of gaan naar `/join` en typen de PIN), kiezen een naam (of gooien de 🎲) en zitten in de lobby.
 3. Druk op **Start!**. De vraag staat op het grote scherm, op de telefoons staan alleen de 4 gekleurde knoppen.
-4. Sneller goed antwoorden = meer punten (max 1000). Na 10, 20, 31 en 41 vragen komt de tussenstand, aan het eind het podium met tromgeroffel.
+4. Sneller goed antwoorden = meer punten (max 1000). Na 10, 21, 31 en 42 vragen komt de tussenstand, aan het eind het podium met tromgeroffel.
 
 Handig: spatie, Enter of → op de laptop is "volgende". Klik op een naam in de lobby om iemand eruit te zetten. Herlaadt de host per ongeluk? Dan kun je verder spelen met dezelfde PIN.
 
@@ -41,7 +41,7 @@ Bij `"soort": "inschatting"` typen de spelers zelf een getal. Zet bij `goed` een
 
 Bij `"soort": "invullen"` typen de spelers ook zelf een getal, maar telt alleen precies goed (met punten voor snelheid, net als bij een gewone vraag). Gebruik dit voor bijvoorbeeld een som.
 
-Bij `"soort": "kaart"` prikken de spelers een plek op de kaart van Nederland. Geef `naam` (tekst op de kaart) en `plaats` (`[breedtegraad, lengtegraad]`). Hoe dichterbij, hoe meer punten; binnen 5 km is raak. Laat `fout` weg.
+Bij `"soort": "kaart"` prikken de spelers een plek op de kaart van Nederland. Geef `naam` (tekst op de kaart) en `plaats` (`[breedtegraad, lengtegraad]`). Hoe dichterbij, hoe meer punten; binnen 5 km is raak. Met `"kaart": "denbosch"` prikken ze op de kaart van Den Bosch (binnen 50 meter is raak); de foto van de plek zet je in `afbeelding`. Laat `fout` weg.
 
 Bij `"soort": "stemmen"` kiezen de spelers een naam uit alle spelers. Wie op de naam met de meeste stemmen stemde, krijgt 800 punten, ongeveer wat een goed antwoord op een gewone vraag oplevert (bij gelijkspel tellen alle winnaars). Laat `fout` weg.
 
@@ -92,7 +92,9 @@ Deze 10 GIF's zijn voor deze quiz met AI gemaakt (Higgsfield): `q02-kwibus-en-ee
 | `q46-spelcomputer.jpg` | Electronic Engineering Times | Publiek domein | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gametronics_Conference_%281977%29_-_p117.jpg) |
 | `q47-dartbord.jpg` | Acabashi | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Jolly_Tanners_dartboard_Staplefield_West_Sussex.jpg) |
 | `q48-kerstgroep.jpg` | eigen foto | alle rechten voorbehouden | niet van toepassing |
-| `../nederland.svg` | [Netherlands location map](https://commons.wikimedia.org/wiki/File:Netherlands_location_map.svg), randen bijgesneden | Lencer | CC BY-SA 3.0 |
+| `../nederland.svg` | Lencer (randen bijgesneden) | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Netherlands_location_map.svg) |
+| `../denbosch.svg` | OpenStreetMap-bijdragers | ODbL | [OpenStreetMap](https://www.openstreetmap.org/copyright), via Overture Maps |
+| `q52-poort.jpg` | © 2026 Google (bijgesneden) | alle rechten voorbehouden | Google Street View |
 
 ## Techniek
 

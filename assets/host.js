@@ -93,7 +93,7 @@ function publicState() {
   const est = game.questions[game.qi]?.est;
   if (est) s.est = est; // inschattingsvraag: de telefoon toont een invulveld
   if (game.questions[game.qi]?.vote) s.vote = 1; // stemvraag: de telefoon toont de namen van alle spelers
-  if (game.questions[game.qi]?.map) s.map = 1; // kaartvraag: de telefoon toont een kaart om op te prikken
+  if (game.questions[game.qi]?.map) s.map = game.questions[game.qi].map; // kaartvraag: de telefoon toont een kaart om op te prikken
   if (game.phase === 'intro') s.rem = Math.max(0, game.introEndsAt - now);
   if (game.phase === 'question') {
     s.rem = Math.max(0, game.qDeadline - now);
@@ -295,11 +295,11 @@ function startGame() {
     const exact = q.soort === 'invullen'; // zelf invullen, maar alleen precies goed telt
     const isEst = exact || q.soort === 'inschatting'; // zelf een getal invullen, dus geen vier antwoorden
     const vote = q.soort === 'stemmen'; // stem op een speler, de meeste stemmen is goed
-    const map = q.soort === 'kaart'; // prik de plek op de kaart
+    const map = q.soort === 'kaart' ? q.kaart || 'nederland' : ''; // prik de plek op de kaart (zie MAPS in common.js)
     const opts = isEst || vote || map ? [] : shuffle([q.goed, ...q.fout]);
     if (q.afbeelding) preload(q.afbeelding); // alvast laden
     return { text: q.vraag, cat: q.categorie || '', fact: q.weetje || '', img: q.afbeelding || '',
-      fit: q.fotopas || '', bg: q.fotoachtergrond || '', focus: q.fotofocus || '', start: +q.fotostart || 0, kwibus: !!q.kwibusopfoto, answers: opts, vote, map, place: q.naam || '', correct: map ? toMap(q.plaats) : vote ? [] : isEst ? Number(q.goed) : opts.indexOf(q.goed),
+      fit: q.fotopas || '', bg: q.fotoachtergrond || '', focus: q.fotofocus || '', start: +q.fotostart || 0, kwibus: !!q.kwibusopfoto, answers: opts, vote, map, place: q.naam || '', correct: map ? toMap(q.plaats, MAPS[map]) : vote ? [] : isEst ? Number(q.goed) : opts.indexOf(q.goed),
       est: isEst ? { unit: q.eenheid || '', year: !!q.jaartal, exact } : null, limit: Number(q.tijd) || (isEst ? Number(data.tijdPerInschatting) || 30 : 0) };
   });
   for (const p of playerList()) { p.score = 0; p.streak = 0; p.best = 0; p.answers = {}; }
@@ -357,7 +357,7 @@ function runTimer() {
 function scoreEstimates(q, qi) {
   const list = playerList().map((p) => p.answers[qi]).filter(Boolean);
   for (const a of list) {
-    if (q.map) { a.km = mapKm(a.c, q.correct); a.diff = Math.max(0, a.km - 5); } // binnen 5 km is raak: preciezer prikken kan niet met een vinger
+    if (q.map) { a.dist = mapDist(a.c, q.correct, MAPS[q.map]); a.diff = Math.max(0, a.dist - MAPS[q.map].raak); }
     else a.diff = estDiff(a.c, q.correct);
   }
   const median = (v) => { const s = v.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
@@ -652,7 +652,7 @@ function renderFoot(q) {
 /* ---------- kaartvraag ---------- */
 // de kaart in het midden, de namen links en rechts ernaast met een lijntje naar hun prik (zo blijft het leesbaar met 20 spelers)
 function renderMapResult(q) {
-  const list = playerList().map((p) => ({ name: p.name, a: p.answers[game.qi] })).filter((x) => x.a).sort((x, y) => x.a.km - y.a.km || x.a.ms - y.a.ms);
+  const list = playerList().map((p) => ({ name: p.name, a: p.answers[game.qi] })).filter((x) => x.a).sort((x, y) => x.a.dist - y.a.dist || x.a.ms - y.a.ms);
   const W = 1090, H = 500, mw = H * 810 / 935, mx = (W - mw) / 2, col = mx - 26;
   const at = ([x, y]) => [mx + x / 1000 * mw, y / 1000 * H];
   const half = Math.ceil(list.length / 2);
@@ -662,16 +662,16 @@ function renderMapResult(q) {
     side.sort((x, y) => x.a.c[1] - y.a.c[1]);
     const row = Math.min(54, H / Math.max(1, half)), top = (H - row * side.length) / 2, fs = Math.min(23, row * .5);
     side.forEach((x, i) => {
-      const [px, py] = at(x.a.c), cy = top + row * (i + .5), best = x.a.km === list[0].a.km;
+      const [px, py] = at(x.a.c), cy = top + row * (i + .5), best = x.a.dist === list[0].a.dist;
       lines += `<line x1="${right ? W - col : col}" y1="${cy}" x2="${px}" y2="${py}" class="${best ? 'best' : ''}"/>`;
       pins += `<circle cx="${px}" cy="${py}" r="6.5" class="${best ? 'best' : ''}"/>`;
-      tags += `<foreignObject x="${right ? W - col : 0}" y="${cy - row * .44}" width="${col}" height="${row * .88}"><div class="map-tag ${best ? 'best' : ''}" style="font-size:${fs}px"><span class="nm">${esc(x.name)}</span><b>${x.a.km} km</b></div></foreignObject>`;
+      tags += `<foreignObject x="${right ? W - col : 0}" y="${cy - row * .44}" width="${col}" height="${row * .88}"><div class="map-tag ${best ? 'best' : ''}" style="font-size:${fs}px"><span class="nm">${esc(x.name)}</span><b>${fmtDist(x.a.dist, MAPS[q.map])}</b></div></foreignObject>`;
     });
   });
   const [cx, cy] = at(q.correct), left = q.correct[0] > 600;
-  $('#chart').innerHTML = `<svg class="map-res" viewBox="0 0 ${W} ${H}"><image href="assets/nederland.svg" x="${mx}" y="0" width="${mw}" height="${H}"/>${lines}${pins}
+  $('#chart').innerHTML = `<svg class="map-res" viewBox="0 0 ${W} ${H}"><image href="${MAPS[q.map].img}" x="${mx}" y="0" width="${mw}" height="${H}"/>${lines}${pins}
     <g class="place"><circle cx="${cx}" cy="${cy}" r="11"/><circle cx="${cx}" cy="${cy}" r="4" class="dot"/><text x="${cx + (left ? -18 : 18)}" y="${cy + 9}" text-anchor="${left ? 'end' : 'start'}">${esc(q.place)}</text></g>${tags}</svg>`;
-  const best = list[0], same = list.filter((x) => x.a.km === best.a.km).length;
+  const best = list[0], same = list.filter((x) => x.a.dist === best.a.dist).length;
   const text = !best ? 'Niemand?! 🙈' : same > 1 ? `${same} spelers zitten het dichtstbij! 📍` : `${best.name} zit het dichtstbij! 📍`;
   $('#q-right').innerHTML = `<div class="bubble">${esc(text)}</div><div class="res-row"><div id="m-r"></div></div>`;
   mountMascot($('#m-r'), best ? 'cheer' : 'sad'); setMood($('#m-r'), best ? 'cheer' : 'sad');
