@@ -268,18 +268,23 @@ function preload(src) {
   const v = document.createElement('video'); v.preload = 'auto'; v.muted = true; v.src = src;
 }
 /* Husselt de vragen, maar verdeelt de inschattingsvragen gelijk over de quiz
-   (nooit als eerste of laatste, zolang er genoeg gewone vragen zijn). */
+   (nooit als eerste of laatste, zolang er genoeg gewone vragen zijn).
+   Een vraag met een vaste 'plek' (bijv. 5) komt altijd op die plek. */
 function mixQuestions(list) {
   const isEst = (q) => q.soort === 'inschatting';
-  const normal = shuffle(list.filter((q) => !isEst(q)));
-  const est = shuffle(list.filter(isEst));
+  const fixed = list.filter((q) => q.plek > 0).sort((a, b) => a.plek - b.plek);
+  const rest = list.filter((q) => !(q.plek > 0));
+  const normal = shuffle(rest.filter((q) => !isEst(q)));
+  const est = shuffle(rest.filter(isEst));
   const out = [];
   let e = 0;
   normal.forEach((q, i) => {
     out.push(q);
     while (e < est.length && (i + 1) >= Math.round(((e + 1) * normal.length) / (est.length + 1))) out.push(est[e++]);
   });
-  return out.concat(est.slice(e));
+  out.push(...est.slice(e));
+  for (const q of fixed) out.splice(q.plek - 1, 0, q);
+  return out;
 }
 function startGame() {
   if (game.phase !== 'lobby' || playerList().length === 0) return;
