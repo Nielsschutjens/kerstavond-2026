@@ -9,7 +9,7 @@ Live: https://nielsschutjens.github.io/kerstavond-2026/
 1. Open op de laptop of tv **Spel hosten** (`/host`). Je krijgt een PIN en een QR-code.
 2. Spelers scannen de QR-code (of gaan naar `/join` en typen de PIN), kiezen een naam (of gooien de 🎲) en zitten in de lobby.
 3. Druk op **Start!**. De vraag staat op het grote scherm, op de telefoons staan alleen de 4 gekleurde knoppen.
-4. Sneller goed antwoorden = meer punten (max 1000). Na 11, 21, 32 en 42 vragen komt de tussenstand, aan het eind het podium met tromgeroffel.
+4. Sneller goed antwoorden = meer punten (max 1000). Na 11, 22, 32 en 43 vragen komt de tussenstand, aan het eind het podium met tromgeroffel.
 
 Handig: spatie, Enter of → op de laptop is "volgende". Klik op een naam in de lobby om iemand eruit te zetten. Herlaadt de host per ongeluk? Dan kun je verder spelen met dezelfde PIN.
 
@@ -43,7 +43,7 @@ Bij `"soort": "invullen"` typen de spelers ook zelf een getal, maar telt alleen 
 
 **Eén vraag testen:** open `host.html?test=poort`. Dan speelt de quiz alleen vragen met dat woord in de vraag, categorie of soort (bijv. `?test=stemmen`). Een echt lopend spel blijft gewoon bewaard.
 
-Bij `"soort": "kaart"` prikken de spelers een plek op de kaart van Nederland. Geef `naam` (tekst op de kaart) en `plaats` (`[breedtegraad, lengtegraad]`). Hoe dichterbij, hoe meer punten; binnen 5 km is raak. Met `"kaart": "denbosch"` prikken ze op de kaart van Den Bosch (binnen 50 meter is raak); de foto van de plek zet je in `afbeelding`. Laat `fout` weg.
+Bij `"soort": "kaart"` prikken de spelers een plek op de kaart van Nederland. Geef `naam` (tekst op de kaart) en `plaats` (`[breedtegraad, lengtegraad]`). Hoe dichterbij, hoe meer punten; binnen 5 km is raak. Met `"kaart": "denbosch"` prikken ze op de kaart van Den Bosch (binnen 50 meter is raak); `"kaart": "wereld"` geeft de wereldkaart (binnen 300 km is raak). De foto van de plek zet je in `afbeelding`. Laat `fout` weg.
 
 Bij `"soort": "stemmen"` kiezen de spelers een naam uit alle spelers. Wie op de naam met de meeste stemmen stemde, krijgt 800 punten, ongeveer wat een goed antwoord op een gewone vraag oplevert (bij gelijkspel tellen alle winnaars). Laat `fout` weg.
 
@@ -98,6 +98,8 @@ Deze 10 GIF's zijn voor deze quiz met AI gemaakt (Higgsfield): `q02-kwibus-en-ee
 | `../denbosch.svg` | OpenStreetMap-bijdragers | ODbL | [OpenStreetMap](https://www.openstreetmap.org/copyright), via Overture Maps |
 | `q52-poort.jpg` | © 2026 Google (bijgesneden) | alle rechten voorbehouden | Google Street View |
 | `q53-binnenplaats.jpg` | R Annokkeé (bijgesneden) | alle rechten voorbehouden | Google Maps |
+| `q54-rots.jpg` | Bernard Gagnon | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Al_Khazneh_04.jpg) |
+| `../wereld.svg` | Natural Earth | publiek domein | [Natural Earth](https://www.naturalearthdata.com/) |
 
 ## Techniek
 

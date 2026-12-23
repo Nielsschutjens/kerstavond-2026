@@ -50,13 +50,16 @@ function makeClient() {
 /* ---------- kaartvragen ---------- */
 // Randen van elke kaart in graden. Een prik is [x, y], allebei 0 tot 1000. raak = zo dichtbij telt als precies goed (preciezer prikken kan niet met een vinger).
 const MAPS = {
-  nederland: { img: 'assets/nederland.svg', alt: 'Kaart van Nederland', w: 3.293, e: 7.2945, n: 53.6063, s: 50.7022, per: 1, step: 1, unit: 'km', raak: 5 },
-  denbosch: { img: 'assets/denbosch.svg', alt: 'Kaart van Den Bosch', w: 5.2845, e: 5.3185, n: 51.7008, s: 51.6766, per: 1000, step: 10, unit: 'm', raak: 50 },
+  nederland: { img: 'assets/nederland.svg', alt: 'Kaart van Nederland', w: 3.293, e: 7.2945, n: 53.6063, s: 50.7022, per: 1, step: 1, unit: 'km', raak: 5, ar: 810 / 935 },
+  denbosch: { img: 'assets/denbosch.svg', alt: 'Kaart van Den Bosch', w: 5.2845, e: 5.3185, n: 51.7008, s: 51.6766, per: 1000, step: 10, unit: 'm', raak: 50, ar: 810 / 935 },
+  wereld: { img: 'assets/wereld.svg', alt: 'Wereldkaart', w: -170, e: 180, n: 80, s: -57, per: 1, step: 10, unit: 'km', raak: 300, ar: 1.7 },
 };
 const toMap = ([lat, lon], m) => [Math.round((lon - m.w) / (m.e - m.w) * 1000), Math.round((m.n - lat) / (m.n - m.s) * 1000)];
 // afstand in de eenheid van de kaart: hele kilometers, of meters per 10
 function mapDist(a, b, m) {
-  const km = Math.hypot((a[0] - b[0]) / 1000 * (m.e - m.w) * 111.3 * Math.cos((m.n + m.s) / 2 * Math.PI / 180), (a[1] - b[1]) / 1000 * (m.n - m.s) * 111.2);
+  const [p, q] = [a, b].map(([x, y]) => [(m.n - y / 1000 * (m.n - m.s)) * Math.PI / 180, (m.w + x / 1000 * (m.e - m.w)) * Math.PI / 180]);
+  const h = Math.sin((p[0] - q[0]) / 2) ** 2 + Math.cos(p[0]) * Math.cos(q[0]) * Math.sin((p[1] - q[1]) / 2) ** 2; // over de bol, zodat het ook op de wereldkaart klopt
+  const km = 12742 * Math.asin(Math.min(1, Math.sqrt(h)));
   return Math.round(km * m.per / m.step) * m.step;
 }
 const fmtDist = (d, m) => `${d.toLocaleString('nl-NL')} ${m.unit}`;

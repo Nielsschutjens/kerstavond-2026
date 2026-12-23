@@ -273,7 +273,16 @@ function preload(src) {
 /* Husselt de vragen, maar verdeelt de inschattingsvragen gelijk over de quiz
    (nooit als eerste of laatste, zolang er genoeg gewone vragen zijn).
    Een vraag met een vaste 'plek' (bijv. 5) komt altijd op die plek. */
+/* Vaste plekken (plek in vragen.json) blijven staan, de rest is elke keer anders. Van 300 keer husselen
+   nemen we de volgorde waarin het minst vaak twee vragen over hetzelfde onderwerp na elkaar komen. */
 function mixQuestions(list) {
+  const topic = (q) => (q.categorie || '').split(' ·')[0];
+  const clash = (l) => l.reduce((n, q, i) => n + (i > 0 && topic(q) === topic(l[i - 1]) ? 3 : 0) + (i > 1 && topic(q) === topic(l[i - 2]) ? 1 : 0), 0);
+  let best = mixOnce(list), min = clash(best);
+  for (let k = 0; k < 300 && min; k++) { const l = mixOnce(list), c = clash(l); if (c < min) { best = l; min = c; } }
+  return best;
+}
+function mixOnce(list) {
   const isEst = (q) => q.soort === 'inschatting';
   const fixed = list.filter((q) => q.plek > 0).sort((a, b) => a.plek - b.plek);
   const rest = list.filter((q) => !(q.plek > 0));
@@ -655,14 +664,14 @@ function renderFoot(q) {
 // de kaart in het midden, de namen links en rechts ernaast met een lijntje naar hun prik (zo blijft het leesbaar met 20 spelers)
 function renderMapResult(q) {
   const list = playerList().map((p) => ({ name: p.name, a: p.answers[game.qi] })).filter((x) => x.a).sort((x, y) => x.a.dist - y.a.dist || x.a.ms - y.a.ms);
-  const W = 1090, H = 500, mw = H * 810 / 935, mx = (W - mw) / 2, col = mx - 26;
-  const at = ([x, y]) => [mx + x / 1000 * mw, y / 1000 * H];
+  const m = MAPS[q.map], W = 1090, H = 500, mw = Math.min(H * m.ar, 570), mh = mw / m.ar, my = (H - mh) / 2, mx = (W - mw) / 2, col = mx - (m.ar > 1 ? 14 : 26);
+  const at = ([x, y]) => [mx + x / 1000 * mw, my + y / 1000 * mh];
   const half = Math.ceil(list.length / 2);
   const byX = list.slice().sort((x, y) => x.a.c[0] - y.a.c[0]);
   let lines = '', pins = '', tags = '';
   [byX.slice(0, half), byX.slice(half)].forEach((side, right) => {
     side.sort((x, y) => x.a.c[1] - y.a.c[1]);
-    const row = Math.min(54, H / Math.max(1, half)), top = (H - row * side.length) / 2, fs = Math.min(23, row * .5);
+    const row = Math.min(54, H / Math.max(1, half)), top = (H - row * side.length) / 2, fs = Math.min(m.ar > 1 ? 19 : 23, row * .5);
     side.forEach((x, i) => {
       const [px, py] = at(x.a.c), cy = top + row * (i + .5), best = x.a.dist === list[0].a.dist;
       lines += `<line x1="${right ? W - col : col}" y1="${cy}" x2="${px}" y2="${py}" class="${best ? 'best' : ''}"/>`;
@@ -671,7 +680,7 @@ function renderMapResult(q) {
     });
   });
   const [cx, cy] = at(q.correct), left = q.correct[0] > 600;
-  $('#chart').innerHTML = `<svg class="map-res" viewBox="0 0 ${W} ${H}"><image href="${MAPS[q.map].img}" x="${mx}" y="0" width="${mw}" height="${H}"/>${lines}${pins}
+  $('#chart').innerHTML = `<svg class="map-res" viewBox="0 0 ${W} ${H}"><image href="${MAPS[q.map].img}" x="${mx}" y="${my}" width="${mw}" height="${mh}"/>${lines}${pins}
     <g class="place"><circle cx="${cx}" cy="${cy}" r="11"/><circle cx="${cx}" cy="${cy}" r="4" class="dot"/><text x="${cx + (left ? -18 : 18)}" y="${cy + 9}" text-anchor="${left ? 'end' : 'start'}">${esc(q.place)}</text></g>${tags}</svg>`;
   const best = list[0], same = list.filter((x) => x.a.dist === best.a.dist).length;
   const text = !best ? 'Niemand?! 🙈' : same > 1 ? `${same} spelers zitten het dichtstbij! 📍` : `${best.name} zit het dichtstbij! 📍`;
