@@ -43,7 +43,7 @@ De punten hangen alleen af van hoe dichtbij je zit, niet van hoe snel je bent: `
 
 ## Foto's en GIF's
 
-Het linkje "Fotobronnen" op het eindscherm van de quiz wijst naar deze lijst. De beelden in de tabel (behalve de foto van Binkie) komen van Wikimedia Commons en zijn vrij te gebruiken (publiek domein, CC0, CC BY of CC BY-SA). Sommige zijn verkleind of bijgesneden (de beker, de maan).
+Het linkje "Fotobronnen" op het eindscherm van de quiz wijst naar deze lijst. De beelden in de tabel (behalve het filmpje van Binkie) komen van Wikimedia Commons en zijn vrij te gebruiken (publiek domein, CC0, CC BY of CC BY-SA). Sommige zijn verkleind of bijgesneden (de beker, de maan).
 
 Deze 10 GIF's zijn voor deze quiz met AI gemaakt (Higgsfield): `q02-kwibus-en-eend.gif` (Kwibus met de eend van de organisatie), `q03-kwibus-spuwt-vuur.gif` (idem), `q10-wombat-wc.gif`, `q11-fruitdisco.gif`, `q14-wacht-kat.gif`, `q15-kipkoekoek.gif`, `q19-coole-bij.gif`, `q20-slaapplaneet.gif`, `q23-elandcamper.gif`, `q25-darts.gif`.
 
@@ -65,7 +65,17 @@ Deze 10 GIF's zijn voor deze quiz met AI gemaakt (Higgsfield): `q02-kwibus-en-ee
 | `q22-roodborstje.jpg` | Tony Hisgett | CC BY 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Robin_in_the_snow_3_(4250400943).jpg) |
 | `q26-beker.jpg` | Damine178 | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Europa_league_trophy.jpg) |
 | `q27-sint-jan.jpg` | Gerd Eichmann | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%27s-Hertogenbosch-Sint-Janskathedraal-06-Ostchor-2010-gje.jpg) |
-| `q28-binkie.jpg` | eigen foto | alle rechten voorbehouden | niet van toepassing |
+| `q28-binkie.mp4` | eigen filmpje | alle rechten voorbehouden | niet van toepassing |
+| `q29-baard.jpg` | Vittoria2011 | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:MONDIALE.jpg) |
+| `q30-sneeuwvrouw.jpg` | Chris Darling | CC BY 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:OlympiaSnowWomanBethelMaine.jpg) |
+| `q31-kerstmandorp.jpg` | Romano Ando | Publiek domein | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Arctic_circle_santa_village.jpg) |
+| `q32-stadhuis.jpg` | Havang(nl) | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%27s-Hertogenbosch_Rijksmonument_21719_Stadhuis,_Markt_1.JPG) |
+| `q33-te-koop.jpg` | Michiel1972 | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tekoop.jpg) |
+| `q34-fietswiel.jpg` | Kristian Ovaska | CC BY-SA 2.5 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:StolenBike-FrontWheel.jpg) |
+| `q35-wk-oranje.jpg` | elisfkc3 | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Netherlands_v_Tunisia_2026_World_Cup_-_55373563127.jpg) |
+| `q36-hond-in-badje.jpg` | Laura | CC BY 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hot_August_Dog_In_Pool.jpg) |
+| `q37-benzineoorlog.jpg` | Ron Kroon (Anefo) | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Benzineoorlog_tussen_witte_pomphouders_en_bonafide_maatschappijen,_Bestanddeelnr_919-9077.jpg) |
+| `q38-van-gogh.jpg` | Vincent van Gogh | Publiek domein | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Ch%C3%A2taigniers_en_fleurs.jpg) |
 
 ## Techniek
 
