@@ -1,5 +1,5 @@
 {
-  "_uitleg": "Alle vragen onder 'vragen' doen mee (in willekeurige volgorde, antwoorden worden ook geschud). 'reserve' doet NIET mee: verplaats een vraag tussen de twee lijsten om te wisselen. Elke vraag: vraag, goed (1 antwoord), fout (precies 3 antwoorden), categorie, een optioneel weetje dat na de vraag op het grote scherm verschijnt en een optionele afbeelding (pad naar een plaatje, bijvoorbeeld assets/vlaggen/nepal.svg). Optioneel bij een afbeelding: fotobron (maker en licentie, staat niet op het scherm; zet hem ook in de lijst in de README), fotopas 'heel' (niet bijsnijden), fotoachtergrond (kleur naast een hele foto) en fotofocus (welk deel zichtbaar blijft bij bijsnijden, bijvoorbeeld '50% 20%'). Een .webm of .mp4 speelt als stil filmpje in een lus, vanaf fotostart seconden. Een inschattingsvraag heeft soort 'inschatting', bij goed een heel getal, geen fout, en een eenheid (bijvoorbeeld 'meter') of jaartal true; spelers typen dan zelf een getal. Met kwibusopfoto true staat er bij de uitslag geen losse Kwibus (handig als hij zelf al op de foto staat). Met plek (bijvoorbeeld 5) komt een vraag altijd op die plek in de quiz. Met tijd (bijvoorbeeld 30) krijgt een vraag een eigen aantal seconden. Met soort invullen typen spelers zelf een getal, en telt alleen precies goed. Met soort stemmen kiezen spelers een naam van een medespeler; de naam met de meeste stemmen is goed.",
+  "_uitleg": "Alle vragen onder 'vragen' doen mee (in willekeurige volgorde, antwoorden worden ook geschud). 'reserve' doet NIET mee: verplaats een vraag tussen de twee lijsten om te wisselen. Elke vraag: vraag, goed (1 antwoord), fout (precies 3 antwoorden), categorie, een optioneel weetje dat na de vraag op het grote scherm verschijnt en een optionele afbeelding (pad naar een plaatje, bijvoorbeeld assets/vlaggen/nepal.svg). Optioneel bij een afbeelding: fotobron (maker en licentie, staat niet op het scherm; zet hem ook in de lijst in de README), fotopas 'heel' (niet bijsnijden), fotoachtergrond (kleur naast een hele foto) en fotofocus (welk deel zichtbaar blijft bij bijsnijden, bijvoorbeeld '50% 20%'). Een .webm of .mp4 speelt als stil filmpje in een lus, vanaf fotostart seconden. Een inschattingsvraag heeft soort 'inschatting', bij goed een heel getal, geen fout, en een eenheid (bijvoorbeeld 'meter') of jaartal true; spelers typen dan zelf een getal. Met kwibusopfoto true staat er bij de uitslag geen losse Kwibus (handig als hij zelf al op de foto staat). Met plek (bijvoorbeeld 5) komt een vraag altijd op die plek in de quiz. Met tijd (bijvoorbeeld 30) krijgt een vraag een eigen aantal seconden. Met soort invullen typen spelers zelf een getal, en telt alleen precies goed. Met soort stemmen kiezen spelers een naam van een medespeler; de naam met de meeste stemmen is goed. Met soort kaart prikken spelers een plek op de kaart; plaats is [breedtegraad, lengtegraad].",
   "titel": "De Grote Kerstavond Quiz 2026",
   "tijdPerVraag": 20,
   "tijdPerInschatting": 30,
@@ -479,7 +479,7 @@
       "afbeelding": "assets/fotos/q39-rekenklas.jpg",
       "fotobron": "Nikolaj Bogdanov-Belski · publiek domein · Wikimedia Commons",
       "tijd": 30,
-      "plek": 13,
+      "plek": 14,
       "soort": "invullen"
     },
     {
@@ -495,7 +495,7 @@
       "afbeelding": "assets/fotos/q40-slimme-hans.jpg",
       "fotobron": "onbekend · publiek domein · Wikimedia Commons",
       "tijd": 30,
-      "plek": 33
+      "plek": 35
     },
     {
       "vraag": "In welke stad begon de Tour de France van 2026?",
@@ -598,6 +598,57 @@
       "weetje": "Een glaasje water tussendoor helpt tegen een kater! 💧",
       "afbeelding": "assets/fotos/q48-kerstgroep.jpg",
       "tijd": 30
+    },
+    {
+      "vraag": "Waar ligt het gehucht Doodstil?",
+      "naam": "Doodstil",
+      "goed": "In Groningen, bij Uithuizen",
+      "soort": "kaart",
+      "plaats": [
+        53.3906,
+        6.6733
+      ],
+      "categorie": "Topografie",
+      "weetje": "In 2005 gekozen tot de mooiste plaatsnaam van Nederland! 🤫",
+      "afbeelding": "assets/nederland.svg",
+      "fotoachtergrond": "#c6ecff",
+      "fotobron": "Lencer · CC BY-SA 3.0 · Wikimedia Commons",
+      "tijd": 30,
+      "plek": 8
+    },
+    {
+      "vraag": "Waar ligt het dorp America?",
+      "naam": "America",
+      "goed": "In Limburg, bij Horst",
+      "soort": "kaart",
+      "plaats": [
+        51.4378,
+        5.9789
+      ],
+      "categorie": "Topografie",
+      "weetje": "Het dorp is echt genoemd naar het werelddeel Amerika! 🗽",
+      "afbeelding": "assets/nederland.svg",
+      "fotoachtergrond": "#c6ecff",
+      "fotobron": "Lencer · CC BY-SA 3.0 · Wikimedia Commons",
+      "tijd": 30,
+      "plek": 25
+    },
+    {
+      "vraag": "Waar ligt het dorp Kwadendamme?",
+      "naam": "Kwadendamme",
+      "goed": "In Zeeland, op Zuid-Beveland",
+      "soort": "kaart",
+      "plaats": [
+        51.4333,
+        3.8775
+      ],
+      "categorie": "Topografie",
+      "weetje": "Er wonen nog geen duizend mensen. 🌊",
+      "afbeelding": "assets/nederland.svg",
+      "fotoachtergrond": "#c6ecff",
+      "fotobron": "Lencer · CC BY-SA 3.0 · Wikimedia Commons",
+      "tijd": 30,
+      "plek": 43
     }
   ],
   "reserve": [

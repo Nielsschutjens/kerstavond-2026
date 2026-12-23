@@ -93,6 +93,7 @@ function publicState() {
   const est = game.questions[game.qi]?.est;
   if (est) s.est = est; // inschattingsvraag: de telefoon toont een invulveld
   if (game.questions[game.qi]?.vote) s.vote = 1; // stemvraag: de telefoon toont de namen van alle spelers
+  if (game.questions[game.qi]?.map) s.map = 1; // kaartvraag: de telefoon toont een kaart om op te prikken
   if (game.phase === 'intro') s.rem = Math.max(0, game.introEndsAt - now);
   if (game.phase === 'question') {
     s.rem = Math.max(0, game.qDeadline - now);
@@ -192,13 +193,13 @@ function onAnswer({ id, name, q, c }) {
   if (!p) { p = addPlayer(id, name); if (!p) return; }
   const ack = () => channel.send({ type: 'broadcast', event: 'ack', payload: { id, q } });
   if (p.answers[q]) { ack(); return; }
-  const { est, vote } = game.questions[q];
-  if (!vote) c = Number(c);
-  if (vote ? !(typeof c === 'string' && Object.hasOwn(game.players, c)) : est ? !(Number.isInteger(c) && c >= 0 && c <= 999999999) : !(c >= 0 && c <= 3)) return;
+  const { est, vote, map } = game.questions[q];
+  if (!vote && !map) c = Number(c);
+  if (map ? !(Array.isArray(c) && c.length === 2 && c.every((v) => Number.isInteger(v) && v >= 0 && v <= 1000)) : vote ? !(typeof c === 'string' && Object.hasOwn(game.players, c)) : est ? !(Number.isInteger(c) && c >= 0 && c <= 999999999) : !(c >= 0 && c <= 3)) return;
   const limit = limitOf(game.questions[q]) * 1000;
   const elapsed = Math.max(0, Date.now() - game.qStart);
   if (elapsed > limit + 1500) return;
-  const ok = !vote && (!est || est.exact) && c === game.questions[q].correct; // inschatting: punten volgen als iedereen klaar is (scoreEstimates)
+  const ok = !vote && !map && (!est || est.exact) && c === game.questions[q].correct; // inschatting: punten volgen als iedereen klaar is (scoreEstimates)
   const pts = ok ? Math.round(1000 * (1 - 0.5 * Math.min(elapsed, limit) / limit)) : 0;
   p.answers[q] = { c, ok, pts, ms: elapsed };
   ack();
@@ -295,10 +296,11 @@ function startGame() {
     const exact = q.soort === 'invullen'; // zelf invullen, maar alleen precies goed telt
     const isEst = exact || q.soort === 'inschatting'; // zelf een getal invullen, dus geen vier antwoorden
     const vote = q.soort === 'stemmen'; // stem op een speler, de meeste stemmen is goed
-    const opts = isEst || vote ? [] : shuffle([q.goed, ...q.fout]);
+    const map = q.soort === 'kaart'; // prik de plek op de kaart
+    const opts = isEst || vote || map ? [] : shuffle([q.goed, ...q.fout]);
     if (q.afbeelding) preload(q.afbeelding); // alvast laden
     return { text: q.vraag, cat: q.categorie || '', fact: q.weetje || '', img: q.afbeelding || '',
-      fit: q.fotopas || '', bg: q.fotoachtergrond || '', focus: q.fotofocus || '', start: +q.fotostart || 0, kwibus: !!q.kwibusopfoto, answers: opts, vote, correct: vote ? [] : isEst ? Number(q.goed) : opts.indexOf(q.goed),
+      fit: q.fotopas || '', bg: q.fotoachtergrond || '', focus: q.fotofocus || '', start: +q.fotostart || 0, kwibus: !!q.kwibusopfoto, answers: opts, vote, map, place: q.naam || '', correct: map ? toMap(q.plaats) : vote ? [] : isEst ? Number(q.goed) : opts.indexOf(q.goed),
       est: isEst ? { unit: q.eenheid || '', year: !!q.jaartal, exact } : null, limit: Number(q.tijd) || (isEst ? Number(data.tijdPerInschatting) || 30 : 0) };
   });
   for (const p of playerList()) { p.score = 0; p.streak = 0; p.best = 0; p.answers = {}; }
@@ -356,7 +358,10 @@ function runTimer() {
    of 18.000 kerstmannen gaat, en verpest één rare gok het niet voor de rest. */
 function scoreEstimates(q, qi) {
   const list = playerList().map((p) => p.answers[qi]).filter(Boolean);
-  for (const a of list) a.diff = estDiff(a.c, q.correct);
+  for (const a of list) {
+    if (q.map) { a.km = mapKm(a.c, q.correct); a.diff = Math.max(0, a.km - 5); } // binnen 5 km is raak: preciezer prikken kan niet met een vinger
+    else a.diff = estDiff(a.c, q.correct);
+  }
   const median = (v) => { const s = v.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
   const all = list.map((a) => a.diff), wrong = all.filter((d) => d > 0);
   const mid = wrong.length ? (median(all) || median(wrong)) : 1;
@@ -384,7 +389,7 @@ function endQuestion() {
   ranking().forEach((p) => { before[p.id] = p.rank; });
   game.prevRanks = before;
   const q = game.questions[game.qi];
-  const near = q.est && !q.est.exact; // inschatting: punten voor hoe dichtbij je zit
+  const near = q.map || (q.est && !q.est.exact); // inschatting: punten voor hoe dichtbij je zit
   if (near) scoreEstimates(q, game.qi);
   if (q.vote) scoreVotes(q, game.qi);
   for (const p of playerList()) {
@@ -542,6 +547,7 @@ function renderQ() {
   updateChips();
   scr.classList.toggle('intro', game.phase === 'intro');
   scr.classList.toggle('reveal', game.phase === 'reveal');
+  scr.classList.toggle('map', !!q.map);
   $('#q-num').textContent = `Vraag ${game.qi + 1} van ${game.questions.length}`;
   $('#q-text').textContent = q.text;
   for (const card of [$('#q-photo'), $('#intro-photo')]) {
@@ -575,8 +581,8 @@ function renderQ() {
   }
 
   const reveal = game.phase === 'reveal';
-  $('#answers').classList.toggle('est', !!q.est || q.vote);
-  $('#answers').innerHTML = q.vote ? voteBox(q, reveal) : q.est ? estBox(q, reveal) : q.answers.map((t, i) => {
+  $('#answers').classList.toggle('est', !!q.est || q.vote || q.map);
+  $('#answers').innerHTML = q.map ? '<div class="ans a2"><span>📍 Prik de plek op je telefoon</span></div>' : q.vote ? voteBox(q, reveal) : q.est ? estBox(q, reveal) : q.answers.map((t, i) => {
     const cls = reveal ? (i === q.correct ? 'correct' : 'dim') : '';
     return `<div class="ans a${i} ${cls}" style="${reveal ? 'animation:none' : ''}">${shapeSVG(i)}<span>${esc(t)}</span>${reveal && i === q.correct ? '<span class="stamp">✓</span>' : ''}</div>`;
   }).join('');
@@ -594,6 +600,7 @@ function renderQ() {
   }
 
   $('#chart').classList.toggle('est', !!q.est || q.vote);
+  if (q.map) { renderMapResult(q); renderFoot(q); return; }
   if (q.vote) { renderVoteResult(q); renderFoot(q); return; }
   const exact = q.est && q.est.exact;
   if (q.est && !exact) { renderEstResult(q); renderFoot(q); return; }
@@ -638,6 +645,34 @@ function renderFoot(q) {
   $('#weetje').innerHTML = q.fact ? `<b>Wist je dat?</b> ${esc(q.fact)}` : '<b>Op naar de volgende!</b>';
   const last = game.qi >= game.questions.length - 1;
   $('#btn-next').textContent = last ? 'Naar het podium 🥁' : boardAfter(game.qi) ? 'Tussenstand 📋 ➜' : `Vraag ${game.qi + 2} ➜`;
+}
+/* ---------- kaartvraag ---------- */
+// de kaart in het midden, de namen links en rechts ernaast met een lijntje naar hun prik (zo blijft het leesbaar met 20 spelers)
+function renderMapResult(q) {
+  const list = playerList().map((p) => ({ name: p.name, a: p.answers[game.qi] })).filter((x) => x.a).sort((x, y) => x.a.km - y.a.km || x.a.ms - y.a.ms);
+  const W = 1090, H = 500, mw = H * 810 / 935, mx = (W - mw) / 2, col = mx - 26;
+  const at = ([x, y]) => [mx + x / 1000 * mw, y / 1000 * H];
+  const half = Math.ceil(list.length / 2);
+  const byX = list.slice().sort((x, y) => x.a.c[0] - y.a.c[0]);
+  let lines = '', pins = '', tags = '';
+  [byX.slice(0, half), byX.slice(half)].forEach((side, right) => {
+    side.sort((x, y) => x.a.c[1] - y.a.c[1]);
+    const row = Math.min(54, H / Math.max(1, half)), top = (H - row * side.length) / 2, fs = Math.min(23, row * .5);
+    side.forEach((x, i) => {
+      const [px, py] = at(x.a.c), cy = top + row * (i + .5), best = x.a.km === list[0].a.km;
+      lines += `<line x1="${right ? W - col : col}" y1="${cy}" x2="${px}" y2="${py}" class="${best ? 'best' : ''}"/>`;
+      pins += `<circle cx="${px}" cy="${py}" r="6.5" class="${best ? 'best' : ''}"/>`;
+      tags += `<foreignObject x="${right ? W - col : 0}" y="${cy - row * .44}" width="${col}" height="${row * .88}"><div class="map-tag ${best ? 'best' : ''}" style="font-size:${fs}px"><span class="nm">${esc(x.name)}</span><b>${x.a.km} km</b></div></foreignObject>`;
+    });
+  });
+  const [cx, cy] = at(q.correct), left = q.correct[0] > 600;
+  $('#chart').innerHTML = `<svg class="map-res" viewBox="0 0 ${W} ${H}"><image href="assets/nederland.svg" x="${mx}" y="0" width="${mw}" height="${H}"/>${lines}${pins}
+    <g class="place"><circle cx="${cx}" cy="${cy}" r="11"/><circle cx="${cx}" cy="${cy}" r="4" class="dot"/><text x="${cx + (left ? -18 : 18)}" y="${cy + 9}" text-anchor="${left ? 'end' : 'start'}">${esc(q.place)}</text></g>${tags}</svg>`;
+  const best = list[0], same = list.filter((x) => x.a.km === best.a.km).length;
+  const text = !best ? 'Niemand?! 🙈' : same > 1 ? `${same} spelers zitten het dichtstbij! 📍` : `${best.name} zit het dichtstbij! 📍`;
+  $('#q-right').innerHTML = `<div class="bubble">${esc(text)}</div><div class="res-row"><div id="m-r"></div></div>`;
+  mountMascot($('#m-r'), best ? 'cheer' : 'sad'); setMood($('#m-r'), best ? 'cheer' : 'sad');
+  if (best) Sound.reveal(); else Sound.sad();
 }
 /* ---------- stemvraag ---------- */
 function voteBox(q, reveal) {

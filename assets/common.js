@@ -47,6 +47,12 @@ function makeClient() {
   });
 }
 
+/* ---------- kaartvragen ---------- */
+// assets/nederland.svg: de randen in graden (geijkt op de landsgrens). Een prik is [x, y], allebei 0 tot 1000.
+const NL = { w: 3.293, e: 7.2945, n: 53.6063, s: 50.7022 };
+const toMap = ([lat, lon]) => [Math.round((lon - NL.w) / (NL.e - NL.w) * 1000), Math.round((NL.n - lat) / (NL.n - NL.s) * 1000)];
+const mapKm = (a, b) => Math.round(Math.hypot((a[0] - b[0]) / 1000 * (NL.e - NL.w) * 68.2, (a[1] - b[1]) / 1000 * (NL.n - NL.s) * 111.2));
+
 /* ---------- stemvragen ---------- */
 const voteNames = (names) => (names.length > 3 ? `${names.length} spelers met evenveel stemmen` : names.join(' & '));
 
