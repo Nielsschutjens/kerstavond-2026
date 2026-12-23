@@ -479,7 +479,7 @@
       "afbeelding": "assets/fotos/q39-rekenklas.jpg",
       "fotobron": "Nikolaj Bogdanov-Belski · publiek domein · Wikimedia Commons",
       "tijd": 30,
-      "plek": 11,
+      "plek": 9,
       "soort": "invullen"
     },
     {
@@ -495,7 +495,100 @@
       "afbeelding": "assets/fotos/q40-slimme-hans.jpg",
       "fotobron": "onbekend · publiek domein · Wikimedia Commons",
       "tijd": 30,
-      "plek": 12
+      "plek": 10
+    },
+    {
+      "vraag": "In welke stad begon de Tour de France van 2026?",
+      "goed": "Barcelona",
+      "fout": [
+        "Rijsel",
+        "Florence",
+        "Bilbao"
+      ],
+      "categorie": "Topografie",
+      "weetje": "De andere drie steden waren in 2023, 2024 en 2025. 🚴",
+      "fotofocus": "50% 30%",
+      "afbeelding": "assets/fotos/q41-gele-trui.jpg",
+      "fotobron": "MFonzatti · CC BY-SA 4.0 · Wikimedia Commons"
+    },
+    {
+      "vraag": "Wat is het kleinste land ooit op een WK voetbal?",
+      "goed": "Curaçao",
+      "fout": [
+        "IJsland",
+        "Kaapverdië",
+        "Panama"
+      ],
+      "categorie": "Topografie",
+      "weetje": "Zo'n 156.000 inwoners, en in 2026 voor het eerst erbij! ⚽",
+      "afbeelding": "assets/fotos/q42-wk-tribune.jpg",
+      "fotobron": "Bryan Berlin · CC BY-SA 4.0 · Wikimedia Commons"
+    },
+    {
+      "vraag": "Wie won in 2026 de Grammy voor beste nieuwe artiest?",
+      "goed": "Olivia Dean",
+      "fout": [
+        "Lola Young",
+        "Sombr",
+        "Alex Warren"
+      ],
+      "categorie": "Muziek",
+      "weetje": "Alle vier waren genomineerd. 🎶",
+      "fotopas": "heel",
+      "fotoachtergrond": "#d9bfa6",
+      "afbeelding": "assets/fotos/q43-grammy.jpg",
+      "fotobron": "Bernd Schwabe · CC BY-SA 4.0 · Wikimedia Commons"
+    },
+    {
+      "vraag": "Welke film uit 2026 bracht wereldwijd het meeste geld op?",
+      "goed": "Spider-Man: Brand New Day",
+      "fout": [
+        "Toy Story 5",
+        "The Odyssey",
+        "The Super Mario Galaxy Movie"
+      ],
+      "categorie": "Film",
+      "weetje": "Goed voor zo'n 2,5 miljard dollar! 🕷️",
+      "afbeelding": "assets/fotos/q44-popcorn.jpg",
+      "fotobron": "Judgefloro · CC0 · Wikimedia Commons"
+    },
+    {
+      "vraag": "Welk programma won de Gouden Televizier-Ring van 2026?",
+      "goed": "De Bondgenoten",
+      "fout": [
+        "Vandaag Inside",
+        "B&B Vol Liefde",
+        "Boer zoekt Vrouw"
+      ],
+      "categorie": "Televisie",
+      "weetje": "Met 44% van de stemmen. Vandaag Inside won in 2025. 📺",
+      "afbeelding": "assets/fotos/q45-televizierring.jpg",
+      "fotobron": "Eric Koch (Anefo) · CC0 · Wikimedia Commons"
+    },
+    {
+      "vraag": "Hoeveel jaar zat er tussen de games GTA V en GTA VI?",
+      "goed": "13",
+      "fout": [
+        "5",
+        "8",
+        "18"
+      ],
+      "categorie": "Games",
+      "weetje": "GTA V kwam uit in 2013, GTA VI in november 2026. 🎮",
+      "afbeelding": "assets/fotos/q46-spelcomputer.jpg",
+      "fotobron": "Electronic Engineering Times · publiek domein · Wikimedia Commons"
+    },
+    {
+      "vraag": "Hoeveel Nederlanders doen mee aan het WK darts van dit jaar?",
+      "goed": 18,
+      "soort": "inschatting",
+      "eenheid": "Nederlanders",
+      "categorie": "Sport",
+      "weetje": "Een record! En het antwoord stond gewoon op het dartbord. 🎯",
+      "fotopas": "heel",
+      "fotoachtergrond": "#1f3b3d",
+      "afbeelding": "assets/fotos/q47-dartbord.jpg",
+      "fotobron": "Acabashi · CC BY-SA 4.0 · Wikimedia Commons"
     }
   ],
   "reserve": [

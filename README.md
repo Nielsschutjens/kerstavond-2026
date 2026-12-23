@@ -9,7 +9,7 @@ Live: https://nielsschutjens.github.io/kerstavond-2026/
 1. Open op de laptop of tv **Spel hosten** (`/host`). Je krijgt een PIN en een QR-code.
 2. Spelers scannen de QR-code (of gaan naar `/join` en typen de PIN), kiezen een naam (of gooien de 🎲) en zitten in de lobby.
 3. Druk op **Start!**. De vraag staat op het grote scherm, op de telefoons staan alleen de 4 gekleurde knoppen.
-4. Sneller goed antwoorden = meer punten (max 1000). Na 10, 20 en 30 vragen komt de tussenstand, aan het eind het podium met tromgeroffel.
+4. Sneller goed antwoorden = meer punten (max 1000). Na 12, 24 en 35 vragen komt de tussenstand, aan het eind het podium met tromgeroffel.
 
 Handig: spatie, Enter of → op de laptop is "volgende". Klik op een naam in de lobby om iemand eruit te zetten. Herlaadt de host per ongeluk? Dan kun je verder spelen met dezelfde PIN.
 
@@ -80,6 +80,13 @@ Deze 10 GIF's zijn voor deze quiz met AI gemaakt (Higgsfield): `q02-kwibus-en-ee
 | `q38-van-gogh.jpg` | Vincent van Gogh | Publiek domein | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Ch%C3%A2taigniers_en_fleurs.jpg) |
 | `q39-rekenklas.jpg` | Nikolaj Bogdanov-Belski | Publiek domein | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mental_calculation_at_primary_school.jpg) |
 | `q40-slimme-hans.jpg` | onbekend | Publiek domein | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Osten_und_Hans.jpg) |
+| `q41-gele-trui.jpg` | MFonzatti | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:TDF2026-1_32_Jonas_Vingegaard.jpg) |
+| `q42-wk-tribune.jpg` | Bryan Berlin | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cote_D%27Ivoire_v_Ecuador_14_June_2026-114.jpg) |
+| `q43-grammy.jpg` | Bernd Schwabe | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2024-12-07_Musik_Kiosk_Hannover_City_of_Music_72.jpg) |
+| `q44-popcorn.jpg` | Judgefloro | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:0842Malolos_Historic_Town_Center_Bulacan_Landmarks_02.jpg) |
+| `q45-televizierring.jpg` | Eric Koch (Anefo) | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dimitri_Frenkel_Frank,_Rinus_Ferdinandusse,_Jan_Blokker_en_Leen_Timp_%28regisseur%29,_Bestanddeelnr_919-6858.jpg) |
+| `q46-spelcomputer.jpg` | Electronic Engineering Times | Publiek domein | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gametronics_Conference_%281977%29_-_p117.jpg) |
+| `q47-dartbord.jpg` | Acabashi | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Jolly_Tanners_dartboard_Staplefield_West_Sussex.jpg) |
 
 ## Techniek
 
