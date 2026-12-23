@@ -395,6 +395,30 @@
       "eenheid": "gemeenten",
       "categorie": "Inschatting",
       "weetje": "Dat zijn er precies evenveel als in 2025. 🇳🇱"
+    },
+    {
+      "vraag": "Voor hoeveel euro werd een bestaand koophuis in november 2026 gemiddeld verkocht?",
+      "soort": "inschatting",
+      "goed": 499072,
+      "eenheid": "euro",
+      "categorie": "Inschatting",
+      "weetje": "Een maand eerder was dat nog bijna 509.000 euro. 🏡"
+    },
+    {
+      "vraag": "Van hoeveel gestolen fietsen werd in 2025 aangifte gedaan in Nederland?",
+      "soort": "inschatting",
+      "goed": 86950,
+      "eenheid": "fietsen",
+      "categorie": "Inschatting",
+      "weetje": "Het aantal stijgt al vier jaar op rij. 🚲"
+    },
+    {
+      "vraag": "Hoeveel doelpunten vielen er in totaal op het WK voetbal van 2026?",
+      "soort": "inschatting",
+      "goed": 308,
+      "eenheid": "doelpunten",
+      "categorie": "Inschatting",
+      "weetje": "Een record. Er waren dan ook 104 wedstrijden. ⚽"
     }
   ],
   "reserve": [
@@ -1180,22 +1204,6 @@
       "weetje": "In het eerste seizoen kwamen er zo'n 223.000 bezoekers. 🧚"
     },
     {
-      "vraag": "Voor hoeveel euro werd een bestaand koophuis in november 2026 gemiddeld verkocht?",
-      "soort": "inschatting",
-      "goed": 499072,
-      "eenheid": "euro",
-      "categorie": "Inschatting",
-      "weetje": "Een maand eerder was dat nog bijna 509.000 euro. 🏡"
-    },
-    {
-      "vraag": "Van hoeveel gestolen fietsen werd in 2025 aangifte gedaan in Nederland?",
-      "soort": "inschatting",
-      "goed": 86950,
-      "eenheid": "fietsen",
-      "categorie": "Inschatting",
-      "weetje": "Het aantal stijgt al vier jaar op rij. 🚲"
-    },
-    {
       "vraag": "Hoeveel dagen duurde het van de verkiezingen in 2025 tot het nieuwe kabinet?",
       "soort": "inschatting",
       "goed": 117,
@@ -1204,36 +1212,12 @@
       "weetje": "Op 23 februari 2026 stond het kabinet-Jetten op het bordes. 🏛️"
     },
     {
-      "vraag": "Hoeveel doelpunten vielen er in totaal op het WK voetbal van 2026?",
-      "soort": "inschatting",
-      "goed": 308,
-      "eenheid": "doelpunten",
-      "categorie": "Inschatting",
-      "weetje": "Een record. Er waren dan ook 104 wedstrijden. ⚽"
-    },
-    {
       "vraag": "Hoeveel seconden bleef Sabastian Sawe in april 2026 onder de 2 uur op de marathon?",
       "soort": "inschatting",
       "goed": 30,
       "eenheid": "seconden",
       "categorie": "Inschatting",
       "weetje": "Hij liep in Londen 1.59.30. Nooit eerder dook iemand in een officiële marathon onder de 2 uur. 🏃"
-    },
-    {
-      "vraag": "Hoeveel jongens kregen in 2025 de naam Noah?",
-      "soort": "inschatting",
-      "goed": 883,
-      "eenheid": "jongens",
-      "categorie": "Inschatting",
-      "weetje": "Noah was voor de zevende keer op rij de populairste jongensnaam. 👶"
-    },
-    {
-      "vraag": "Hoeveel bezoeken kreeg de Efteling in 2025?",
-      "soort": "inschatting",
-      "goed": 5780000,
-      "eenheid": "bezoeken",
-      "categorie": "Inschatting",
-      "weetje": "Er kwamen bijna 5 miljoen verschillende mensen. Meer dan 5 miljoen mag niet van de natuurvergunning. 🎢"
     },
     {
       "vraag": "Met hoeveel punten won Bulgarije het Songfestival van 2026?",
@@ -1252,12 +1236,84 @@
       "weetje": "Normaal zijn het er 5. In het zuiden waren het er rond de 20. ☀️"
     },
     {
-      "vraag": "Hoeveel miljoen passagiers reisden er in 2025 via Schiphol?",
+      "vraag": "Hoeveel graden werd het op de heetste dag van 2026 in Nederland?",
       "soort": "inschatting",
-      "goed": 69,
+      "goed": 39,
+      "eenheid": "graden",
+      "categorie": "Inschatting",
+      "weetje": "Om precies te zijn 39,4 graden in Ell in Limburg, op 26 juni. 🥵"
+    },
+    {
+      "vraag": "Hoeveel cent kostte een liter benzine op het duurste moment van 2026?",
+      "soort": "inschatting",
+      "goed": 273,
+      "eenheid": "cent",
+      "categorie": "Inschatting",
+      "weetje": "Dat was de adviesprijs op 10 oktober. Een record. ⛽"
+    },
+    {
+      "vraag": "Hoeveel euro kost een echte kerstboom dit jaar gemiddeld?",
+      "soort": "inschatting",
+      "goed": 40,
+      "eenheid": "euro",
+      "categorie": "Inschatting",
+      "weetje": "Dat is zo'n 5 euro meer dan vorig jaar. 🎄"
+    },
+    {
+      "vraag": "Voor hoeveel dollar werd in januari 2026 één tonijn verkocht in Tokio?",
+      "soort": "inschatting",
+      "goed": 3200000,
+      "eenheid": "dollar",
+      "categorie": "Inschatting",
+      "weetje": "Een record. De vis woog 243 kilo en ging naar een sushiketen. 🍣"
+    },
+    {
+      "vraag": "Voor hoeveel miljoen dollar werd in november 2026 een schilderij van Van Gogh verkocht?",
+      "soort": "inschatting",
+      "goed": 190,
       "eenheid": "miljoen",
       "categorie": "Inschatting",
-      "weetje": "Meer dan 25 miljoen van hen stapten er alleen over. ✈️"
+      "weetje": "Het oude Van Gogh-record was 117 miljoen. 🎨"
+    },
+    {
+      "vraag": "Hoeveel wandelaars haalden in 2026 de finish van de Nijmeegse Vierdaagse?",
+      "soort": "inschatting",
+      "goed": 42137,
+      "eenheid": "wandelaars",
+      "categorie": "Inschatting",
+      "weetje": "Het record is van 2025. Toen waren het er 42.777. 🥾"
+    },
+    {
+      "vraag": "Hoeveel wolvenwelpen werden er in het voorjaar van 2026 minstens geboren in Nederland?",
+      "soort": "inschatting",
+      "goed": 56,
+      "eenheid": "welpen",
+      "categorie": "Inschatting",
+      "weetje": "In april telde Nederland ongeveer 14 roedels. 🐺"
+    },
+    {
+      "vraag": "Hoeveel kilometer legden de astronauten van Artemis II in april 2026 af?",
+      "soort": "inschatting",
+      "goed": 1118624,
+      "eenheid": "kilometer",
+      "categorie": "Inschatting",
+      "weetje": "Ze deden er iets meer dan 9 dagen over. 🚀"
+    },
+    {
+      "vraag": "Hoeveel mensen keken er gemiddeld op tv naar Nederland-Zweden op het WK van 2026?",
+      "soort": "inschatting",
+      "goed": 4670000,
+      "eenheid": "kijkers",
+      "categorie": "Inschatting",
+      "weetje": "Oranje won met 5-1. 🧡"
+    },
+    {
+      "vraag": "Hoeveel kilometer per uur reed de snelste klomp ter wereld?",
+      "soort": "inschatting",
+      "goed": 113,
+      "eenheid": "km per uur",
+      "categorie": "Inschatting",
+      "weetje": "Tv-maker Klaas van Kruistum reed ermee op het vliegveld bij Breda. 👞"
     }
   ]
 }
