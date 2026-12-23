@@ -554,3 +554,9 @@ body.player:has(#p-join.on) header { display: none; }
 /* telefoon: emoji's blijven bij de tekst */
 .player .big-msg { font-size: 1.7em; }
 .player .res-joke, .player .sub-msg { text-wrap: balance; }
+
+/* stemvraag: alle namen als knoppen op de telefoon */
+.vote { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; gap: .55em .6em; align-content: start; padding: .1em .3em .6em 0; }
+.vote button { min-height: 2.7em; padding: .25em .4em; font-weight: 600; line-height: 1.1; overflow-wrap: anywhere; background: var(--yellow); border: 3px solid var(--ink); border-radius: var(--wob3); box-shadow: 3px 4px 0 var(--ink); cursor: pointer; touch-action: manipulation; }
+.vote button:nth-child(4n+2), .vote button:nth-child(4n+3) { background: #ffe8a3; }
+.vote button:active { transform: translate(2px, 3px); box-shadow: 1px 1px 0 var(--ink); }

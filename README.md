@@ -9,7 +9,7 @@ Live: https://nielsschutjens.github.io/kerstavond-2026/
 1. Open op de laptop of tv **Spel hosten** (`/host`). Je krijgt een PIN en een QR-code.
 2. Spelers scannen de QR-code (of gaan naar `/join` en typen de PIN), kiezen een naam (of gooien de 🎲) en zitten in de lobby.
 3. Druk op **Start!**. De vraag staat op het grote scherm, op de telefoons staan alleen de 4 gekleurde knoppen.
-4. Sneller goed antwoorden = meer punten (max 1000). Na 9, 19, 28 en 38 vragen komt de tussenstand, aan het eind het podium met tromgeroffel.
+4. Sneller goed antwoorden = meer punten (max 1000). Na 10, 19, 29 en 38 vragen komt de tussenstand, aan het eind het podium met tromgeroffel.
 
 Handig: spatie, Enter of → op de laptop is "volgende". Klik op een naam in de lobby om iemand eruit te zetten. Herlaadt de host per ongeluk? Dan kun je verder spelen met dezelfde PIN.
 
@@ -33,7 +33,7 @@ Per vraag:
 }
 ```
 
-`fout` heeft altijd precies 3 antwoorden (behalve bij `inschatting` en `invullen`, zie hieronder). `weetje` en `afbeelding` zijn optioneel. Een afbeelding mag een foto, GIF of stil filmpje (`.webm`/`.mp4`) zijn; die staat groot op een polaroid. Extra knoppen bij een afbeelding: `fotobron` (maker en licentie, komt niet op het scherm; zet hem ook in de lijst hieronder), `fotopas: "heel"` (niet bijsnijden), `fotoachtergrond` (kleur naast een hele foto), `fotofocus` (welk stuk zichtbaar blijft bij bijsnijden, bijv. `"50% 20%"`), `fotostart` (filmpje vanaf zoveel seconden laten lopen) en `kwibusopfoto: true` (bij de uitslag geen losse Kwibus, omdat hij al op de foto staat). Met `tijd: 30` krijgt een vraag een eigen aantal seconden. Let op de komma's tussen de vragen: als het bestand niet klopt, meldt het host-scherm dat.
+`fout` heeft altijd precies 3 antwoorden (behalve bij `inschatting`, `invullen` en `stemmen`, zie hieronder). `weetje` en `afbeelding` zijn optioneel. Een afbeelding mag een foto, GIF of stil filmpje (`.webm`/`.mp4`) zijn; die staat groot op een polaroid. Extra knoppen bij een afbeelding: `fotobron` (maker en licentie, komt niet op het scherm; zet hem ook in de lijst hieronder), `fotopas: "heel"` (niet bijsnijden), `fotoachtergrond` (kleur naast een hele foto), `fotofocus` (welk stuk zichtbaar blijft bij bijsnijden, bijv. `"50% 20%"`), `fotostart` (filmpje vanaf zoveel seconden laten lopen) en `kwibusopfoto: true` (bij de uitslag geen losse Kwibus, omdat hij al op de foto staat). Met `tijd: 30` krijgt een vraag een eigen aantal seconden. Let op de komma's tussen de vragen: als het bestand niet klopt, meldt het host-scherm dat.
 
 ### Inschattingsvragen
 
@@ -41,11 +41,13 @@ Bij `"soort": "inschatting"` typen de spelers zelf een getal. Zet bij `goed` een
 
 Bij `"soort": "invullen"` typen de spelers ook zelf een getal, maar telt alleen precies goed (met punten voor snelheid, net als bij een gewone vraag). Gebruik dit voor bijvoorbeeld een som.
 
+Bij `"soort": "stemmen"` kiezen de spelers een naam uit alle spelers. Wie op de naam met de meeste stemmen stemde, krijgt 1000 punten (bij gelijkspel tellen alle winnaars). Laat `fout` weg.
+
 Bij een inschatting: de punten hangen alleen af van hoe dichtbij je zit, niet van hoe snel je bent: `1000 × 0,5^(jouw afwijking / middelste afwijking)`. Precies goed is 1000 punten, de middelste speler krijgt 500, wie er twee keer zo ver naast zit 250.
 
 ## Foto's en GIF's
 
-Het linkje "Fotobronnen" op het eindscherm van de quiz wijst naar deze lijst. De beelden in de tabel (behalve het filmpje van Binkie) komen van Wikimedia Commons en zijn vrij te gebruiken (publiek domein, CC0, CC BY of CC BY-SA). Sommige zijn verkleind of bijgesneden (de beker, de maan).
+Het linkje "Fotobronnen" op het eindscherm van de quiz wijst naar deze lijst. De beelden in de tabel (behalve het filmpje van Binkie en de kerstgroepsfoto) komen van Wikimedia Commons en zijn vrij te gebruiken (publiek domein, CC0, CC BY of CC BY-SA). Sommige zijn verkleind of bijgesneden (de beker, de maan).
 
 Deze 10 GIF's zijn voor deze quiz met AI gemaakt (Higgsfield): `q02-kwibus-en-eend.gif` (Kwibus met de eend van de organisatie), `q03-kwibus-spuwt-vuur.gif` (idem), `q10-wombat-wc.gif`, `q11-fruitdisco.gif`, `q14-wacht-kat.gif`, `q15-kipkoekoek.gif`, `q19-coole-bij.gif`, `q20-slaapplaneet.gif`, `q23-elandcamper.gif`, `q25-darts.gif`.
 
@@ -87,6 +89,7 @@ Deze 10 GIF's zijn voor deze quiz met AI gemaakt (Higgsfield): `q02-kwibus-en-ee
 | `q45-televizierring.jpg` | Eric Koch (Anefo) | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dimitri_Frenkel_Frank,_Rinus_Ferdinandusse,_Jan_Blokker_en_Leen_Timp_%28regisseur%29,_Bestanddeelnr_919-6858.jpg) |
 | `q46-spelcomputer.jpg` | Electronic Engineering Times | Publiek domein | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gametronics_Conference_%281977%29_-_p117.jpg) |
 | `q47-dartbord.jpg` | Acabashi | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Jolly_Tanners_dartboard_Staplefield_West_Sussex.jpg) |
+| `q48-kerstgroep.jpg` | eigen foto | alle rechten voorbehouden | niet van toepassing |
 
 ## Techniek
 

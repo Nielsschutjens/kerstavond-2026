@@ -92,6 +92,7 @@ function publicState() {
   const now = Date.now();
   const est = game.questions[game.qi]?.est;
   if (est) s.est = est; // inschattingsvraag: de telefoon toont een invulveld
+  if (game.questions[game.qi]?.vote) s.vote = 1; // stemvraag: de telefoon toont de namen van alle spelers
   if (game.phase === 'intro') s.rem = Math.max(0, game.introEndsAt - now);
   if (game.phase === 'question') {
     s.rem = Math.max(0, game.qDeadline - now);
@@ -191,13 +192,13 @@ function onAnswer({ id, name, q, c }) {
   if (!p) { p = addPlayer(id, name); if (!p) return; }
   const ack = () => channel.send({ type: 'broadcast', event: 'ack', payload: { id, q } });
   if (p.answers[q]) { ack(); return; }
-  c = Number(c);
-  const est = game.questions[q].est;
-  if (est ? !(Number.isInteger(c) && c >= 0 && c <= 999999999) : !(c >= 0 && c <= 3)) return;
+  const { est, vote } = game.questions[q];
+  if (!vote) c = Number(c);
+  if (vote ? !(typeof c === 'string' && Object.hasOwn(game.players, c)) : est ? !(Number.isInteger(c) && c >= 0 && c <= 999999999) : !(c >= 0 && c <= 3)) return;
   const limit = limitOf(game.questions[q]) * 1000;
   const elapsed = Math.max(0, Date.now() - game.qStart);
   if (elapsed > limit + 1500) return;
-  const ok = (!est || est.exact) && c === game.questions[q].correct; // inschatting: punten volgen als iedereen klaar is (scoreEstimates)
+  const ok = !vote && (!est || est.exact) && c === game.questions[q].correct; // inschatting: punten volgen als iedereen klaar is (scoreEstimates)
   const pts = ok ? Math.round(1000 * (1 - 0.5 * Math.min(elapsed, limit) / limit)) : 0;
   p.answers[q] = { c, ok, pts, ms: elapsed };
   ack();
@@ -293,10 +294,11 @@ function startGame() {
   game.questions = mixQuestions(data.vragen).map((q) => {
     const exact = q.soort === 'invullen'; // zelf invullen, maar alleen precies goed telt
     const isEst = exact || q.soort === 'inschatting'; // zelf een getal invullen, dus geen vier antwoorden
-    const opts = isEst ? [] : shuffle([q.goed, ...q.fout]);
+    const vote = q.soort === 'stemmen'; // stem op een speler, de meeste stemmen is goed
+    const opts = isEst || vote ? [] : shuffle([q.goed, ...q.fout]);
     if (q.afbeelding) preload(q.afbeelding); // alvast laden
     return { text: q.vraag, cat: q.categorie || '', fact: q.weetje || '', img: q.afbeelding || '',
-      fit: q.fotopas || '', bg: q.fotoachtergrond || '', focus: q.fotofocus || '', start: +q.fotostart || 0, kwibus: !!q.kwibusopfoto, answers: opts, correct: isEst ? Number(q.goed) : opts.indexOf(q.goed),
+      fit: q.fotopas || '', bg: q.fotoachtergrond || '', focus: q.fotofocus || '', start: +q.fotostart || 0, kwibus: !!q.kwibusopfoto, answers: opts, vote, correct: vote ? [] : isEst ? Number(q.goed) : opts.indexOf(q.goed),
       est: isEst ? { unit: q.eenheid || '', year: !!q.jaartal, exact } : null, limit: Number(q.tijd) || (isEst ? Number(data.tijdPerInschatting) || 30 : 0) };
   });
   for (const p of playerList()) { p.score = 0; p.streak = 0; p.best = 0; p.answers = {}; }
@@ -360,6 +362,20 @@ function scoreEstimates(q, qi) {
   const mid = wrong.length ? (median(all) || median(wrong)) : 1;
   for (const a of list) a.pts = Math.round(1000 * 0.5 ** (a.diff / mid));
 }
+/* Stemvraag: wie op de naam met de meeste stemmen stemde, krijgt 1000 punten. Bij gelijkspel tellen alle winnaars. */
+function countVotes(qi) {
+  const n = new Map();
+  for (const p of playerList()) { const c = p.answers[qi]?.c; if (c && game.players[c]) n.set(c, (n.get(c) || 0) + 1); }
+  return [...n].map(([id, k]) => ({ id, k, name: game.players[id].name })).sort((a, b) => b.k - a.k || a.name.localeCompare(b.name));
+}
+function scoreVotes(q, qi) {
+  const list = countVotes(qi), win = list.filter((x) => x.k === list[0].k);
+  q.correct = win.map((x) => x.name);
+  for (const p of playerList()) {
+    const a = p.answers[qi];
+    if (a) { a.ok = win.some((x) => x.id === a.c); a.pts = a.ok ? 1000 : 0; }
+  }
+}
 function endQuestion() {
   if (game.phase !== 'question') return;
   clearTimers();
@@ -370,9 +386,10 @@ function endQuestion() {
   const q = game.questions[game.qi];
   const near = q.est && !q.est.exact; // inschatting: punten voor hoe dichtbij je zit
   if (near) scoreEstimates(q, game.qi);
+  if (q.vote) scoreVotes(q, game.qi);
   for (const p of playerList()) {
     const a = p.answers[game.qi];
-    if (near) p.score += a ? a.pts : 0; // de 🔥-reeks blijft bij een inschatting zoals hij was
+    if (near || q.vote) p.score += a ? a.pts : 0; // de 🔥-reeks blijft bij een inschatting of stemvraag zoals hij was
     else if (a && a.ok) { p.score += a.pts; p.streak += 1; p.best = Math.max(p.best, p.streak); } else p.streak = 0;
   }
   const after = ranking();
@@ -558,8 +575,8 @@ function renderQ() {
   }
 
   const reveal = game.phase === 'reveal';
-  $('#answers').classList.toggle('est', !!q.est);
-  $('#answers').innerHTML = q.est ? estBox(q, reveal) : q.answers.map((t, i) => {
+  $('#answers').classList.toggle('est', !!q.est || q.vote);
+  $('#answers').innerHTML = q.vote ? voteBox(q, reveal) : q.est ? estBox(q, reveal) : q.answers.map((t, i) => {
     const cls = reveal ? (i === q.correct ? 'correct' : 'dim') : '';
     return `<div class="ans a${i} ${cls}" style="${reveal ? 'animation:none' : ''}">${shapeSVG(i)}<span>${esc(t)}</span>${reveal && i === q.correct ? '<span class="stamp">✓</span>' : ''}</div>`;
   }).join('');
@@ -576,7 +593,8 @@ function renderQ() {
     return;
   }
 
-  $('#chart').classList.toggle('est', !!q.est);
+  $('#chart').classList.toggle('est', !!q.est || q.vote);
+  if (q.vote) { renderVoteResult(q); renderFoot(q); return; }
   const exact = q.est && q.est.exact;
   if (q.est && !exact) { renderEstResult(q); renderFoot(q); return; }
 
@@ -620,6 +638,22 @@ function renderFoot(q) {
   $('#weetje').innerHTML = q.fact ? `<b>Wist je dat?</b> ${esc(q.fact)}` : '<b>Op naar de volgende!</b>';
   const last = game.qi >= game.questions.length - 1;
   $('#btn-next').textContent = last ? 'Naar het podium 🥁' : boardAfter(game.qi) ? 'Tussenstand 📋 ➜' : `Vraag ${game.qi + 2} ➜`;
+}
+/* ---------- stemvraag ---------- */
+function voteBox(q, reveal) {
+  return reveal
+    ? `<div class="ans a3 correct" style="animation:none"><span>${esc(voteNames(q.correct) || 'Niemand')}</span><span class="stamp">✓</span></div>`
+    : '<div class="ans a2"><span>🗳️ Kies een naam op je telefoon</span></div>';
+}
+function renderVoteResult(q) {
+  const list = countVotes(game.qi), most = list[0]?.k;
+  $('#chart').innerHTML = list.length
+    ? `<ol class="est-top given">${list.slice(0, 4).map((x) => `<li class="${x.k === most ? 'ok' : ''}"><span class="nm">${esc(x.name)}</span><b>${x.k}×</b></li>`).join('')}</ol>`
+    : '';
+  const text = !list.length ? 'Niemand?! 🙈' : q.correct.length > 1 ? 'Gelijkspel! Proost allemaal! 🍻' : `Proost, ${q.correct[0]}! 🍻`;
+  $('#q-right').innerHTML = `<div class="bubble">${esc(text)}</div><div class="res-row"><div id="m-r"></div></div>`;
+  mountMascot($('#m-r'), list.length ? 'cheer' : 'sad'); setMood($('#m-r'), list.length ? 'cheer' : 'sad');
+  if (list.length) Sound.reveal(); else Sound.sad();
 }
 /* ---------- inschattingsvraag ---------- */
 function estBox(q, reveal) {

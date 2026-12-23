@@ -273,7 +273,7 @@ function renderLobby() {
   $('#other-name').onclick = changeName;
 }
 function renderIntro() {
-  showWait(`Vraag ${st.qi + 1} van ${st.qn}`, `Kijk naar het grote scherm… 👀<br>${st.est ? 'Straks typ je zelf een getal!' : 'De knoppen komen zo!'}`, null,
+  showWait(`Vraag ${st.qi + 1} van ${st.qn}`, `Kijk naar het grote scherm… 👀<br>${st.vote ? 'Straks kies je een naam!' : st.est ? 'Straks typ je zelf een getal!' : 'De knoppen komen zo!'}`, null,
     `<p class="big-msg" style="font-size:1.3em">${pick(['Maak je klaar!', 'Vingers warm? 🖐️', 'Daar gaan we!', 'Focus! 🧠'])}</p>`);
 }
 function answeredNow() {
@@ -288,9 +288,11 @@ function renderQuestion(changed) {
   if (remain <= 0) { showWait('Tijd is op! ⏰', 'Wachten op de uitslag…', null); return; }
   if (changed || !$('#p-q').classList.contains('on')) {
     $('#pq-num').textContent = `Vraag ${st.qi + 1}/${st.qn}`;
-    $('#pad').hidden = !!st.est;
+    $('#pad').hidden = !!st.est || !!st.vote;
+    $('#vote').hidden = !st.vote;
     $('#est').hidden = !st.est;
-    if (st.est) { $('#est-input').value = ''; $('#est-word').textContent = st.est.exact ? 'antwoord' : 'inschatting'; $('#est-unit').textContent = st.est.unit ? `(${st.est.unit})` : ''; showEst(); }
+    if (st.vote) $('#vote').innerHTML = st.pl.slice().sort((a, b) => a[1].localeCompare(b[1])).map((p) => `<button type="button" data-id="${esc(p[0])}">${esc(p[1])}${p[0] === me.id ? ' (ik)' : ''}</button>`).join('');
+    else if (st.est) { $('#est-input').value = ''; $('#est-word').textContent = st.est.exact ? 'antwoord' : 'inschatting'; $('#est-unit').textContent = st.est.unit ? `(${st.est.unit})` : ''; showEst(); }
     else $('#pad').innerHTML = ANSWERS.map((a, i) => `<button class="${a.cls}" data-c="${i}" aria-label="${a.name}">${shapeSVG(i)}</button>`).join('');
     show('p-q');
   }
@@ -300,7 +302,7 @@ function renderAnswered() {
   stopBar();
   const c = pending && pending.q === st.qi ? pending.c : null;
   showWait('Antwoord binnen! 🤞', pick(['Spannend…', 'Duimen maar!', 'Zou het goed zijn?', 'Even wachten op de rest…']), 'think',
-    c !== null && st.est ? `<div class="est-mine">${esc(fmtEst(c, st.est))}</div>` : c !== null ? `<div class="chosen ${ANSWERS[c].cls}">${shapeSVG(c)}</div>` : '');
+    c !== null && st.vote ? `<div class="est-mine">${esc(st.pl.find((p) => p[0] === c)?.[1] || '')}</div>` : c !== null && st.est ? `<div class="est-mine">${esc(fmtEst(c, st.est))}</div>` : c !== null ? `<div class="chosen ${ANSWERS[c].cls}">${shapeSVG(c)}</div>` : '');
   $('#wait-title').dataset.answered = '1';
 }
 function startBar(deadline, total) {
@@ -326,6 +328,7 @@ $('#pad').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-c]');
   if (b) answer(Number(b.dataset.c));
 });
+$('#vote').addEventListener('click', (e) => { const b = e.target.closest('button[data-id]'); if (b) answer(b.dataset.id); });
 function estValue() { const v = $('#est-input').value; return v ? Number(v) : null; }
 function showEst() {
   const v = estValue();
@@ -361,6 +364,11 @@ function renderResult(board) {
   const est = st.est;
   const diff = est && r ? estDiff(r[2], st.cor) : null;
   if (!r) { cls = 'late'; head = 'Te laat! ⏰'; joke = pick(TEXTS.telaat); mood = 'sad'; }
+  else if (st.vote) {
+    cls = r[0] ? 'good' : 'late'; mood = r[0] ? 'cheer' : 'happy';
+    head = r[0] ? 'Goed gestemd!' : 'Net niet!';
+    joke = r[0] ? 'De meeste mensen denken er net zo over 🍻' : 'De meeste mensen kozen iemand anders 😄';
+  }
   else if (est && !est.exact) {
     cls = r[1] >= 500 ? 'good' : 'late'; mood = r[1] >= 500 ? 'cheer' : 'happy';
     head = diff === 0 ? 'Precies goed! 🎯' : fmtNum(r[2], est.year);
@@ -374,7 +382,8 @@ function renderResult(board) {
     html += `<div class="res-head ${cls}">${head}</div>`;
     html += `<div class="res-points">+${r ? r[1] : 0} punten</div>`;
     html += `<div class="res-joke">${joke}</div>`;
-    if (est && !(est.exact && r && r[0])) html += `<div class="hint">Het goede antwoord was: <b>${esc(fmtEst(st.cor, est))}</b></div>`;
+    if (st.vote) { if (st.cor.length) html += `<div class="hint">Meeste stemmen: <b>${esc(voteNames(st.cor))}</b></div>`; }
+    else if (est && !(est.exact && r && r[0])) html += `<div class="hint">Het goede antwoord was: <b>${esc(fmtEst(st.cor, est))}</b></div>`;
     else if (!est && (!r || !r[0])) html += `<div class="hint" style="display:flex;align-items:center;gap:.5em">Het goede antwoord was: <span class="mini-ans ${ANSWERS[st.cor].cls}">${shapeSVG(st.cor)}</span></div>`;
   } else {
     html += `<div class="big-msg">Je staat ${rank}e! ${rank === 1 ? '🏆' : rank <= 3 ? '🎖️' : ''}</div>`;
@@ -388,7 +397,7 @@ function renderResult(board) {
   $('#m-res').style.width = 'min(7.5em, 19vh)';
   show('p-res');
   if (!board && r && (est && !est.exact ? r[1] >= 700 : r[0])) { buzz([40, 60, 40]); confettiBurst({ particleCount: 60, origin: { y: 0.35 } }); }
-  if (!board && r && (!est || est.exact) && !r[0]) buzz(200);
+  if (!board && r && !st.vote && (!est || est.exact) && !r[0]) buzz(200);
   if (leadNew) setTimeout(() => confettiBurst({ particleCount: 90, origin: { y: 0.3 }, colors: ['#f7b801', '#ffd43b', '#ffffff'] }), 300);
 }
 function renderPodium() {

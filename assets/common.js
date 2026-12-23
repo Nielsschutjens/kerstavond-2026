@@ -47,6 +47,9 @@ function makeClient() {
   });
 }
 
+/* ---------- stemvragen ---------- */
+const voteNames = (names) => (names.length > 3 ? `${names.length} spelers met evenveel stemmen` : names.join(' & '));
+
 /* ---------- inschattingsvragen ---------- */
 // 1665 -> 1.665 treden; een jaartal krijgt geen punt
 const fmtNum = (n, year) => (year ? String(n) : Number(n).toLocaleString('nl-NL', { maximumFractionDigits: 1 }));
