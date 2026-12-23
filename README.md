@@ -9,7 +9,7 @@ Live: https://nielsschutjens.github.io/kerstavond-2026/
 1. Open op de laptop of tv **Spel hosten** (`/host`). Je krijgt een PIN en een QR-code.
 2. Spelers scannen de QR-code (of gaan naar `/join` en typen de PIN), kiezen een naam (of gooien de 🎲) en zitten in de lobby.
 3. Druk op **Start!**. De vraag staat op het grote scherm, op de telefoons staan alleen de 4 gekleurde knoppen.
-4. Sneller goed antwoorden = meer punten (max 1000). Na 10, 21, 31 en 42 vragen komt de tussenstand, aan het eind het podium met tromgeroffel.
+4. Sneller goed antwoorden = meer punten (max 1000). Na 11, 21, 32 en 42 vragen komt de tussenstand, aan het eind het podium met tromgeroffel.
 
 Handig: spatie, Enter of → op de laptop is "volgende". Klik op een naam in de lobby om iemand eruit te zetten. Herlaadt de host per ongeluk? Dan kun je verder spelen met dezelfde PIN.
 
@@ -97,6 +97,7 @@ Deze 10 GIF's zijn voor deze quiz met AI gemaakt (Higgsfield): `q02-kwibus-en-ee
 | `../nederland.svg` | Lencer (randen bijgesneden) | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Netherlands_location_map.svg) |
 | `../denbosch.svg` | OpenStreetMap-bijdragers | ODbL | [OpenStreetMap](https://www.openstreetmap.org/copyright), via Overture Maps |
 | `q52-poort.jpg` | © 2026 Google (bijgesneden) | alle rechten voorbehouden | Google Street View |
+| `q53-binnenplaats.jpg` | R Annokkeé (bijgesneden) | alle rechten voorbehouden | Google Maps |
 
 ## Techniek
 

@@ -495,7 +495,7 @@
       "afbeelding": "assets/fotos/q40-slimme-hans.jpg",
       "fotobron": "onbekend · publiek domein · Wikimedia Commons",
       "tijd": 30,
-      "plek": 36
+      "plek": 37
     },
     {
       "vraag": "In welke stad begon de Tour de France van 2026?",
@@ -648,7 +648,7 @@
       "fotoachtergrond": "#c6ecff",
       "fotobron": "Lencer · CC BY-SA 3.0 · Wikimedia Commons",
       "tijd": 30,
-      "plek": 43
+      "plek": 44
     },
     {
       "vraag": "Waar in Den Bosch is deze poort?",
@@ -666,6 +666,23 @@
       "fotobron": "Google Street View · © 2026 Google",
       "tijd": 30,
       "plek": 17
+    },
+    {
+      "vraag": "Ik ben in een museum (huis). Waar bevind ik me?",
+      "naam": "Kruithuis",
+      "goed": "In het Kruithuis",
+      "soort": "kaart",
+      "kaart": "denbosch",
+      "plaats": [
+        51.69353,
+        5.30497
+      ],
+      "categorie": "Den Bosch",
+      "weetje": "Hier lag vroeger buskruit opgeslagen. 💥",
+      "afbeelding": "assets/fotos/q53-binnenplaats.jpg",
+      "fotobron": "R Annokkeé · Google Maps",
+      "tijd": 30,
+      "plek": 34
     }
   ],
   "reserve": [
