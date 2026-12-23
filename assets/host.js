@@ -106,8 +106,7 @@ function publicState() {
       const a = p.answers[game.qi];
       if (a) s.res[p.id] = [a.ok ? 1 : 0, a.pts, a.c];
     }
-    const L = game.leaderId && game.players[game.leaderId];
-    s.lead = L ? { id: L.id, name: L.name, isNew: !!game.leaderChanged } : null;
+    s.lead = game.phase === 'board' ? boardLead() : game.lead;
     s.last = game.qi >= game.questions.length - 1;
   }
   if (game.phase === 'podium') s.step = game.podiumStep;
@@ -230,7 +229,7 @@ async function newGame() {
     id: uid(), pin: null, createdAt: Date.now(), title: data.titel || 'Kerstavond Quiz',
     timeLimit: Number(data.tijdPerVraag) || 20, count: data.vragen.length,
     phase: 'lobby', questions: [], qi: -1, players: {}, kicked: {},
-    leaderId: null, leaderChanged: false, prevRanks: {}, podiumStep: 0, seq: 0,
+    lead: null, prevRanks: {}, podiumStep: 0, seq: 0,
   };
   setStartMsg('Even de kerstlampjes aanzetten…', 'Een spel aanmaken ✨');
   for (let attempt = 0; attempt < 6; attempt++) {
@@ -305,8 +304,8 @@ function startGame() {
   });
   for (const p of playerList()) { p.score = 0; p.streak = 0; p.best = 0; p.answers = {}; }
   game.qi = -1;
-  game.leaderId = null;
-  game.boardSnap = { leaderId: null, players: {} }; // stand bij de vorige tussenstand
+  game.lead = null;
+  game.boardSnap = { leaders: [], players: {} }; // stand bij de vorige tussenstand
   game.boardPrev = null;
   Sound.sleigh();
   nextQuestion();
@@ -316,7 +315,6 @@ function nextQuestion() {
   game.qi++;
   if (game.qi >= game.questions.length) { startPodium(); return; }
   game.phase = 'intro';
-  game.leaderChanged = false;
   game.introEndsAt = Date.now() + INTRO_MS;
   save();
   sendState(true);
@@ -381,6 +379,18 @@ function scoreVotes(q, qi) {
     if (a) { a.ok = win.some((x) => x.id === a.c); a.pts = a.ok ? 800 : 0; }
   }
 }
+/* Wie staat bovenaan, en is dat nieuw? prev = wie er bovenaan stond bij de vorige keer kijken.
+   none = nog geen punten, tie = gelijke stand, first = allereerste leider, same = nog steeds,
+   solo = stond gedeeld eerste en nu alleen, new = echt een nieuwe leider */
+function leaders() {
+  const list = ranking();
+  return list.filter((p) => p.score > 0 && p.score === list[0].score).map((p) => p.id);
+}
+function leadInfo(prev, ids) {
+  const kind = !ids.length ? 'none' : ids.length > 1 ? 'tie' : !prev.length ? 'first' : !prev.includes(ids[0]) ? 'new' : prev.length > 1 ? 'solo' : 'same';
+  return { ids, kind, name: ids.length > 2 ? `${ids.length} spelers` : ids.map((id) => game.players[id].name).join(' & ') };
+}
+const boardLead = () => leadInfo(game.boardPrev?.leaders || [], leaders()); // vergeleken met de vorige tussenstand
 function endQuestion() {
   if (game.phase !== 'question') return;
   clearTimers();
@@ -388,6 +398,7 @@ function endQuestion() {
   const before = {};
   ranking().forEach((p) => { before[p.id] = p.rank; });
   game.prevRanks = before;
+  const led = leaders();
   const q = game.questions[game.qi];
   const near = q.map || (q.est && !q.est.exact); // inschatting: punten voor hoe dichtbij je zit
   if (near) scoreEstimates(q, game.qi);
@@ -397,15 +408,7 @@ function endQuestion() {
     if (near || q.vote) p.score += a ? a.pts : 0; // de 🔥-reeks blijft bij een inschatting of stemvraag zoals hij was
     else if (a && a.ok) { p.score += a.pts; p.streak += 1; p.best = Math.max(p.best, p.streak); } else p.streak = 0;
   }
-  const after = ranking();
-  const top = after[0];
-  const old = game.leaderId ? game.players[game.leaderId] : null;
-  if (top && top.score > 0 && top.id !== game.leaderId && (!old || old.score < top.score)) {
-    game.leaderId = top.id;
-    game.leaderChanged = true;
-  } else {
-    game.leaderChanged = false;
-  }
+  game.lead = leadInfo(led, leaders()); // vergeleken met de vorige vraag
   game.phase = 'reveal';
   save();
   sendState(true);
@@ -422,9 +425,9 @@ function boardMoments(n) {
 }
 function boardAfter(qi) { return boardMoments(game.questions.length).has(qi); }
 function showBoard() {
-  const snap = { leaderId: game.leaderId, players: {} };
+  const snap = { leaders: leaders(), players: {} };
   ranking().forEach((p) => { snap.players[p.id] = { score: p.score, rank: p.rank }; });
-  game.boardPrev = game.boardSnap || { leaderId: null, players: {} };
+  game.boardPrev = game.boardSnap || { leaders: [], players: {} };
   game.boardSnap = snap;
   game.phase = 'board';
   save();
@@ -452,7 +455,7 @@ function playAgain() {
   clearTimers();
   Sound.stopMusic();
   for (const p of playerList()) { p.score = 0; p.streak = 0; p.best = 0; p.answers = {}; }
-  Object.assign(game, { phase: 'lobby', questions: [], qi: -1, leaderId: null, leaderChanged: false, podiumStep: 0 });
+  Object.assign(game, { phase: 'lobby', questions: [], qi: -1, lead: null, podiumStep: 0 });
   save();
   sendState(true);
   showLobby();
@@ -727,7 +730,8 @@ function renderBoard(animate) {
   updateChips();
   const ranked = ranking();
   const top = ranked.slice(0, 5);
-  const prevB = game.boardPrev || { leaderId: null, players: {} };
+  const prevB = game.boardPrev || { players: {} };
+  const L = boardLead();
   $('#board-title').textContent = `Tussenstand na ${game.qi + 1} vragen 📋`;
   $('#board').innerHTML = top.map((p) => {
     // punten en plekken sinds de vorige tussenstand
@@ -735,7 +739,7 @@ function renderBoard(animate) {
     const from = was ? was.score : 0;
     const mv = was && was.rank && from > 0 ? (was.rank > p.rank ? '<span class="mv up">▲</span>' : was.rank < p.rank ? '<span class="mv down">▼</span>' : '') : '';
     const gain = p.score > from ? `<span class="gain">+${p.score - from}</span>` : '';
-    const crown = p.id === game.leaderId ? '<span class="crown">👑</span> ' : '';
+    const crown = L.ids.includes(p.id) ? '<span class="crown">👑</span> ' : '';
     const fire = p.streak >= 2 ? `<span class="fire">🔥${p.streak}</span>` : '<span></span>';
     return `<li><span class="rk">${p.rank}</span><span class="nm">${crown}${esc(p.name)} ${mv}</span>${fire}<span class="scw">${gain}<span class="sc" data-to="${p.score}" data-from="${from}">${p.score}</span></span></li>`;
   }).join('') || '<li><span class="rk">?</span><span class="nm">Nog niemand…</span><span></span><span></span></li>';
@@ -753,12 +757,20 @@ function renderBoard(animate) {
     };
     requestAnimationFrame(step);
   }
-  const L = game.leaderId && game.players[game.leaderId];
-  if (L && game.leaderId !== prevB.leaderId) { // nieuwe leider sinds de vorige tussenstand
-    setMood($('#m-board'), 'shock');
-    $('#b-board').textContent = `${L.name} pakt de koppositie! 👑`;
+  const [banner, bubble] = {
+    none: ['', 'Nog niemand heeft punten! 🙈'],
+    first: ['Eerste leider!', `${L.name} staat als eerste bovenaan! 👑`],
+    new: ['Nieuwe leider!', `${L.name} pakt de koppositie! 👑`],
+    solo: ['Alleen aan kop!', `${L.name} staat nu alleen bovenaan! 👑`],
+    same: ['Nog steeds de leider!', `${L.name} staat nog steeds bovenaan! 👑`],
+    tie: ['Gelijke stand!', `${L.name} staan samen bovenaan! 🤝`],
+  }[L.kind];
+  setMood($('#m-board'), L.kind === 'new' ? 'shock' : 'happy');
+  $('#b-board').textContent = bubble;
+  if (banner) {
     if (animate) {
       setTimeout(() => {
+        $('#crown-title').textContent = banner;
         $('#crown-name').textContent = L.name;
         const c = $('#crown');
         c.classList.remove('on'); void c.offsetWidth; c.classList.add('on');
@@ -766,9 +778,6 @@ function renderBoard(animate) {
         confettiBurst({ particleCount: 70, origin: { y: 0.45 } });
       }, 900);
     }
-  } else {
-    setMood($('#m-board'), 'happy');
-    $('#b-board').textContent = pick(['Spannend hè?!', 'Alles kan nog! 🎄', 'Wie haalt er in?', 'Blijf scherp! 🍭']);
   }
   $('#btn-next2').textContent = `Vraag ${game.qi + 2} ➜`;
 }

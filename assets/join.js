@@ -401,7 +401,8 @@ function renderResult(board) {
   }
   else if (r[0]) { cls = 'good'; head = 'Goed! ✓'; joke = pick(TEXTS.goed); mood = 'cheer'; }
   else { cls = 'bad'; head = 'Fout! ✗'; joke = pick(TEXTS.fout); mood = 'shock'; }
-  const leadNew = st.lead && st.lead.isNew && st.lead.id === me.id;
+  const lead = st.lead || { ids: [], kind: 'none' }; // op de tussenstand vergeleken met de vorige tussenstand, anders met de vorige vraag
+  const iLead = lead.ids.includes(me.id), leadNew = iLead && ['first', 'new', 'solo'].includes(lead.kind);
   let html = `<div id="m-res"></div>`;
   if (!board) {
     html += `<div class="res-head ${cls}">${head}</div>`;
@@ -416,8 +417,11 @@ function renderResult(board) {
     html += `<div class="sub-msg">Kijk naar de tussenstand op het grote scherm 📋</div>`;
   }
   html += `<div class="res-meta"><span class="chip">🏅 ${rank}e van ${total}</span><span class="chip">⭐ ${score}</span>${streak >= 2 ? `<span class="chip">🔥 ${streak} op rij!</span>` : ''}</div>`;
-  if (leadNew) html += `<div class="lead-note">👑 Jij bent de nieuwe leider!</div>`;
-  else if (board && st.lead && st.lead.id !== me.id) html += `<div class="hint">Leider: ${esc(st.lead.name)} 👑</div>`;
+  if (leadNew || (iLead && (board || lead.kind === 'tie'))) {
+    html += `<div class="lead-note">👑 ${{ first: 'Jij bent de eerste leider!', new: 'Jij bent de nieuwe leider!', solo: 'Jij staat nu alleen bovenaan!', same: 'Jij bent nog steeds de leider!', tie: 'Jij staat gedeeld eerste!' }[lead.kind]}</div>`;
+  } else if (board && lead.ids.length) {
+    html += `<div class="hint">${{ first: 'Eerste leider', new: 'Nieuwe leider', solo: 'Alleen aan kop', same: 'Nog steeds de leider', tie: 'Samen bovenaan' }[lead.kind]}: ${esc(lead.name)} 👑</div>`;
+  }
   $('#res-box').innerHTML = html;
   mountMascot($('#m-res'), board ? (leadNew ? 'cheer' : 'happy') : mood);
   $('#m-res').style.width = 'min(7.5em, 19vh)';
