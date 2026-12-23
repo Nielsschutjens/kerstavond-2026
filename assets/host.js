@@ -296,7 +296,7 @@ function startGame() {
     if (q.afbeelding) preload(q.afbeelding); // alvast laden
     return { text: q.vraag, cat: q.categorie || '', fact: q.weetje || '', img: q.afbeelding || '',
       fit: q.fotopas || '', bg: q.fotoachtergrond || '', focus: q.fotofocus || '', start: +q.fotostart || 0, kwibus: !!q.kwibusopfoto, answers: opts, correct: isEst ? Number(q.goed) : opts.indexOf(q.goed),
-      est: isEst ? { unit: q.eenheid || '', year: !!q.jaartal } : null, limit: isEst ? Number(data.tijdPerInschatting) || 30 : 0 };
+      est: isEst ? { unit: q.eenheid || '', year: !!q.jaartal } : null, limit: Number(q.tijd) || (isEst ? Number(data.tijdPerInschatting) || 30 : 0) };
   });
   for (const p of playerList()) { p.score = 0; p.streak = 0; p.best = 0; p.answers = {}; }
   game.qi = -1;

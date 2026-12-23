@@ -9,7 +9,7 @@ Live: https://nielsschutjens.github.io/kerstavond-2026/
 1. Open op de laptop of tv **Spel hosten** (`/host`). Je krijgt een PIN en een QR-code.
 2. Spelers scannen de QR-code (of gaan naar `/join` en typen de PIN), kiezen een naam (of gooien de 🎲) en zitten in de lobby.
 3. Druk op **Start!**. De vraag staat op het grote scherm, op de telefoons staan alleen de 4 gekleurde knoppen.
-4. Sneller goed antwoorden = meer punten (max 1000). Na 10, 19 en 29 vragen komt de tussenstand, aan het eind het podium met tromgeroffel.
+4. Sneller goed antwoorden = meer punten (max 1000). Na 10, 20 en 30 vragen komt de tussenstand, aan het eind het podium met tromgeroffel.
 
 Handig: spatie, Enter of → op de laptop is "volgende". Klik op een naam in de lobby om iemand eruit te zetten. Herlaadt de host per ongeluk? Dan kun je verder spelen met dezelfde PIN.
 
@@ -33,7 +33,7 @@ Per vraag:
 }
 ```
 
-`fout` heeft altijd precies 3 antwoorden (behalve bij een inschattingsvraag, zie hieronder). `weetje` en `afbeelding` zijn optioneel. Een afbeelding mag een foto, GIF of stil filmpje (`.webm`/`.mp4`) zijn; die staat groot op een polaroid. Extra knoppen bij een afbeelding: `fotobron` (maker en licentie, komt niet op het scherm; zet hem ook in de lijst hieronder), `fotopas: "heel"` (niet bijsnijden), `fotoachtergrond` (kleur naast een hele foto), `fotofocus` (welk stuk zichtbaar blijft bij bijsnijden, bijv. `"50% 20%"`), `fotostart` (filmpje vanaf zoveel seconden laten lopen) en `kwibusopfoto: true` (bij de uitslag geen losse Kwibus, omdat hij al op de foto staat). Let op de komma's tussen de vragen: als het bestand niet klopt, meldt het host-scherm dat.
+`fout` heeft altijd precies 3 antwoorden (behalve bij een inschattingsvraag, zie hieronder). `weetje` en `afbeelding` zijn optioneel. Een afbeelding mag een foto, GIF of stil filmpje (`.webm`/`.mp4`) zijn; die staat groot op een polaroid. Extra knoppen bij een afbeelding: `fotobron` (maker en licentie, komt niet op het scherm; zet hem ook in de lijst hieronder), `fotopas: "heel"` (niet bijsnijden), `fotoachtergrond` (kleur naast een hele foto), `fotofocus` (welk stuk zichtbaar blijft bij bijsnijden, bijv. `"50% 20%"`), `fotostart` (filmpje vanaf zoveel seconden laten lopen) en `kwibusopfoto: true` (bij de uitslag geen losse Kwibus, omdat hij al op de foto staat). Met `tijd: 30` krijgt een vraag een eigen aantal seconden. Let op de komma's tussen de vragen: als het bestand niet klopt, meldt het host-scherm dat.
 
 ### Inschattingsvragen
 
@@ -76,6 +76,8 @@ Deze 10 GIF's zijn voor deze quiz met AI gemaakt (Higgsfield): `q02-kwibus-en-ee
 | `q36-hond-in-badje.jpg` | Laura | CC BY 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hot_August_Dog_In_Pool.jpg) |
 | `q37-benzineoorlog.jpg` | Ron Kroon (Anefo) | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Benzineoorlog_tussen_witte_pomphouders_en_bonafide_maatschappijen,_Bestanddeelnr_919-9077.jpg) |
 | `q38-van-gogh.jpg` | Vincent van Gogh | Publiek domein | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Ch%C3%A2taigniers_en_fleurs.jpg) |
+| `q39-rekenklas.jpg` | Nikolaj Bogdanov-Belski | Publiek domein | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mental_calculation_at_primary_school.jpg) |
+| `q40-slimme-hans.jpg` | onbekend | Publiek domein | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Osten_und_Hans.jpg) |
 
 ## Techniek
 
