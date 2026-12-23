@@ -47,6 +47,12 @@ function makeClient() {
   });
 }
 
+/* ---------- inschattingsvragen ---------- */
+// 1665 -> 1.665 treden; een jaartal krijgt geen punt
+const fmtNum = (n, year) => (year ? String(n) : Number(n).toLocaleString('nl-NL', { maximumFractionDigits: 1 }));
+const fmtEst = (n, est) => `${fmtNum(n, est.year)}${est.unit ? ' ' + est.unit : ''}`;
+const estDiff = (guess, correct) => Math.round(Math.abs(guess - correct) * 10) / 10;
+
 /* ---------- antwoordvormen (kerst-doodles) ---------- */
 function snowflakePath() {
   let d = '';

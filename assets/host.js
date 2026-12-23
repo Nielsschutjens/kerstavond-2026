@@ -81,14 +81,17 @@ function sendState(now = false) {
   };
   if (now) go(); else stateTimer = setTimeout(go, 150);
 }
+function limitOf(q) { return (q && q.limit) || game.timeLimit; }
 function publicState() {
   const ranked = ranking();
   const s = {
     gid: game.id, seq: game.seq, phase: game.phase, qi: game.qi,
-    qn: game.questions.length || game.count, tl: game.timeLimit,
+    qn: game.questions.length || game.count, tl: limitOf(game.questions[game.qi]),
     pl: ranked.map((p) => [p.id, p.name, p.score, p.streak, p.rank]),
   };
   const now = Date.now();
+  const est = game.questions[game.qi]?.est;
+  if (est) s.est = est; // inschattingsvraag: de telefoon toont een invulveld
   if (game.phase === 'intro') s.rem = Math.max(0, game.introEndsAt - now);
   if (game.phase === 'question') {
     s.rem = Math.max(0, game.qDeadline - now);
@@ -189,11 +192,12 @@ function onAnswer({ id, name, q, c }) {
   const ack = () => channel.send({ type: 'broadcast', event: 'ack', payload: { id, q } });
   if (p.answers[q]) { ack(); return; }
   c = Number(c);
-  if (!(c >= 0 && c <= 3)) return;
-  const limit = game.timeLimit * 1000;
+  const est = game.questions[q].est;
+  if (est ? !(Number.isInteger(c) && c >= 0 && c <= 999999999) : !(c >= 0 && c <= 3)) return;
+  const limit = limitOf(game.questions[q]) * 1000;
   const elapsed = Math.max(0, Date.now() - game.qStart);
   if (elapsed > limit + 1500) return;
-  const ok = c === game.questions[q].correct;
+  const ok = !est && c === game.questions[q].correct; // inschatting: punten volgen als iedereen klaar is (scoreEstimates)
   const pts = ok ? Math.round(1000 * (1 - 0.5 * Math.min(elapsed, limit) / limit)) : 0;
   p.answers[q] = { c, ok, pts, ms: elapsed };
   ack();
@@ -268,10 +272,12 @@ function startGame() {
   Sound.unlock();
   // altijd alle vragen uit 'vragen', in een willekeurige volgorde
   game.questions = shuffle(data.vragen).map((q) => {
-    const opts = shuffle([q.goed, ...q.fout]);
+    const isEst = q.soort === 'inschatting'; // zelf een getal invullen, dus geen vier antwoorden
+    const opts = isEst ? [] : shuffle([q.goed, ...q.fout]);
     if (q.afbeelding) preload(q.afbeelding); // alvast laden
     return { text: q.vraag, cat: q.categorie || '', fact: q.weetje || '', img: q.afbeelding || '',
-      fit: q.fotopas || '', bg: q.fotoachtergrond || '', focus: q.fotofocus || '', start: +q.fotostart || 0, kwibus: !!q.kwibusopfoto, answers: opts, correct: opts.indexOf(q.goed) };
+      fit: q.fotopas || '', bg: q.fotoachtergrond || '', focus: q.fotofocus || '', start: +q.fotostart || 0, kwibus: !!q.kwibusopfoto, answers: opts, correct: isEst ? Number(q.goed) : opts.indexOf(q.goed),
+      est: isEst ? { unit: q.eenheid || '', year: !!q.jaartal } : null, limit: isEst ? Number(data.tijdPerInschatting) || 30 : 0 };
   });
   for (const p of playerList()) { p.score = 0; p.streak = 0; p.best = 0; p.answers = {}; }
   game.qi = -1;
@@ -298,7 +304,7 @@ function startAnswering() {
   clearTimers();
   game.phase = 'question';
   game.qStart = Date.now();
-  game.qDeadline = game.qStart + game.timeLimit * 1000;
+  game.qDeadline = game.qStart + limitOf(game.questions[game.qi]) * 1000;
   save();
   sendState(true);
   renderQ();
@@ -307,7 +313,7 @@ function startAnswering() {
 }
 function runTimer() {
   lastSec = null;
-  const limit = game.timeLimit * 1000;
+  const limit = limitOf(game.questions[game.qi]) * 1000;
   const tick = () => {
     const rem = Math.max(0, game.qDeadline - Date.now());
     const sec = Math.ceil(rem / 1000);
@@ -322,6 +328,18 @@ function runTimer() {
   tick();
   ticker = setInterval(tick, 100);
 }
+/* Punten bij een inschatting: alleen hoe dichtbij je zit telt, snelheid niet.
+   Precies goed = 1000. Wie er even ver naast zit als de middelste speler (mediaan) krijgt 500,
+   twee keer zo ver = 250, half zo ver = 707. Zo telt elke vraag even zwaar, of het nu om 40 tanden
+   of 18.000 kerstmannen gaat, en verpest één rare gok het niet voor de rest. */
+function scoreEstimates(q, qi) {
+  const list = playerList().map((p) => p.answers[qi]).filter(Boolean);
+  for (const a of list) a.diff = estDiff(a.c, q.correct);
+  const median = (v) => { const s = v.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+  const all = list.map((a) => a.diff), wrong = all.filter((d) => d > 0);
+  const mid = wrong.length ? (median(all) || median(wrong)) : 1;
+  for (const a of list) a.pts = Math.round(1000 * 0.5 ** (a.diff / mid));
+}
 function endQuestion() {
   if (game.phase !== 'question') return;
   clearTimers();
@@ -329,9 +347,12 @@ function endQuestion() {
   const before = {};
   ranking().forEach((p) => { before[p.id] = p.rank; });
   game.prevRanks = before;
+  const q = game.questions[game.qi];
+  if (q.est) scoreEstimates(q, game.qi);
   for (const p of playerList()) {
     const a = p.answers[game.qi];
-    if (a && a.ok) { p.score += a.pts; p.streak += 1; p.best = Math.max(p.best, p.streak); } else p.streak = 0;
+    if (q.est) p.score += a ? a.pts : 0; // de 🔥-reeks blijft bij een inschatting zoals hij was
+    else if (a && a.ok) { p.score += a.pts; p.streak += 1; p.best = Math.max(p.best, p.streak); } else p.streak = 0;
   }
   const after = ranking();
   const top = after[0];
@@ -516,7 +537,8 @@ function renderQ() {
   }
 
   const reveal = game.phase === 'reveal';
-  $('#answers').innerHTML = q.answers.map((t, i) => {
+  $('#answers').classList.toggle('est', !!q.est);
+  $('#answers').innerHTML = q.est ? estBox(q, reveal) : q.answers.map((t, i) => {
     const cls = reveal ? (i === q.correct ? 'correct' : 'dim') : '';
     return `<div class="ans a${i} ${cls}" style="${reveal ? 'animation:none' : ''}">${shapeSVG(i)}<span>${esc(t)}</span>${reveal && i === q.correct ? '<span class="stamp">✓</span>' : ''}</div>`;
   }).join('');
@@ -532,6 +554,9 @@ function renderQ() {
     showAnswerCount();
     return;
   }
+
+  $('#chart').classList.toggle('est', !!q.est);
+  if (q.est) { renderEstResult(q); renderFoot(q); return; }
 
   // uitslag
   const counts = [0, 0, 0, 0];
@@ -566,10 +591,36 @@ function renderQ() {
     : `${comment ? `<div class="bubble">${comment}</div>` : ''}<div class="res-row"><div id="m-r"></div><div class="result-line">${score}</div></div>`) +
     (streaks.length ? `<div class="streaks">${streaks.map((p) => `🔥 ${esc(p.name)}: ${p.streak} op rij!`).join('<br>')}</div>` : '');
   if (!q.kwibus) { mountMascot($('#m-r'), mood); setMood($('#m-r'), mood); }
+  renderFoot(q);
+  if (correct > 0) Sound.reveal(); else Sound.sad();
+}
+function renderFoot(q) {
   $('#weetje').innerHTML = q.fact ? `<b>Wist je dat?</b> ${esc(q.fact)}` : '<b>Op naar de volgende!</b>';
   const last = game.qi >= game.questions.length - 1;
   $('#btn-next').textContent = last ? 'Naar het podium 🥁' : boardAfter(game.qi) ? 'Tussenstand 📋 ➜' : `Vraag ${game.qi + 2} ➜`;
-  if (correct > 0) Sound.reveal(); else Sound.sad();
+}
+/* ---------- inschattingsvraag ---------- */
+function estBox(q, reveal) {
+  return reveal
+    ? `<div class="ans a3 correct" style="animation:none"><span>${esc(fmtEst(q.correct, q.est))}</span><span class="stamp">✓</span></div>`
+    : `<div class="ans a2"><span>✍️ Vul je inschatting in op je telefoon${q.est.unit ? ` (${esc(q.est.unit)})` : ''}</span></div>`;
+}
+function renderEstResult(q) {
+  const list = playerList().map((p) => ({ name: p.name, a: p.answers[game.qi] })).filter((x) => x.a)
+    .sort((x, y) => x.a.diff - y.a.diff || x.a.ms - y.a.ms);
+  $('#chart').innerHTML = list.length
+    ? `<ol class="est-top">${list.slice(0, 4).map((x) => `<li><span class="nm">${esc(x.name)}</span><b>${fmtNum(x.a.c, q.est.year)}</b><span class="gain">+${x.a.pts}</span></li>`).join('')}</ol>`
+    : '';
+  const best = list[0];
+  let mood = 'sad', text = 'Niemand?! 🙈';
+  if (best) {
+    const same = list.filter((x) => x.a.diff === best.a.diff).length;
+    mood = best.a.diff === 0 ? 'cheer' : 'happy';
+    text = same > 1 ? `${same} spelers zitten het dichtstbij!` : best.a.diff === 0 ? `${best.name} heeft het precies goed! 🎯` : `${best.name} zit het dichtstbij! 🎯`;
+  }
+  $('#q-right').innerHTML = q.kwibus ? `<div class="result-line">${esc(text)}</div>` : `<div class="bubble">${esc(text)}</div><div class="res-row"><div id="m-r"></div></div>`;
+  if (!q.kwibus) { mountMascot($('#m-r'), mood); setMood($('#m-r'), mood); }
+  if (best) Sound.reveal(); else Sound.sad();
 }
 
 /* ---------- tussenstand ---------- */

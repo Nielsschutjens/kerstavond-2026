@@ -273,7 +273,7 @@ function renderLobby() {
   $('#other-name').onclick = changeName;
 }
 function renderIntro() {
-  showWait(`Vraag ${st.qi + 1} van ${st.qn}`, 'Kijk naar het grote scherm… 👀<br>De knoppen komen zo!', null,
+  showWait(`Vraag ${st.qi + 1} van ${st.qn}`, `Kijk naar het grote scherm… 👀<br>${st.est ? 'Straks vul je zelf een getal in!' : 'De knoppen komen zo!'}`, null,
     `<p class="big-msg" style="font-size:1.3em">${pick(['Maak je klaar!', 'Vingers warm? 🖐️', 'Daar gaan we!', 'Focus! 🧠'])}</p>`);
 }
 function answeredNow() {
@@ -288,7 +288,10 @@ function renderQuestion(changed) {
   if (remain <= 0) { showWait('Tijd is op! ⏰', 'Wachten op de uitslag…', null); return; }
   if (changed || !$('#p-q').classList.contains('on')) {
     $('#pq-num').textContent = `Vraag ${st.qi + 1}/${st.qn}`;
-    $('#pad').innerHTML = ANSWERS.map((a, i) => `<button class="${a.cls}" data-c="${i}" aria-label="${a.name}">${shapeSVG(i)}</button>`).join('');
+    $('#pad').hidden = !!st.est;
+    $('#est').hidden = !st.est;
+    if (st.est) { $('#est-input').value = ''; $('#est-unit').textContent = st.est.unit ? `(${st.est.unit})` : ''; showEst(); }
+    else $('#pad').innerHTML = ANSWERS.map((a, i) => `<button class="${a.cls}" data-c="${i}" aria-label="${a.name}">${shapeSVG(i)}</button>`).join('');
     show('p-q');
   }
   startBar(st.receivedAt + remain, st.tl * 1000);
@@ -297,7 +300,7 @@ function renderAnswered() {
   stopBar();
   const c = pending && pending.q === st.qi ? pending.c : null;
   showWait('Antwoord binnen! 🤞', pick(['Spannend…', 'Duimen maar!', 'Zou het goed zijn?', 'Even wachten op de rest…']), 'think',
-    c !== null ? `<div class="chosen ${ANSWERS[c].cls}">${shapeSVG(c)}</div>` : '');
+    c !== null && st.est ? `<div class="est-mine">${esc(fmtEst(c, st.est))}</div>` : c !== null ? `<div class="chosen ${ANSWERS[c].cls}">${shapeSVG(c)}</div>` : '');
   $('#wait-title').dataset.answered = '1';
 }
 function startBar(deadline, total) {
@@ -307,6 +310,8 @@ function startBar(deadline, total) {
     const rem = deadline - performance.now();
     bar.style.transform = `scaleX(${Math.max(0, rem / total)})`;
     bar.style.background = rem < 5000 ? 'var(--xred)' : 'var(--xgreen)';
+    // al iets ingevuld maar niet op de knop gedrukt? Dan telt dat getal toch mee
+    if (rem < 600 && st.est && !answeredNow() && estValue() !== null) { answer(estValue()); return; }
     if (rem <= 0) { stopBar(); if (st.phase === 'question' && !answeredNow()) showWait('Tijd is op! ⏰', 'Wachten op de uitslag…', null); return; }
     barRAF = requestAnimationFrame(f);
   };
@@ -321,6 +326,14 @@ $('#pad').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-c]');
   if (b) answer(Number(b.dataset.c));
 });
+function estValue() { const v = $('#est-input').value; return v ? Number(v) : null; }
+function showEst() {
+  const v = estValue();
+  $('#est-show').textContent = v === null ? '' : fmtEst(v, st.est);
+  $('#est-btn').disabled = v === null;
+}
+$('#est-input').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 9); showEst(); });
+$('#est').addEventListener('submit', (e) => { e.preventDefault(); if (estValue() !== null) { $('#est-input').blur(); answer(estValue()); } });
 function answer(c) {
   if (!st || st.phase !== 'question' || answeredNow()) return;
   pending = { gid: st.gid, q: st.qi, c, acked: false };
@@ -345,7 +358,14 @@ function renderResult(board) {
   const score = mine ? mine[2] : 0;
   const streak = mine ? mine[3] : 0;
   let cls, head, joke, mood;
+  const est = st.est;
+  const diff = est && r ? estDiff(r[2], st.cor) : null;
   if (!r) { cls = 'late'; head = 'Te laat! ⏰'; joke = pick(TEXTS.telaat); mood = 'sad'; }
+  else if (est) {
+    cls = r[1] >= 500 ? 'good' : 'late'; mood = r[1] >= 500 ? 'cheer' : 'happy';
+    head = diff === 0 ? 'Precies goed! 🎯' : fmtNum(r[2], est.year);
+    joke = diff === 0 ? 'Hoe wist je dat?!' : `Je zat er ${fmtNum(diff)}${est.year ? ' jaar' : ''} naast.`;
+  }
   else if (r[0]) { cls = 'good'; head = 'Goed! ✓'; joke = pick(TEXTS.goed); mood = 'cheer'; }
   else { cls = 'bad'; head = 'Fout! ✗'; joke = pick(TEXTS.fout); mood = 'shock'; }
   const leadNew = st.lead && st.lead.isNew && st.lead.id === me.id;
@@ -354,7 +374,8 @@ function renderResult(board) {
     html += `<div class="res-head ${cls}">${head}</div>`;
     html += `<div class="res-points">+${r ? r[1] : 0} punten</div>`;
     html += `<div class="res-joke">${joke}</div>`;
-    if (!r || !r[0]) html += `<div class="hint" style="display:flex;align-items:center;gap:.5em">Het goede antwoord was: <span class="mini-ans ${ANSWERS[st.cor].cls}">${shapeSVG(st.cor)}</span></div>`;
+    if (est) html += `<div class="hint">Het goede antwoord was: <b>${esc(fmtEst(st.cor, est))}</b></div>`;
+    else if (!r || !r[0]) html += `<div class="hint" style="display:flex;align-items:center;gap:.5em">Het goede antwoord was: <span class="mini-ans ${ANSWERS[st.cor].cls}">${shapeSVG(st.cor)}</span></div>`;
   } else {
     html += `<div class="big-msg">Je staat ${rank}e! ${rank === 1 ? '🏆' : rank <= 3 ? '🎖️' : ''}</div>`;
     html += `<div class="sub-msg">Kijk naar de tussenstand op het grote scherm 📋</div>`;
@@ -366,8 +387,8 @@ function renderResult(board) {
   mountMascot($('#m-res'), board ? (leadNew ? 'cheer' : 'happy') : mood);
   $('#m-res').style.width = 'min(7.5em, 19vh)';
   show('p-res');
-  if (!board && r && r[0]) { buzz([40, 60, 40]); confettiBurst({ particleCount: 60, origin: { y: 0.35 } }); }
-  if (!board && r && !r[0]) buzz(200);
+  if (!board && r && (est ? r[1] >= 700 : r[0])) { buzz([40, 60, 40]); confettiBurst({ particleCount: 60, origin: { y: 0.35 } }); }
+  if (!board && r && !est && !r[0]) buzz(200);
   if (leadNew) setTimeout(() => confettiBurst({ particleCount: 90, origin: { y: 0.3 }, colors: ['#f7b801', '#ffd43b', '#ffffff'] }), 300);
 }
 function renderPodium() {

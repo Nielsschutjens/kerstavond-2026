@@ -1,7 +1,8 @@
 {
-  "_uitleg": "Alle vragen onder 'vragen' doen mee (in willekeurige volgorde, antwoorden worden ook geschud). 'reserve' doet NIET mee: verplaats een vraag tussen de twee lijsten om te wisselen. Elke vraag: vraag, goed (1 antwoord), fout (precies 3 antwoorden), categorie, een optioneel weetje dat na de vraag op het grote scherm verschijnt en een optionele afbeelding (pad naar een plaatje, bijvoorbeeld assets/vlaggen/nepal.svg). Optioneel bij een afbeelding: fotobron (maker en licentie, staat niet op het scherm; zet hem ook in de lijst in de README), fotopas 'heel' (niet bijsnijden), fotoachtergrond (kleur naast een hele foto) en fotofocus (welk deel zichtbaar blijft bij bijsnijden, bijvoorbeeld '50% 20%'). Een .webm of .mp4 speelt als stil filmpje in een lus, vanaf fotostart seconden. Met kwibusopfoto true staat er bij de uitslag geen losse Kwibus (handig als hij zelf al op de foto staat).",
+  "_uitleg": "Alle vragen onder 'vragen' doen mee (in willekeurige volgorde, antwoorden worden ook geschud). 'reserve' doet NIET mee: verplaats een vraag tussen de twee lijsten om te wisselen. Elke vraag: vraag, goed (1 antwoord), fout (precies 3 antwoorden), categorie, een optioneel weetje dat na de vraag op het grote scherm verschijnt en een optionele afbeelding (pad naar een plaatje, bijvoorbeeld assets/vlaggen/nepal.svg). Optioneel bij een afbeelding: fotobron (maker en licentie, staat niet op het scherm; zet hem ook in de lijst in de README), fotopas 'heel' (niet bijsnijden), fotoachtergrond (kleur naast een hele foto) en fotofocus (welk deel zichtbaar blijft bij bijsnijden, bijvoorbeeld '50% 20%'). Een .webm of .mp4 speelt als stil filmpje in een lus, vanaf fotostart seconden. Een inschattingsvraag heeft soort 'inschatting', bij goed een heel getal, geen fout, en een eenheid (bijvoorbeeld 'meter') of jaartal true; spelers typen dan zelf een getal. Met kwibusopfoto true staat er bij de uitslag geen losse Kwibus (handig als hij zelf al op de foto staat).",
   "titel": "De Grote Kerstavond Quiz 2026",
   "tijdPerVraag": 20,
+  "tijdPerInschatting": 30,
   "vragen": [
     {
       "vraag": "Wat is het Van Dale Woord van het Jaar 2026?",
@@ -1057,6 +1058,126 @@
       ],
       "categorie": "Algemeen",
       "weetje": "Canberra werd gebouwd als compromis, omdat Sydney en Melbourne het niet eens werden."
+    },
+    {
+      "vraag": "Hoeveel kerstballen hing een man in zijn baard? (wereldrecord)",
+      "soort": "inschatting",
+      "goed": 710,
+      "eenheid": "kerstballen",
+      "categorie": "Inschatting",
+      "weetje": "Ophangen duurde ruim twee uur. Joel uit Amerika brak zo zijn eigen record."
+    },
+    {
+      "vraag": "Hoeveel kerstmannen stonden er bij het wereldrecord bij elkaar?",
+      "soort": "inschatting",
+      "goed": 18112,
+      "eenheid": "kerstmannen",
+      "categorie": "Inschatting",
+      "weetje": "Dat was in 2014 in India. 🎅"
+    },
+    {
+      "vraag": "Hoeveel meter hoog was de grootste sneeuwpop ooit?",
+      "soort": "inschatting",
+      "goed": 37,
+      "eenheid": "meter",
+      "categorie": "Inschatting",
+      "weetje": "Eigenlijk was het een sneeuwvrouw. Olympia stond in 2008 in Amerika. ⛄"
+    },
+    {
+      "vraag": "Hoeveel meter hoog was de hoogste gekapte kerstboom ooit?",
+      "soort": "inschatting",
+      "goed": 65,
+      "eenheid": "meter",
+      "categorie": "Inschatting",
+      "weetje": "Hij stond in 1950 bij een winkelcentrum in Seattle. Er hingen 3.600 lampjes in. 🎄"
+    },
+    {
+      "vraag": "Hoeveel kilometer is het hemelsbreed van Den Bosch naar het dorp van de Kerstman in Lapland?",
+      "soort": "inschatting",
+      "goed": 2005,
+      "eenheid": "kilometer",
+      "categorie": "Inschatting",
+      "weetje": "Het dorp ligt bij Rovaniemi, op de poolcirkel. 🦌"
+    },
+    {
+      "vraag": "Hoeveel minuten duurt de kerstfilm Home Alone?",
+      "soort": "inschatting",
+      "goed": 103,
+      "eenheid": "minuten",
+      "categorie": "Inschatting",
+      "weetje": "Dat is 1 uur en 43 minuten, inclusief aftiteling. 🏠"
+    },
+    {
+      "vraag": "Hoeveel tanden en kiezen heeft een volwassen hond?",
+      "soort": "inschatting",
+      "goed": 42,
+      "eenheid": "tanden en kiezen",
+      "categorie": "Inschatting",
+      "weetje": "Een puppy als Binkie begint met 28 melktanden. 🐶"
+    },
+    {
+      "vraag": "Hoeveel hotdogs at Joey Chestnut in 10 minuten bij de grote wedstrijd van 2026?",
+      "soort": "inschatting",
+      "goed": 66,
+      "eenheid": "hotdogs",
+      "categorie": "Inschatting",
+      "weetje": "Hij won al voor de 18e keer. Zijn eigen record is 76. 🌭"
+    },
+    {
+      "vraag": "Hoeveel kilo woog de zwaarste pompoen ooit?",
+      "soort": "inschatting",
+      "goed": 1432,
+      "eenheid": "kilo",
+      "categorie": "Inschatting",
+      "weetje": "Hij werd in oktober 2026 gewogen in Amerika. 🎃"
+    },
+    {
+      "vraag": "Hoeveel kinderen kreeg de vrouw met de meeste kinderen ooit?",
+      "soort": "inschatting",
+      "goed": 69,
+      "eenheid": "kinderen",
+      "categorie": "Inschatting",
+      "weetje": "Ze kreeg 16 tweelingen, 7 drielingen en 4 vierlingen, volgens oude Russische bronnen. 👶"
+    },
+    {
+      "vraag": "Hoeveel centimeter lang was de langste man ooit?",
+      "soort": "inschatting",
+      "goed": 272,
+      "eenheid": "centimeter",
+      "categorie": "Inschatting",
+      "weetje": "Robert Wadlow had schoenen van 47 centimeter. 👞"
+    },
+    {
+      "vraag": "Hoeveel traptreden heeft de Eiffeltoren tot de top?",
+      "soort": "inschatting",
+      "goed": 1665,
+      "eenheid": "treden",
+      "categorie": "Inschatting",
+      "weetje": "Als bezoeker mag je er maar 674 lopen. De rest gaat met de lift. 🗼"
+    },
+    {
+      "vraag": "Hoeveel meter hoog is de toren van de Sint-Jan in Den Bosch?",
+      "soort": "inschatting",
+      "goed": 73,
+      "eenheid": "meter",
+      "categorie": "Inschatting",
+      "weetje": "Bezoekers mogen tot 43 meter omhoog. ⛪"
+    },
+    {
+      "vraag": "In welk jaar ging de Efteling open?",
+      "soort": "inschatting",
+      "goed": 1952,
+      "jaartal": true,
+      "categorie": "Inschatting",
+      "weetje": "In het eerste seizoen kwamen er zo'n 223.000 bezoekers. 🧚"
+    },
+    {
+      "vraag": "Hoeveel gemeenten heeft Nederland in 2026?",
+      "soort": "inschatting",
+      "goed": 342,
+      "eenheid": "gemeenten",
+      "categorie": "Inschatting",
+      "weetje": "Dat zijn er precies evenveel als in 2025. 🇳🇱"
     }
   ]
 }
