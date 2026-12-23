@@ -419,6 +419,30 @@
       "eenheid": "doelpunten",
       "categorie": "Inschatting",
       "weetje": "Een record. Er waren dan ook 104 wedstrijden. ⚽"
+    },
+    {
+      "vraag": "Hoeveel graden werd het op de heetste dag van 2026 in Nederland?",
+      "soort": "inschatting",
+      "goed": 39,
+      "eenheid": "graden",
+      "categorie": "Inschatting",
+      "weetje": "Om precies te zijn 39,4 graden in Ell in Limburg, op 26 juni. 🥵"
+    },
+    {
+      "vraag": "Hoeveel cent was de adviesprijs van een liter benzine op het duurste moment van 2026?",
+      "soort": "inschatting",
+      "goed": 273,
+      "eenheid": "cent",
+      "categorie": "Inschatting",
+      "weetje": "Dat was op 10 oktober. Een record. Bij veel pompen betaal je minder dan de adviesprijs. ⛽"
+    },
+    {
+      "vraag": "Voor hoeveel miljoen dollar werd in november 2026 een schilderij van Van Gogh verkocht?",
+      "soort": "inschatting",
+      "goed": 190,
+      "eenheid": "miljoen",
+      "categorie": "Inschatting",
+      "weetje": "Het oude Van Gogh-record was 117 miljoen. 🎨"
     }
   ],
   "reserve": [
@@ -1236,22 +1260,6 @@
       "weetje": "Normaal zijn het er 5. In het zuiden waren het er rond de 20. ☀️"
     },
     {
-      "vraag": "Hoeveel graden werd het op de heetste dag van 2026 in Nederland?",
-      "soort": "inschatting",
-      "goed": 39,
-      "eenheid": "graden",
-      "categorie": "Inschatting",
-      "weetje": "Om precies te zijn 39,4 graden in Ell in Limburg, op 26 juni. 🥵"
-    },
-    {
-      "vraag": "Hoeveel cent kostte een liter benzine op het duurste moment van 2026?",
-      "soort": "inschatting",
-      "goed": 273,
-      "eenheid": "cent",
-      "categorie": "Inschatting",
-      "weetje": "Dat was de adviesprijs op 10 oktober. Een record. ⛽"
-    },
-    {
       "vraag": "Hoeveel euro kost een echte kerstboom dit jaar gemiddeld?",
       "soort": "inschatting",
       "goed": 40,
@@ -1266,14 +1274,6 @@
       "eenheid": "dollar",
       "categorie": "Inschatting",
       "weetje": "Een record. De vis woog 243 kilo en ging naar een sushiketen. 🍣"
-    },
-    {
-      "vraag": "Voor hoeveel miljoen dollar werd in november 2026 een schilderij van Van Gogh verkocht?",
-      "soort": "inschatting",
-      "goed": 190,
-      "eenheid": "miljoen",
-      "categorie": "Inschatting",
-      "weetje": "Het oude Van Gogh-record was 117 miljoen. 🎨"
     },
     {
       "vraag": "Hoeveel wandelaars haalden in 2026 de finish van de Nijmeegse Vierdaagse?",
