@@ -354,7 +354,7 @@ function runTimer() {
 }
 /* Punten bij een inschatting: alleen hoe dichtbij je zit telt, snelheid niet.
    Precies goed = 1000. Wie er even ver naast zit als de middelste speler (mediaan) krijgt 500,
-   twee keer zo ver = 250, half zo ver = 707. Zo telt elke vraag even zwaar, of het nu om 40 tanden
+   twee keer zo ver = 63, half zo ver = 841. Zo telt elke vraag even zwaar, of het nu om 40 tanden
    of 18.000 kerstmannen gaat, en verpest één rare gok het niet voor de rest. */
 function scoreEstimates(q, qi) {
   const list = playerList().map((p) => p.answers[qi]).filter(Boolean);
@@ -365,9 +365,9 @@ function scoreEstimates(q, qi) {
   const median = (v) => { const s = v.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
   const all = list.map((a) => a.diff), wrong = all.filter((d) => d > 0);
   const mid = wrong.length ? (median(all) || median(wrong)) : 1;
-  for (const a of list) a.pts = Math.round(1000 * 0.5 ** (a.diff / mid));
+  for (const a of list) a.pts = Math.round(1000 * 0.5 ** ((a.diff / mid) ** 2)); // kwadraat: zo maakt deze vraag evenveel verschil als een gewone
 }
-/* Stemvraag: wie op de naam met de meeste stemmen stemde, krijgt 1000 punten. Bij gelijkspel tellen alle winnaars. */
+/* Stemvraag: wie op de naam met de meeste stemmen stemde, krijgt 800 punten (zoveel levert een goed antwoord op een gewone vraag gemiddeld op). Bij gelijkspel tellen alle winnaars. */
 function countVotes(qi) {
   const n = new Map();
   for (const p of playerList()) { const c = p.answers[qi]?.c; if (c && game.players[c]) n.set(c, (n.get(c) || 0) + 1); }
@@ -378,7 +378,7 @@ function scoreVotes(q, qi) {
   q.correct = win.map((x) => x.name);
   for (const p of playerList()) {
     const a = p.answers[qi];
-    if (a) { a.ok = win.some((x) => x.id === a.c); a.pts = a.ok ? 1000 : 0; }
+    if (a) { a.ok = win.some((x) => x.id === a.c); a.pts = a.ok ? 800 : 0; }
   }
 }
 function endQuestion() {

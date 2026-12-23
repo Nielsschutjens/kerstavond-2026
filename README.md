@@ -43,9 +43,9 @@ Bij `"soort": "invullen"` typen de spelers ook zelf een getal, maar telt alleen 
 
 Bij `"soort": "kaart"` prikken de spelers een plek op de kaart van Nederland. Geef `naam` (tekst op de kaart) en `plaats` (`[breedtegraad, lengtegraad]`). Hoe dichterbij, hoe meer punten; binnen 5 km is raak. Laat `fout` weg.
 
-Bij `"soort": "stemmen"` kiezen de spelers een naam uit alle spelers. Wie op de naam met de meeste stemmen stemde, krijgt 1000 punten (bij gelijkspel tellen alle winnaars). Laat `fout` weg.
+Bij `"soort": "stemmen"` kiezen de spelers een naam uit alle spelers. Wie op de naam met de meeste stemmen stemde, krijgt 800 punten, ongeveer wat een goed antwoord op een gewone vraag oplevert (bij gelijkspel tellen alle winnaars). Laat `fout` weg.
 
-Bij een inschatting: de punten hangen alleen af van hoe dichtbij je zit, niet van hoe snel je bent: `1000 × 0,5^(jouw afwijking / middelste afwijking)`. Precies goed is 1000 punten, de middelste speler krijgt 500, wie er twee keer zo ver naast zit 250.
+Bij een inschatting: de punten hangen alleen af van hoe dichtbij je zit, niet van hoe snel je bent: `1000 × 0,5^((jouw afwijking / middelste afwijking)²)`. Precies goed is 1000 punten, de middelste speler krijgt 500, wie er twee keer zo dichtbij zit 841 en wie er twee keer zo ver naast zit 63.
 
 ## Foto's en GIF's
 
