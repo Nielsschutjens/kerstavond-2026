@@ -363,6 +363,38 @@
       "categorie": "Binkie",
       "weetje": "Pas een paar maanden oud en nu al internationaal gezocht! 🐾",
       "afbeelding": "assets/fotos/q28-binkie.jpg"
+    },
+    {
+      "vraag": "Hoeveel kerstballen hing een man in zijn baard? (wereldrecord)",
+      "soort": "inschatting",
+      "goed": 710,
+      "eenheid": "kerstballen",
+      "categorie": "Inschatting",
+      "weetje": "Ophangen duurde ruim twee uur. Joel uit Amerika brak zo zijn eigen record."
+    },
+    {
+      "vraag": "Hoeveel meter hoog was de grootste sneeuwpop ooit?",
+      "soort": "inschatting",
+      "goed": 37,
+      "eenheid": "meter",
+      "categorie": "Inschatting",
+      "weetje": "Eigenlijk was het een sneeuwvrouw. Olympia stond in 2008 in Amerika. ⛄"
+    },
+    {
+      "vraag": "Hoeveel kilometer is het hemelsbreed van Den Bosch naar het dorp van de Kerstman in Lapland?",
+      "soort": "inschatting",
+      "goed": 2005,
+      "eenheid": "kilometer",
+      "categorie": "Inschatting",
+      "weetje": "Het dorp ligt bij Rovaniemi, op de poolcirkel. 🦌"
+    },
+    {
+      "vraag": "Hoeveel gemeenten heeft Nederland in 2026?",
+      "soort": "inschatting",
+      "goed": 342,
+      "eenheid": "gemeenten",
+      "categorie": "Inschatting",
+      "weetje": "Dat zijn er precies evenveel als in 2025. 🇳🇱"
     }
   ],
   "reserve": [
@@ -1060,14 +1092,6 @@
       "weetje": "Canberra werd gebouwd als compromis, omdat Sydney en Melbourne het niet eens werden."
     },
     {
-      "vraag": "Hoeveel kerstballen hing een man in zijn baard? (wereldrecord)",
-      "soort": "inschatting",
-      "goed": 710,
-      "eenheid": "kerstballen",
-      "categorie": "Inschatting",
-      "weetje": "Ophangen duurde ruim twee uur. Joel uit Amerika brak zo zijn eigen record."
-    },
-    {
       "vraag": "Hoeveel kerstmannen stonden er bij het wereldrecord bij elkaar?",
       "soort": "inschatting",
       "goed": 18112,
@@ -1076,28 +1100,12 @@
       "weetje": "Dat was in 2014 in India. 🎅"
     },
     {
-      "vraag": "Hoeveel meter hoog was de grootste sneeuwpop ooit?",
-      "soort": "inschatting",
-      "goed": 37,
-      "eenheid": "meter",
-      "categorie": "Inschatting",
-      "weetje": "Eigenlijk was het een sneeuwvrouw. Olympia stond in 2008 in Amerika. ⛄"
-    },
-    {
       "vraag": "Hoeveel meter hoog was de hoogste gekapte kerstboom ooit?",
       "soort": "inschatting",
       "goed": 65,
       "eenheid": "meter",
       "categorie": "Inschatting",
       "weetje": "Hij stond in 1950 bij een winkelcentrum in Seattle. Er hingen 3.600 lampjes in. 🎄"
-    },
-    {
-      "vraag": "Hoeveel kilometer is het hemelsbreed van Den Bosch naar het dorp van de Kerstman in Lapland?",
-      "soort": "inschatting",
-      "goed": 2005,
-      "eenheid": "kilometer",
-      "categorie": "Inschatting",
-      "weetje": "Het dorp ligt bij Rovaniemi, op de poolcirkel. 🦌"
     },
     {
       "vraag": "Hoeveel minuten duurt de kerstfilm Home Alone?",
@@ -1172,12 +1180,68 @@
       "weetje": "In het eerste seizoen kwamen er zo'n 223.000 bezoekers. 🧚"
     },
     {
-      "vraag": "Hoeveel gemeenten heeft Nederland in 2026?",
+      "vraag": "Hoeveel onderbroeken droeg een man tegelijk? (wereldrecord)",
       "soort": "inschatting",
-      "goed": 342,
-      "eenheid": "gemeenten",
+      "goed": 266,
+      "eenheid": "onderbroeken",
       "categorie": "Inschatting",
-      "weetje": "Dat zijn er precies evenveel als in 2025. 🇳🇱"
+      "weetje": "Steve uit Australië deed dit in 2012. 🩲"
+    },
+    {
+      "vraag": "Hoeveel jaar had de man met de langste hikaanval de hik?",
+      "soort": "inschatting",
+      "goed": 68,
+      "eenheid": "jaar",
+      "categorie": "Inschatting",
+      "weetje": "Het begon in 1922 toen hij een varken wilde wegen. In 1990 stopte het ineens. 🐷"
+    },
+    {
+      "vraag": "Hoeveel wc-brillen brak een man in één minuut met zijn hoofd?",
+      "soort": "inschatting",
+      "goed": 46,
+      "eenheid": "wc-brillen",
+      "categorie": "Inschatting",
+      "weetje": "Een jaar later probeerde hij het nog eens. Toen kwam hij tot 44. 🚽"
+    },
+    {
+      "vraag": "Hoeveel badeendjes heeft de vrouw met de grootste verzameling ter wereld?",
+      "soort": "inschatting",
+      "goed": 12209,
+      "eenheid": "badeendjes",
+      "categorie": "Inschatting",
+      "weetje": "Dit record is van december 2026. Ze begon in 1996 met een paar eendjes voor in de badkamer. 🦆"
+    },
+    {
+      "vraag": "Hoeveel badspeeltjes vielen er in 1992 van een schip in de oceaan?",
+      "soort": "inschatting",
+      "goed": 28800,
+      "eenheid": "badspeeltjes",
+      "categorie": "Inschatting",
+      "weetje": "Badeendjes, bevers, schildpadden en kikkers. Onderzoekers volgden er de zeestromen mee. 🌊"
+    },
+    {
+      "vraag": "Hoeveel spruitjes at iemand in één minuut? (wereldrecord)",
+      "soort": "inschatting",
+      "goed": 31,
+      "eenheid": "spruitjes",
+      "categorie": "Inschatting",
+      "weetje": "Linus uit Zweden prikte ze één voor één met een cocktailprikker. 🥬"
+    },
+    {
+      "vraag": "Hoeveel sokken droeg een man tegelijk aan één voet? (wereldrecord)",
+      "soort": "inschatting",
+      "goed": 184,
+      "eenheid": "sokken",
+      "categorie": "Inschatting",
+      "weetje": "Kamil uit Polen deed dit bij een feestje van een sokkenmaker. 🧦"
+    },
+    {
+      "vraag": "Hoeveel decibel was de hardste boer ooit?",
+      "soort": "inschatting",
+      "goed": 112,
+      "eenheid": "decibel",
+      "categorie": "Inschatting",
+      "weetje": "Dat is harder dan een elektrische boor. 🤭"
     }
   ]
 }
