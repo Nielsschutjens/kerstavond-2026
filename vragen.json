@@ -39,10 +39,8 @@
       ],
       "categorie": "Zoute Bek",
       "weetje": "Het is een droplikeur uit 's-Hertogenbosch. Er zit een pittig randje chili aan. De mascotte is een eend! 🦆",
-      "afbeelding": "assets/fotos/q03-eend.gif",
-      "fotobron": "Drummyfish · CC0 · Wikimedia Commons",
-      "fotopas": "heel",
-      "fotoachtergrond": "#fff"
+      "afbeelding": "assets/fotos/q03-kwibus-spuwt-vuur.gif",
+      "kwibusopfoto": true
     },
     {
       "vraag": "Door welk land werd Oranje op het WK 2026 uitgeschakeld?",

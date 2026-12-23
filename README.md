@@ -39,12 +39,11 @@ Per vraag:
 
 Het linkje "Fotobronnen" op het eindscherm van de quiz wijst naar deze lijst. De beelden in de tabel komen van Wikimedia Commons en zijn vrij te gebruiken (publiek domein, CC0, CC BY of CC BY-SA). Sommige zijn verkleind of bijgesneden (de beker, de maan).
 
-Deze 9 GIF's zijn voor deze quiz met AI gemaakt (Higgsfield): `q02-kwibus-en-eend.gif` (Kwibus met de eend van de organisatie), `q10-wombat-wc.gif`, `q11-fruitdisco.gif`, `q14-wacht-kat.gif`, `q15-kipkoekoek.gif`, `q19-coole-bij.gif`, `q20-slaapplaneet.gif`, `q23-elandcamper.gif`, `q25-darts.gif`.
+Deze 10 GIF's zijn voor deze quiz met AI gemaakt (Higgsfield): `q02-kwibus-en-eend.gif` (Kwibus met de eend van de organisatie), `q03-kwibus-spuwt-vuur.gif` (idem), `q10-wombat-wc.gif`, `q11-fruitdisco.gif`, `q14-wacht-kat.gif`, `q15-kipkoekoek.gif`, `q19-coole-bij.gif`, `q20-slaapplaneet.gif`, `q23-elandcamper.gif`, `q25-darts.gif`.
 
 | Bestand | Maker | Licentie | Bron |
 |---|---|---|---|
 | `q01-typemachine.gif` | Phrontis | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Erika_Typenbewegung_Animation.gif) |
-| `q03-eend.gif` | Drummyfish | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cartoon_steamer_duck_walking_animation.gif) |
 | `q04-oranjefans.jpg` | FvS | Publiek domein | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Netherlands-Australia_02.JPG) |
 | `q05-discobal.gif` | Esteban Ultimanet | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Disco-ball.gif) |
 | `q06-schaatser.jpg` | FaceMePLS | CC BY 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rechtsom_(3186816641).jpg) |
