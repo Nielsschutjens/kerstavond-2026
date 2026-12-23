@@ -390,9 +390,9 @@ function endQuestion() {
   renderQ();
 }
 /* Tussenstand alleen op een paar vaste momenten (voor de spanning):
-   3x bij 12+ vragen, 2x bij 6-11 vragen, anders 1x. Na de laatste vraag volgt het podium. */
+   4x bij 45+ vragen, 3x bij 12+ vragen, 2x bij 6-11 vragen, anders 1x. Na de laatste vraag volgt het podium. */
 function boardMoments(n) {
-  const count = n >= 12 ? 3 : n >= 6 ? 2 : 1;
+  const count = n >= 45 ? 4 : n >= 12 ? 3 : n >= 6 ? 2 : 1;
   const set = new Set();
   for (let k = 1; k <= count; k++) set.add(Math.round((n * k) / (count + 1)) - 1);
   set.delete(n - 1);
