@@ -17,7 +17,7 @@ Handig: spatie, Enter of → op de laptop is "volgende". Klik op een naam in de 
 
 Alle vragen staan in [`vragen.json`](vragen.json):
 
-- `vragen`: deze doen mee (in willekeurige volgorde, ook de antwoorden worden geschud).
+- `vragen`: deze doen mee (in willekeurige volgorde, met de inschattingsvragen gelijk verdeeld; ook de antwoorden worden geschud).
 - `reserve`: doen niet mee. Verplaats een vraag tussen de twee lijsten om te wisselen.
 
 Per vraag:

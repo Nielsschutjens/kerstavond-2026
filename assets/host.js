@@ -267,11 +267,25 @@ function preload(src) {
   if (!isVideo(src)) { new Image().src = src; return; }
   const v = document.createElement('video'); v.preload = 'auto'; v.muted = true; v.src = src;
 }
+/* Husselt de vragen, maar verdeelt de inschattingsvragen gelijk over de quiz
+   (nooit als eerste of laatste, zolang er genoeg gewone vragen zijn). */
+function mixQuestions(list) {
+  const isEst = (q) => q.soort === 'inschatting';
+  const normal = shuffle(list.filter((q) => !isEst(q)));
+  const est = shuffle(list.filter(isEst));
+  const out = [];
+  let e = 0;
+  normal.forEach((q, i) => {
+    out.push(q);
+    while (e < est.length && (i + 1) >= Math.round(((e + 1) * normal.length) / (est.length + 1))) out.push(est[e++]);
+  });
+  return out.concat(est.slice(e));
+}
 function startGame() {
   if (game.phase !== 'lobby' || playerList().length === 0) return;
   Sound.unlock();
   // altijd alle vragen uit 'vragen', in een willekeurige volgorde
-  game.questions = shuffle(data.vragen).map((q) => {
+  game.questions = mixQuestions(data.vragen).map((q) => {
     const isEst = q.soort === 'inschatting'; // zelf een getal invullen, dus geen vier antwoorden
     const opts = isEst ? [] : shuffle([q.goed, ...q.fout]);
     if (q.afbeelding) preload(q.afbeelding); // alvast laden
