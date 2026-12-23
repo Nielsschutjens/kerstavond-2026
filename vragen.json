@@ -683,7 +683,7 @@
       "plek": 15
     },
     {
-      "vraag": "Ik ben in een museum (huis). Waar bevind ik me?",
+      "vraag": "Ik ben in een museum. Waar bevind ik me?",
       "naam": "Kruithuis",
       "goed": "In het Kruithuis",
       "soort": "kaart",
