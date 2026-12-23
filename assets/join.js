@@ -294,7 +294,7 @@ function renderQuestion(changed) {
     $('#est').hidden = !st.est;
     if (st.map) setPin(null);
     else if (st.vote) $('#vote').innerHTML = st.pl.slice().sort((a, b) => a[1].localeCompare(b[1])).map((p) => `<button type="button" data-id="${esc(p[0])}">${esc(p[1])}${p[0] === me.id ? ' (ik)' : ''}</button>`).join('');
-    else if (st.est) { $('#est-input').value = ''; $('#est-word').textContent = st.est.exact ? 'antwoord' : 'inschatting'; $('#est-unit').textContent = st.est.unit ? `(${st.est.unit})` : ''; showEst(); }
+    else if (st.est) { $('#est-input').value = estText = ''; estComma = false; $('#est-word').textContent = st.est.exact ? 'antwoord' : 'inschatting'; $('#est-unit').textContent = st.est.unit ? `(${st.est.unit})` : ''; showEst(); }
     else $('#pad').innerHTML = ANSWERS.map((a, i) => `<button class="${a.cls}" data-c="${i}" aria-label="${a.name}">${shapeSVG(i)}</button>`).join('');
     show('p-q');
   }
@@ -348,13 +348,28 @@ function pinAt(e) {
 $('#map-box').addEventListener('pointerdown', (e) => { e.preventDefault(); $('#map-box').setPointerCapture(e.pointerId); pinAt(e); });
 $('#map-box').addEventListener('pointermove', (e) => { if ($('#map-box').hasPointerCapture(e.pointerId)) pinAt(e); });
 $('#map-btn').addEventListener('click', () => { if (mapPin) answer(mapPin); });
-function estValue() { const v = $('#est-input').value; return v ? Number(v) : null; }
+/* Alleen hele getallen. Na een komma telt niets meer mee, anders wordt 39,4 ineens 394.
+   Een punt mag wel als duizendpunt (499.072); 39.4 wordt gewoon 39. */
+let estText = '', estComma = false;
+function cleanEst(v) {
+  if (v.length < estText.length) estComma = false; // iets weggehaald: weer verder typen
+  if (estComma && v.length > estText.length) return estText;
+  if (v.includes(',')) { v = v.split(',')[0]; estComma = /\d/.test(v); }
+  v = v.replace(/[^\d.]/g, '');
+  return v.replace(/\./g, '').length > 9 ? estText : v;
+}
+function estValue() {
+  const [a, ...rest] = $('#est-input').value.split('.');
+  let n = a;
+  for (const d of rest) { if (d.length !== 3) break; n += d; }
+  return n && n.length <= 9 ? Number(n) : null;
+}
 function showEst() {
   const v = estValue();
-  $('#est-show').textContent = v === null ? '' : fmtEst(v, st.est);
+  $('#est-show').textContent = (v === null ? '' : fmtEst(v, st.est)) + (estComma ? ' (alleen hele getallen)' : '');
   $('#est-btn').disabled = v === null;
 }
-$('#est-input').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 9); showEst(); });
+$('#est-input').addEventListener('input', (e) => { e.target.value = estText = cleanEst(e.target.value); showEst(); });
 $('#est').addEventListener('submit', (e) => { e.preventDefault(); if (estValue() !== null) { $('#est-input').blur(); answer(estValue()); } });
 function answer(c) {
   if (!st || st.phase !== 'question' || answeredNow()) return;
