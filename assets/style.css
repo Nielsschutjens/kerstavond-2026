@@ -564,9 +564,12 @@ body.player:has(#p-join.on) header { display: none; }
 /* kaartvraag: op de telefoon */
 #map { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: .7em; }
 #map[hidden] { display: none; }
-.map-wrap { flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; }
-.map-box { position: relative; width: 100%; width: min(100cqw, 100cqh * var(--ar, .8663)); aspect-ratio: var(--ar, .8663); border: 3px solid var(--ink); border-radius: 10px; touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; }
-.map-box img { border-radius: 7px; display: block; width: 100%; height: 100%; pointer-events: none; }
+.map-wrap { touch-action: none; flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; }
+.map-box { position: relative; width: 100%; width: min(100cqw, 100cqh * var(--ar, .8663)); aspect-ratio: var(--ar, .8663); border: 3px solid var(--ink); border-radius: 10px; user-select: none; -webkit-user-select: none; cursor: crosshair; }
+.map-clip { position: absolute; inset: 0; overflow: hidden; border-radius: 7px; }
+.map-clip img { display: block; width: 100%; height: 100%; pointer-events: none; transform-origin: 0 0; }
+.map-clip.busy img { will-change: transform; }
+.map-hint { margin: 0; text-align: center; font-weight: 600; line-height: 1.1; }
 .map-box i { position: absolute; font-style: normal; font-size: 2.2em; line-height: 1; translate: -50% -92%; pointer-events: none; filter: drop-shadow(0 2px 1px rgba(0, 0, 0, .4)); }
 #map .btn:disabled { opacity: .5; }
 /* kaartvraag: uitslag op het grote scherm */

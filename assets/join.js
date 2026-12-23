@@ -292,7 +292,7 @@ function renderQuestion(changed) {
     $('#map').hidden = !st.map;
     $('#vote').hidden = !st.vote;
     $('#est').hidden = !st.est;
-    if (st.map) { const m = MAPS[st.map], img = $('#map-box img'); img.src = m.img; img.alt = m.alt; $('#map-box').style.setProperty('--ar', m.ar); setPin(null); }
+    if (st.map) { const m = MAPS[st.map], img = $('#map-box img'); img.src = m.img; img.alt = m.alt; $('#map-box').style.setProperty('--ar', m.ar); resetMap(); }
     else if (st.vote) $('#vote').innerHTML = st.pl.slice().sort((a, b) => a[1].localeCompare(b[1])).map((p) => `<button type="button" data-id="${esc(p[0])}">${esc(p[1])}${p[0] === me.id ? ' (ik)' : ''}</button>`).join('');
     else if (st.est) { $('#est-input').value = estText = ''; estComma = false; $('#est-word').textContent = st.est.exact ? 'antwoord' : 'inschatting'; $('#est-unit').textContent = st.est.unit ? `(${st.est.unit})` : ''; showEst(); }
     else $('#pad').innerHTML = ANSWERS.map((a, i) => `<button class="${a.cls}" data-c="${i}" aria-label="${a.name}">${shapeSVG(i)}</button>`).join('');
@@ -332,21 +332,83 @@ $('#pad').addEventListener('click', (e) => {
   if (b) answer(Number(b.dataset.c));
 });
 $('#vote').addEventListener('click', (e) => { const b = e.target.closest('button[data-id]'); if (b) answer(b.dataset.id); });
-/* kaartvraag: tik of sleep om te prikken, daarna versturen */
-let mapPin = null;
+/* Kaartvraag. Tikken = prikken, twee vingers = zoomen en schuiven. Met één vinger slepen verplaatst de
+   punaise, of schuift de kaart als je bent ingezoomd. Een punt p (0-1) op de kaart staat in beeld op x + p * z. */
+const MAX_ZOOM = 8;
+let mapPin = null, view = { z: 1, x: 0, y: 0 }, grip = null, moved = false;
+const fingers = new Map();
+function drawMap() {
+  $('#map-clip img').style.transform = `translate(${view.x * 100}%, ${view.y * 100}%) scale(${view.z})`;
+  const c = mapPin && [view.x + mapPin[0] / 1000 * view.z, view.y + mapPin[1] / 1000 * view.z];
+  $('#map-pin').hidden = !c || c.some((v) => v < -0.001 || v > 1.001);
+  if (c) { $('#map-pin').style.left = `${c[0] * 100}%`; $('#map-pin').style.top = `${c[1] * 100}%`; }
+}
 function setPin(c) {
   mapPin = c;
-  $('#map-pin').hidden = !c;
-  if (c) { $('#map-pin').style.left = `${c[0] / 10}%`; $('#map-pin').style.top = `${c[1] / 10}%`; }
   $('#map-btn').disabled = !c;
   $('#map-btn').textContent = c ? 'Prik hier! 📍' : 'Tik op de kaart';
+  drawMap();
 }
+function setView(z, x, y) {
+  z = Math.min(MAX_ZOOM, Math.max(1, z));
+  const edge = (v) => Math.min(0, Math.max(1 - z, v)); // de kaart vult altijd het hele kader
+  view = { z, x: edge(x), y: edge(y) };
+  drawMap();
+}
+function resetMap() { fingers.clear(); grip = null; moved = false; $('#map-clip').classList.remove('busy'); setView(1, 0, 0); setPin(null); }
+function inBox(x, y) { const r = $('#map-clip').getBoundingClientRect(); return [(x - r.left) / r.width, (y - r.top) / r.height]; }
 function pinAt(e) {
-  const r = $('#map-box').getBoundingClientRect(), f = (v) => Math.round(Math.min(1, Math.max(0, v)) * 1000);
-  setPin([f((e.clientX - r.left) / r.width), f((e.clientY - r.top) / r.height)]);
+  const p = inBox(e.clientX, e.clientY), f = (v, o) => Math.round(Math.min(1, Math.max(0, (Math.min(1, Math.max(0, v)) - o) / view.z)) * 1000);
+  setPin([f(p[0], view.x), f(p[1], view.y)]);
 }
-$('#map-box').addEventListener('pointerdown', (e) => { e.preventDefault(); $('#map-box').setPointerCapture(e.pointerId); pinAt(e); });
-$('#map-box').addEventListener('pointermove', (e) => { if ($('#map-box').hasPointerCapture(e.pointerId)) pinAt(e); });
+/* onthoud welk punt van de kaart onder de vinger(s) ligt, zodat het daar blijft */
+function middle() {
+  const l = [...fingers.values()].slice(0, 2), n = l.length;
+  return { at: inBox(l.reduce((s, p) => s + p.x, 0) / n, l.reduce((s, p) => s + p.y, 0) / n), gap: n > 1 ? Math.max(20, Math.hypot(l[0].x - l[1].x, l[0].y - l[1].y)) : 0 };
+}
+function takeGrip() {
+  if (!fingers.size) { grip = null; return; }
+  const m = middle();
+  grip = { gap: m.gap, z: view.z, p: [(m.at[0] - view.x) / view.z, (m.at[1] - view.y) / view.z] };
+}
+const mapWrap = $('#map .map-wrap');
+mapWrap.addEventListener('pointerdown', (e) => {
+  if (e.button) return;
+  e.preventDefault();
+  if (!fingers.size) moved = false;
+  const b = inBox(e.clientX, e.clientY);
+  fingers.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, inside: b.every((v) => v >= -0.03 && v <= 1.03) });
+  mapWrap.setPointerCapture(e.pointerId);
+  if (fingers.size > 1) { moved = true; $('#map-clip').classList.add('busy'); }
+  takeGrip();
+});
+mapWrap.addEventListener('pointermove', (e) => {
+  const f = fingers.get(e.pointerId);
+  if (!f) return;
+  f.x = e.clientX; f.y = e.clientY;
+  if (fingers.size === 1) {
+    if (!moved && Math.hypot(f.x - f.x0, f.y - f.y0) < 8) return; // een tik trilt altijd een beetje
+    if (view.z === 1) { if (f.inside && (!moved || f.drag)) { f.drag = moved = true; pinAt(e); } return; }
+    if (!moved) { moved = true; $('#map-clip').classList.add('busy'); takeGrip(); return; }
+  }
+  const m = middle(), z = Math.min(MAX_ZOOM, Math.max(1, grip.gap && m.gap ? grip.z * m.gap / grip.gap : view.z));
+  setView(z, m.at[0] - grip.p[0] * z, m.at[1] - grip.p[1] * z);
+});
+function liftFinger(e) {
+  const f = fingers.get(e.pointerId);
+  if (!f) return;
+  fingers.delete(e.pointerId);
+  if (e.type === 'pointerup' && !moved && f.inside) pinAt(e);
+  if (!fingers.size) $('#map-clip').classList.remove('busy');
+  takeGrip();
+}
+mapWrap.addEventListener('pointerup', liftFinger);
+mapWrap.addEventListener('pointercancel', liftFinger);
+mapWrap.addEventListener('wheel', (e) => { // op een laptop: scrollen
+  e.preventDefault();
+  const [x, y] = inBox(e.clientX, e.clientY), z = Math.min(MAX_ZOOM, Math.max(1, view.z * Math.exp(-e.deltaY / 400)));
+  setView(z, x - (x - view.x) / view.z * z, y - (y - view.y) / view.z * z);
+}, { passive: false });
 $('#map-btn').addEventListener('click', () => { if (mapPin) answer(mapPin); });
 /* Alleen hele getallen. Na een komma telt niets meer mee, anders wordt 39,4 ineens 394.
    Een punt mag wel als duizendpunt (499.072); 39.4 wordt gewoon 39. */
