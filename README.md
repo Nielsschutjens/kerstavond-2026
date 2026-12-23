@@ -41,6 +41,8 @@ Bij `"soort": "inschatting"` typen de spelers zelf een getal. Zet bij `goed` een
 
 Bij `"soort": "invullen"` typen de spelers ook zelf een getal, maar telt alleen precies goed (met punten voor snelheid, net als bij een gewone vraag). Gebruik dit voor bijvoorbeeld een som.
 
+**Eén vraag testen:** open `host.html?test=poort`. Dan speelt de quiz alleen vragen met dat woord in de vraag, categorie of soort (bijv. `?test=stemmen`). Een echt lopend spel blijft gewoon bewaard.
+
 Bij `"soort": "kaart"` prikken de spelers een plek op de kaart van Nederland. Geef `naam` (tekst op de kaart) en `plaats` (`[breedtegraad, lengtegraad]`). Hoe dichterbij, hoe meer punten; binnen 5 km is raak. Met `"kaart": "denbosch"` prikken ze op de kaart van Den Bosch (binnen 50 meter is raak); de foto van de plek zet je in `afbeelding`. Laat `fout` weg.
 
 Bij `"soort": "stemmen"` kiezen de spelers een naam uit alle spelers. Wie op de naam met de meeste stemmen stemde, krijgt 800 punten, ongeveer wat een goed antwoord op een gewone vraag oplevert (bij gelijkspel tellen alle winnaars). Laat `fout` weg.

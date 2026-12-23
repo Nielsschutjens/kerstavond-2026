@@ -3,7 +3,9 @@
    ========================================================= */
 'use strict';
 
-const SAVE_KEY = 'kerstquiz-host';
+// host.html?test=poort speelt alleen de vragen met dat woord erin, los van het echte spel
+const TEST = (new URLSearchParams(location.search).get('test') || '').trim().toLowerCase();
+const SAVE_KEY = TEST ? 'kerstquiz-host-test' : 'kerstquiz-host';
 const INTRO_MS = 4000;
 const tabId = uid();
 
@@ -887,6 +889,8 @@ updateSoundBtn();
     const res = await fetch('vragen.json', { cache: 'no-store' });
     data = await res.json();
     if (!Array.isArray(data.vragen) || !data.vragen.length) throw new Error('geen vragen');
+    const some = TEST ? data.vragen.filter((q) => `${q.vraag} ${q.categorie || ''} ${q.soort || ''}`.toLowerCase().includes(TEST)) : [];
+    if (some.length) data.vragen = some; // niets gevonden: gewoon de hele quiz
   } catch (e) {
     setStartMsg('Oeps, de vragen zijn zoek 🙈', 'vragen.json kon niet worden gelezen. Klopt de opmaak (komma\'s, aanhalingstekens)?');
     return;
