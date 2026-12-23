@@ -562,13 +562,13 @@ body.player:has(#p-join.on) header { display: none; }
 .vote button:active { transform: translate(2px, 3px); box-shadow: 1px 1px 0 var(--ink); }
 
 /* kaartvraag: op de telefoon */
-.map { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: .7em; }
-.map[hidden] { display: none; }
+#map { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: .7em; }
+#map[hidden] { display: none; }
 .map-wrap { flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; }
 .map-box { position: relative; width: 100%; width: min(100cqw, 100cqh * .8663); aspect-ratio: 810 / 935; border: 3px solid var(--ink); border-radius: 10px; touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; }
 .map-box img { border-radius: 7px; display: block; width: 100%; height: 100%; pointer-events: none; }
 .map-box i { position: absolute; font-style: normal; font-size: 2.2em; line-height: 1; translate: -50% -92%; pointer-events: none; filter: drop-shadow(0 2px 1px rgba(0, 0, 0, .4)); }
-.map .btn:disabled { opacity: .5; }
+#map .btn:disabled { opacity: .5; }
 /* kaartvraag: uitslag op het grote scherm */
 #s-q.map.reveal .answers, #s-q.map.reveal .photo-card { display: none; }
 #s-q.map.reveal .q-mid { grid-template-columns: 4fr 1fr; }
