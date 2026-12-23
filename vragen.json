@@ -44,6 +44,14 @@
       "kwibusopfoto": true
     },
     {
+      "vraag": "Hoeveel kerstballen hing een man in zijn baard? (wereldrecord)",
+      "soort": "inschatting",
+      "goed": 710,
+      "eenheid": "kerstballen",
+      "categorie": "Inschatting",
+      "weetje": "Ophangen duurde ruim twee uur. Joel uit Amerika brak zo zijn eigen record."
+    },
+    {
       "vraag": "Door welk land werd Oranje op het WK 2026 uitgeschakeld?",
       "goed": "Marokko",
       "fout": [
@@ -68,6 +76,14 @@
       "weetje": "Dara won met 'Bangaranga'. Het was de allereerste zege voor Bulgarije. Nederland deed dit jaar niet mee.",
       "afbeelding": "assets/fotos/q05-discobal.gif",
       "fotobron": "Esteban Ultimanet · CC0 · Wikimedia Commons"
+    },
+    {
+      "vraag": "Voor hoeveel euro werd een bestaand koophuis in november 2026 gemiddeld verkocht?",
+      "soort": "inschatting",
+      "goed": 499072,
+      "eenheid": "euro",
+      "categorie": "Inschatting",
+      "weetje": "Een maand eerder was dat nog bijna 509.000 euro. 🏡"
     },
     {
       "vraag": "Wie won op de Winterspelen 2026 goud op de 1000 meter schaatsen bij de vrouwen?",
@@ -111,6 +127,14 @@
       "fotobron": "Opzwartbeek · CC BY-SA 4.0 · Wikimedia Commons"
     },
     {
+      "vraag": "Hoeveel meter hoog was de grootste sneeuwpop ooit?",
+      "soort": "inschatting",
+      "goed": 37,
+      "eenheid": "meter",
+      "categorie": "Inschatting",
+      "weetje": "Eigenlijk was het een sneeuwvrouw. Olympia stond in 2008 in Amerika. ⛄"
+    },
+    {
       "vraag": "Wie gaf de rustshow van de Super Bowl in februari 2026?",
       "goed": "Bad Bunny",
       "fout": [
@@ -146,6 +170,14 @@
       "categorie": "Gekke weetjes",
       "weetje": "Een banaan is plantkundig een bes. Een aardbei is dat niet. Een kers is een steenvrucht.",
       "afbeelding": "assets/fotos/q11-fruitdisco.gif"
+    },
+    {
+      "vraag": "Hoeveel cent was de adviesprijs van een liter benzine op het duurste moment van 2026?",
+      "soort": "inschatting",
+      "goed": 273,
+      "eenheid": "cent",
+      "categorie": "Inschatting",
+      "weetje": "Dat was op 10 oktober. Een record. Bij veel pompen betaal je minder dan de adviesprijs. ⛽"
     },
     {
       "vraag": "Hoe lang duurde de kortste oorlog ooit, tussen Engeland en Zanzibar (1896)?",
@@ -187,6 +219,14 @@
       "afbeelding": "assets/fotos/q14-wacht-kat.gif"
     },
     {
+      "vraag": "Hoeveel gemeenten heeft Nederland in 2026?",
+      "soort": "inschatting",
+      "goed": 342,
+      "eenheid": "gemeenten",
+      "categorie": "Inschatting",
+      "weetje": "Dat zijn er precies evenveel als in 2025. 🇳🇱"
+    },
+    {
       "vraag": "Welk land heeft de meeste tijdzones?",
       "goed": "Frankrijk",
       "fout": [
@@ -210,6 +250,14 @@
       "weetje": "Dat is een record! Nederland won 10 goud, 7 zilver en 3 brons. Daarmee werd het derde in de medaillespiegel.",
       "afbeelding": "assets/fotos/q16-goudstaaf.jpg",
       "fotobron": "Szaaman · publiek domein · Wikimedia Commons"
+    },
+    {
+      "vraag": "Hoeveel doelpunten vielen er in totaal op het WK voetbal van 2026?",
+      "soort": "inschatting",
+      "goed": 308,
+      "eenheid": "doelpunten",
+      "categorie": "Inschatting",
+      "weetje": "Een record. Er waren dan ook 104 wedstrijden. ⚽"
     },
     {
       "vraag": "Welke film won in maart 2026 de Oscar voor beste film?",
@@ -251,6 +299,14 @@
       "afbeelding": "assets/fotos/q19-coole-bij.gif"
     },
     {
+      "vraag": "Hoeveel kilometer is het hemelsbreed van Den Bosch naar het dorp van de Kerstman in Lapland?",
+      "soort": "inschatting",
+      "goed": 2005,
+      "eenheid": "kilometer",
+      "categorie": "Inschatting",
+      "weetje": "Het dorp ligt bij Rovaniemi, op de poolcirkel. 🦌"
+    },
+    {
       "vraag": "Op welke planeet duurt een dag langer dan een jaar?",
       "goed": "Venus",
       "fout": [
@@ -289,6 +345,14 @@
       "fotobron": "Tony Hisgett · CC BY 2.0 · Wikimedia Commons"
     },
     {
+      "vraag": "Van hoeveel gestolen fietsen werd in 2025 aangifte gedaan in Nederland?",
+      "soort": "inschatting",
+      "goed": 86950,
+      "eenheid": "fietsen",
+      "categorie": "Inschatting",
+      "weetje": "Het aantal stijgt al vier jaar op rij. 🚲"
+    },
+    {
       "vraag": "Je reist over land van Noorwegen naar Polen. Door hoeveel andere landen moet je minimaal?",
       "goed": "2",
       "fout": [
@@ -325,6 +389,14 @@
       "afbeelding": "assets/fotos/q25-darts.gif"
     },
     {
+      "vraag": "Hoeveel graden werd het op de heetste dag van 2026 in Nederland?",
+      "soort": "inschatting",
+      "goed": 39,
+      "eenheid": "graden",
+      "categorie": "Inschatting",
+      "weetje": "Om precies te zijn 39,4 graden in Ell in Limburg, op 26 juni. 🥵"
+    },
+    {
       "vraag": "Feyenoord won in 2002 de UEFA Cup. Waar werd de finale gespeeld?",
       "goed": "In De Kuip",
       "fout": [
@@ -353,6 +425,14 @@
       "fotobron": "Gerd Eichmann · CC BY-SA 4.0 · Wikimedia Commons"
     },
     {
+      "vraag": "Voor hoeveel miljoen dollar werd in november 2026 een schilderij van Van Gogh verkocht?",
+      "soort": "inschatting",
+      "goed": 190,
+      "eenheid": "miljoen",
+      "categorie": "Inschatting",
+      "weetje": "Het oude Van Gogh-record was 117 miljoen. 🎨"
+    },
+    {
       "vraag": "Wat voor crimineels heeft Binkie al in zijn korte leven gedaan?",
       "goed": "Illegaal naar het buitenland gegaan",
       "fout": [
@@ -363,86 +443,6 @@
       "categorie": "Binkie",
       "weetje": "Pas een paar maanden oud en nu al internationaal gezocht! 🐾",
       "afbeelding": "assets/fotos/q28-binkie.jpg"
-    },
-    {
-      "vraag": "Hoeveel kerstballen hing een man in zijn baard? (wereldrecord)",
-      "soort": "inschatting",
-      "goed": 710,
-      "eenheid": "kerstballen",
-      "categorie": "Inschatting",
-      "weetje": "Ophangen duurde ruim twee uur. Joel uit Amerika brak zo zijn eigen record."
-    },
-    {
-      "vraag": "Hoeveel meter hoog was de grootste sneeuwpop ooit?",
-      "soort": "inschatting",
-      "goed": 37,
-      "eenheid": "meter",
-      "categorie": "Inschatting",
-      "weetje": "Eigenlijk was het een sneeuwvrouw. Olympia stond in 2008 in Amerika. ⛄"
-    },
-    {
-      "vraag": "Hoeveel kilometer is het hemelsbreed van Den Bosch naar het dorp van de Kerstman in Lapland?",
-      "soort": "inschatting",
-      "goed": 2005,
-      "eenheid": "kilometer",
-      "categorie": "Inschatting",
-      "weetje": "Het dorp ligt bij Rovaniemi, op de poolcirkel. 🦌"
-    },
-    {
-      "vraag": "Hoeveel gemeenten heeft Nederland in 2026?",
-      "soort": "inschatting",
-      "goed": 342,
-      "eenheid": "gemeenten",
-      "categorie": "Inschatting",
-      "weetje": "Dat zijn er precies evenveel als in 2025. 🇳🇱"
-    },
-    {
-      "vraag": "Voor hoeveel euro werd een bestaand koophuis in november 2026 gemiddeld verkocht?",
-      "soort": "inschatting",
-      "goed": 499072,
-      "eenheid": "euro",
-      "categorie": "Inschatting",
-      "weetje": "Een maand eerder was dat nog bijna 509.000 euro. 🏡"
-    },
-    {
-      "vraag": "Van hoeveel gestolen fietsen werd in 2025 aangifte gedaan in Nederland?",
-      "soort": "inschatting",
-      "goed": 86950,
-      "eenheid": "fietsen",
-      "categorie": "Inschatting",
-      "weetje": "Het aantal stijgt al vier jaar op rij. 🚲"
-    },
-    {
-      "vraag": "Hoeveel doelpunten vielen er in totaal op het WK voetbal van 2026?",
-      "soort": "inschatting",
-      "goed": 308,
-      "eenheid": "doelpunten",
-      "categorie": "Inschatting",
-      "weetje": "Een record. Er waren dan ook 104 wedstrijden. ⚽"
-    },
-    {
-      "vraag": "Hoeveel graden werd het op de heetste dag van 2026 in Nederland?",
-      "soort": "inschatting",
-      "goed": 39,
-      "eenheid": "graden",
-      "categorie": "Inschatting",
-      "weetje": "Om precies te zijn 39,4 graden in Ell in Limburg, op 26 juni. 🥵"
-    },
-    {
-      "vraag": "Hoeveel cent was de adviesprijs van een liter benzine op het duurste moment van 2026?",
-      "soort": "inschatting",
-      "goed": 273,
-      "eenheid": "cent",
-      "categorie": "Inschatting",
-      "weetje": "Dat was op 10 oktober. Een record. Bij veel pompen betaal je minder dan de adviesprijs. ⛽"
-    },
-    {
-      "vraag": "Voor hoeveel miljoen dollar werd in november 2026 een schilderij van Van Gogh verkocht?",
-      "soort": "inschatting",
-      "goed": 190,
-      "eenheid": "miljoen",
-      "categorie": "Inschatting",
-      "weetje": "Het oude Van Gogh-record was 117 miljoen. 🎨"
     }
   ],
   "reserve": [
