@@ -7,7 +7,7 @@
 const TEST = (new URLSearchParams(location.search).get('test') || '').trim().toLowerCase();
 const SAVE_KEY = TEST ? 'kerstquiz-host-test' : 'kerstquiz-host';
 const INTRO_MS = 4000;
-const UITLEG_MS = 9000; // eerst even uitleg: altijd bij een uitzoomvraag of stemvraag, verder alleen bij de eerste vraag van elke soort (gewone vragen niet)
+const UITLEG_MS = 9000; // eerst even uitleg over de punten, bij elke vraag behalve gewone vragen met vier antwoorden
 const UITLEG = {
   zoom: [['🔍', 'De foto begint heel dichtbij en zoomt langzaam uit'], ['⚡', 'Hoe sneller je het goed hebt, hoe meer punten'], ['☝️', 'Je hebt maar één kans, dus gok niet te snel!']],
   vote: [['🗳️', 'Stem op je telefoon op iemand uit de groep'], ['🏆', 'De 5 namen met de meeste stemmen leveren punten op'], ['💰', 'Hoe hoger jouw keuze eindigt, hoe meer punten']],
@@ -17,10 +17,7 @@ const UITLEG = {
   som: [['🧮', 'Reken het uit en typ het op je telefoon'], ['✅', 'Alleen precies goed levert punten op'], ['⚡', 'Hoe sneller je het goed hebt, hoe meer punten']],
 };
 const soortOf = (q) => (q.zoom ? 'zoom' : q.vote ? 'vote' : q.map ? 'kaart' : q.txt ? 'typen' : q.est ? (q.est.exact ? 'som' : 'schat') : 'gewoon');
-function uitlegOf(q) {
-  const k = soortOf(q);
-  return UITLEG[k] && (k === 'zoom' || k === 'vote' || game.questions.find((x) => soortOf(x) === k) === q) ? UITLEG[k] : null;
-}
+const uitlegOf = (q) => UITLEG[soortOf(q)] || null;
 const introMs = (q) => (uitlegOf(q) ? UITLEG_MS : INTRO_MS);
 const tabId = uid();
 
