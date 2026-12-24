@@ -7,6 +7,8 @@
 const TEST = (new URLSearchParams(location.search).get('test') || '').trim().toLowerCase();
 const SAVE_KEY = TEST ? 'kerstquiz-host-test' : 'kerstquiz-host';
 const INTRO_MS = 4000;
+const UITLEG_MS = 9000; // uitzoomvraag: eerst even uitleg
+const introMs = (q) => (q.zoom ? UITLEG_MS : INTRO_MS);
 const tabId = uid();
 
 let sb = null;
@@ -312,7 +314,8 @@ function startGame() {
     const txt = q.soort === 'typen' ? [q.goed, ...(q.ookgoed || [])] : null; // zelf een woord typen, spelfouten mogen
     const opts = isEst || vote || map || txt ? [] : shuffle([q.goed, ...q.fout]);
     if (q.afbeelding) preload(q.afbeelding); // alvast laden
-    return { text: q.vraag, cat: q.categorie || '', fact: q.weetje || '', img: q.afbeelding || '',
+    if (q.antwoordfoto) preload(q.antwoordfoto);
+    return { text: q.vraag, cat: q.categorie || '', fact: q.weetje || '', img: q.afbeelding || '', after: q.antwoordfoto || '',
       fit: q.fotopas || '', bg: q.fotoachtergrond || '', focus: q.fotofocus || '', start: +q.fotostart || 0, kwibus: !!q.kwibusopfoto, answers: opts, vote, map, place: q.naam || '', txt, mild: q.mild || null, zoom: Number(q.zoom) || 0, wide: !!q.fotobreed, zoomAt: q.zoomplek || '50% 50%', correct: txt ? q.goed : map ? toMap(q.plaats, MAPS[map]) : vote ? [] : isEst ? Number(q.goed) : opts.indexOf(q.goed),
       est: isEst ? { unit: q.eenheid || '', year: !!q.jaartal, exact, tip: q.tip || '' } : null, limit: Number(q.tijd) || (isEst || txt ? Number(data.tijdPerInschatting) || 30 : 0) };
   });
@@ -329,12 +332,12 @@ function nextQuestion() {
   game.qi++;
   if (game.qi >= game.questions.length) { startPodium(); return; }
   game.phase = 'intro';
-  game.introEndsAt = Date.now() + INTRO_MS;
+  game.introEndsAt = Date.now() + introMs(game.questions[game.qi]);
   save();
   sendState(true);
   renderQ();
   Sound.whoosh();
-  phaseTimer = setTimeout(startAnswering, INTRO_MS);
+  phaseTimer = setTimeout(startAnswering, introMs(game.questions[game.qi]));
 }
 function startAnswering() {
   clearTimers();
@@ -567,26 +570,29 @@ function renderQ() {
   scr.classList.toggle('map', !!q.map);
   $('#q-num').textContent = `Vraag ${game.qi + 1} van ${game.questions.length}`;
   $('#q-text').textContent = q.text;
+  const pic = (game.phase === 'reveal' && q.after) || q.img; // bij de uitslag mag een andere foto het antwoord laten zien
   for (const card of [$('#q-photo'), $('#intro-photo')]) {
-    const img = $('img', card), vid = $('video', card), film = isVideo(q.img);
+    const img = $('img', card), vid = $('video', card), film = isVideo(pic);
     // foto/GIF in <img>, een filmpje speelt stil in een lus (zoals een GIF)
     img.hidden = film; vid.hidden = !film;
     if (film) {
-      if (vid.getAttribute('src') !== q.img) { vid.dataset.start = q.start || 0; vid.src = q.img; }
+      if (vid.getAttribute('src') !== pic) { vid.dataset.start = q.start || 0; vid.src = pic; }
       vid.play().catch(() => {});
     } else {
       if (vid.getAttribute('src')) { vid.pause(); vid.removeAttribute('src'); vid.load(); }
-      if (q.img && img.getAttribute('src') !== q.img) img.src = q.img;
+      if (pic && img.getAttribute('src') !== pic) img.src = pic;
     }
     card.hidden = !q.img;
     card.style.setProperty('--pc-bg', q.bg || '');
-    card.style.setProperty('--pc-focus', q.focus || '');
+    card.style.setProperty('--pc-focus', pic === q.img ? q.focus || '' : '');
     card.classList.toggle('left', game.qi % 2 === 1); // de ene keer naar links gekanteld, de andere keer naar rechts
-    card.classList.toggle('contain', q.fit === 'heel' || /\.svg$/i.test(q.img)); // vlag, fles e.d. helemaal laten zien
+    card.classList.toggle('contain', pic === q.img && (q.fit === 'heel' || /\.svg$/i.test(q.img))); // vlag, fles e.d. helemaal laten zien
   }
   scr.classList.toggle('has-img', !!q.img);
   zoomPhoto(q);
 
+  $('#uitleg').hidden = !q.zoom;
+  if (q.zoom) $('#intro-photo').hidden = true; // eerst de uitleg, dan pas de foto
   if (game.phase === 'intro') {
     $('#m-intro').hidden = !!q.img;
     setMood($('#m-intro'), 'think');
@@ -724,7 +730,7 @@ function renderVoteResult(q) {
 }
 /* ---------- inschattingsvraag ---------- */
 function estBox(q, reveal) {
-  if (q.txt) return reveal ? `<div class="ans a3 correct" style="animation:none"><span>${esc(q.correct)}</span><span class="stamp">✓</span></div>` : '<div class="ans a2"><span>✍️ Typ het op je telefoon (spelfouten mogen)</span></div>';
+  if (q.txt) return reveal ? `<div class="ans a3 correct" style="animation:none"><span>${esc(q.correct)}</span><span class="stamp">✓</span></div>` : '<div class="ans a2"><span>✍️ Typ het op je telefoon · sneller is meer punten ⚡</span></div>';
   return reveal
     ? `<div class="ans a3 correct" style="animation:none"><span>${esc(fmtEst(q.correct, q.est))}</span><span class="stamp">✓</span></div>`
     : q.est.tip ? `<div class="ans a2"><span>✍️ Typ op je telefoon · ${esc(q.est.tip)}</span></div>`

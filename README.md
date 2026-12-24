@@ -59,6 +59,8 @@ Bij een inschatting: de punten hangen alleen af van hoe dichtbij je zit, niet va
 
 Het linkje "Fotobronnen" op het eindscherm van de quiz wijst naar deze lijst. De beelden in de tabel (behalve het filmpje van Binkie en de kerstgroepsfoto) komen van Wikimedia Commons en zijn vrij te gebruiken (publiek domein, CC0, CC BY of CC BY-SA). Sommige zijn verkleind of bijgesneden (de beker, de maan).
 
+Met `antwoordfoto` geef je een vraag een tweede foto, die pas bij de uitslag verschijnt en het antwoord mag laten zien. `q29-kerstballenbaard.jpg` en `q27-engel.jpg` zijn aangeleverd door de organisatie (maker onbekend).
+
 Deze 10 GIF's zijn voor deze quiz met AI gemaakt (Higgsfield): `q02-kwibus-en-eend.gif` (Kwibus met de eend van de organisatie), `q03-kwibus-spuwt-vuur.gif` (idem), `q10-wombat-wc.gif`, `q11-fruitdisco.gif`, `q14-wacht-kat.gif`, `q15-kipkoekoek.gif`, `q19-coole-bij.gif`, `q20-slaapplaneet.gif`, `q23-elandcamper.gif`, `q25-darts.gif`.
 
 | Bestand | Maker | Licentie | Bron |
