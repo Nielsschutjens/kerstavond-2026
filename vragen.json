@@ -717,7 +717,7 @@
       "plek": 53
     },
     {
-      "vraag": "Welk kasteel is dit?",
+      "vraag": "Welk kasteel is dit? (spelfouten mogen)",
       "goed": "Leliënhuyze",
       "ookgoed": [
         "Leliehuis",
