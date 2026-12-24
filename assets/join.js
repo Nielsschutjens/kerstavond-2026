@@ -273,7 +273,7 @@ function renderLobby() {
   $('#other-name').onclick = changeName;
 }
 function renderIntro() {
-  showWait(`Vraag ${st.qi + 1} van ${st.qn}`, `Kijk naar het grote scherm… 👀<br>${st.map ? 'Straks prik je op de kaart!' : st.vote ? 'Straks stem je op iemand!<br>🏆 Kies wie de meeste stemmen krijgt' : st.txt ? 'Straks typ je zelf het antwoord!<br>⚡ Sneller is meer punten, maar je hebt één kans' : st.est ? 'Straks typ je zelf een getal!' : 'De knoppen komen zo!'}`, null,
+  showWait(`Vraag ${st.qi + 1} van ${st.qn}`, `Kijk naar het grote scherm… 👀<br>${st.map ? 'Straks prik je op de kaart!' : st.vote ? 'Straks stem je op iemand!<br>🏆 De top 5 met de meeste stemmen levert punten op' : st.txt ? 'Straks typ je zelf het antwoord!<br>⚡ Sneller is meer punten, maar je hebt één kans' : st.est ? 'Straks typ je zelf een getal!' : 'De knoppen komen zo!'}`, null,
     `<p class="big-msg" style="font-size:1.3em">${pick(['Maak je klaar!', 'Vingers warm? 🖐️', 'Daar gaan we!', 'Focus! 🧠'])}</p>`);
 }
 function answeredNow() {
@@ -474,9 +474,10 @@ function renderResult(board) {
     joke = 'Kijk op het grote scherm waar het ligt 📍';
   }
   else if (st.vote) {
-    cls = r[0] ? 'good' : 'late'; mood = r[0] ? 'cheer' : 'happy';
-    head = r[0] ? 'Goed gestemd!' : 'Net niet!';
-    joke = r[0] ? 'De meeste mensen denken er net zo over 🍻' : 'De meeste mensen kozen iemand anders 😄';
+    const plek = r[1] ? 6 - r[1] / 200 : 0; // 1000 punten = plek 1, 200 punten = plek 5
+    cls = plek ? 'good' : 'late'; mood = r[0] ? 'cheer' : 'happy';
+    head = r[0] ? 'Goed gestemd!' : plek ? `Jouw keuze is ${plek}e!` : 'Net niet!';
+    joke = r[0] ? 'De meeste mensen denken er net zo over 🍻' : plek ? 'Lekker, toch punten! 🍻' : 'Jouw keuze staat niet in de top 5 😄';
   }
   else if (est && !est.exact) {
     cls = r[1] >= 500 ? 'good' : 'late'; mood = r[1] >= 500 ? 'cheer' : 'happy';

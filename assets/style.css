@@ -603,3 +603,5 @@ body.player:has(#p-join.on) header { display: none; }
 .uitleg[hidden] { display: none; }
 .uitleg li { display: flex; align-items: center; gap: .7em; }
 .uitleg li b { font-size: 1.3em; line-height: 1; }
+.est-top.votes { gap: .3em; }
+.est-top.given.votes li { grid-template-columns: minmax(0, 1fr) auto 3.2em; padding-block: .12em; }

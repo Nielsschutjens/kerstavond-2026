@@ -10,7 +10,7 @@ const INTRO_MS = 4000;
 const UITLEG_MS = 9000; // eerst even uitleg bij een uitzoomvraag of stemvraag
 const UITLEG = {
   zoom: [['🔍', 'De foto begint heel dichtbij en zoomt langzaam uit'], ['⚡', 'Hoe sneller je het goed hebt, hoe meer punten'], ['☝️', 'Je hebt maar één kans, dus gok niet te snel!']],
-  vote: [['🗳️', 'Stem op je telefoon op iemand uit de groep'], ['🏆', 'Wie de meeste stemmen krijgt, is het goede antwoord'], ['💰', 'Heb jij op die persoon gestemd? Dan krijg je punten!']],
+  vote: [['🗳️', 'Stem op je telefoon op iemand uit de groep'], ['🏆', 'De 5 namen met de meeste stemmen leveren punten op'], ['💰', 'Hoe hoger jouw keuze eindigt, hoe meer punten']],
 };
 const uitlegOf = (q) => (q.zoom ? UITLEG.zoom : q.vote ? UITLEG.vote : null);
 const introMs = (q) => (uitlegOf(q) ? UITLEG_MS : INTRO_MS);
@@ -393,12 +393,16 @@ function countVotes(qi) {
   for (const p of playerList()) { const c = p.answers[qi]?.c; if (c && game.players[c]) n.set(c, (n.get(c) || 0) + 1); }
   return [...n].map(([id, k]) => ({ id, k, name: game.players[id].name })).sort((a, b) => b.k - a.k || a.name.localeCompare(b.name));
 }
+// top 5 van de stemmen: 1000, 800, 600, 400 en 200 punten (evenveel stemmen is dezelfde plek)
+function votePts(list, k) {
+  return k ? [1000, 800, 600, 400, 200][list.filter((x) => x.k > k).length] || 0 : 0;
+}
 function scoreVotes(q, qi) {
   const list = countVotes(qi), win = list.filter((x) => x.k === list[0].k);
   q.correct = win.map((x) => x.name);
   for (const p of playerList()) {
     const a = p.answers[qi];
-    if (a) { a.ok = win.some((x) => x.id === a.c); a.pts = a.ok ? 800 : 0; }
+    if (a) { a.ok = win.some((x) => x.id === a.c); a.pts = votePts(list, list.find((x) => x.id === a.c)?.k || 0); }
   }
 }
 /* Wie staat bovenaan, en is dat nieuw? prev = wie er bovenaan stond bij de vorige keer kijken.
@@ -730,7 +734,7 @@ function voteBox(q, reveal) {
 function renderVoteResult(q) {
   const list = countVotes(game.qi), most = list[0]?.k;
   $('#chart').innerHTML = list.length
-    ? `<ol class="est-top given">${list.slice(0, 4).map((x) => `<li class="${x.k === most ? 'ok' : ''}"><span class="nm">${esc(x.name)}</span><b>${x.k}×</b></li>`).join('')}</ol>`
+    ? `<ol class="est-top given votes">${list.slice(0, 5).map((x) => `<li class="${x.k === most ? 'ok' : ''}"><span class="nm">${esc(x.name)}</span><b>${x.k}×</b><span class="gain">+${votePts(list, x.k)}</span></li>`).join('')}</ol>`
     : '';
   const text = !list.length ? 'Niemand?! 🙈' : q.correct.length > 1 ? 'Gelijkspel! Proost allemaal! 🍻' : `Proost, ${q.correct[0]}! 🍻`;
   $('#q-right').innerHTML = `<div class="bubble">${esc(text)}</div><div class="res-row"><div id="m-r"></div></div>`;
