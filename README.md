@@ -114,6 +114,7 @@ Ook deze bewegende plaatjes (webp, kleiner dan een GIF) zijn met AI gemaakt (Hig
 | `q55-gracht.jpg` | Eriksw (bijgesneden) | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kasteel_Leli%C3%ABnhuyze_(3).jpg) |
 | `q56-studio.jpg` | Frozen19 (bijgesneden) | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Robert_ten_Brink_(2020).jpg) |
 | `q57-staal.jpg` | F.Eveleens (bijgesneden) | CC BY 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rotterdam_feyenoord_stadion_1.jpg) |
+| `../kwibus.svg` (en de png's) | eigen tekening | eigen werk | icoontje in het tabblad |
 | `../wereld.svg` | Natural Earth | publiek domein | [Natural Earth](https://www.naturalearthdata.com/) |
 
 ## Techniek
