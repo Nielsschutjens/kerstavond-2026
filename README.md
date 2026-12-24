@@ -9,7 +9,7 @@ Live: https://nielsschutjens.github.io/kerstavond-2026/
 1. Open op de laptop of tv **Spel hosten** (`/host`). Je krijgt een PIN en een QR-code.
 2. Spelers scannen de QR-code (of gaan naar `/join` en typen de PIN), kiezen een naam (of gooien de 🎲) en zitten in de lobby.
 3. Druk op **Start!**. De vraag staat op het grote scherm, op de telefoons staan alleen de 4 gekleurde knoppen.
-4. Sneller goed antwoorden = meer punten (max 1000). Na 12, 23, 35 en 46 vragen komt de tussenstand, aan het eind het podium met tromgeroffel.
+4. Sneller goed antwoorden = meer punten (max 1000). Na 12, 23, 35 en 46 vragen komt de tussenstand, aan het eind het podium met tromgeroffel. Daar klik je per plek (3, 2, 1), zodat er tijd is om iemand naar voren te roepen.
 
 Handig: spatie, Enter of → op de laptop is "volgende". Klik op een naam in de lobby om iemand eruit te zetten. Herlaadt de host per ongeluk? Dan kun je verder spelen met dezelfde PIN.
 
@@ -51,7 +51,7 @@ Met `zoom: 9` begint een foto 9x ingezoomd en zoomt hij tijdens de vraag langzaa
 
 Bij `"soort": "kaart"` prikken de spelers een plek op de kaart van Nederland. Geef `naam` (tekst op de kaart) en `plaats` (`[breedtegraad, lengtegraad]`). Hoe dichterbij, hoe meer punten; binnen 5 km is raak. Met `"kaart": "denbosch"` prikken ze op de kaart van Den Bosch (binnen 50 meter is raak); `"kaart": "wereld"` geeft de wereldkaart (binnen 300 km is raak). De foto van de plek zet je in `afbeelding`. Laat `fout` weg.
 
-Bij de eerste vraag van elke soort staat eerst 9 seconden een korte uitleg over de punten (`UITLEG` in `assets/host.js`); bij uitzoom- en stemvragen altijd.
+Bij de eerste vraag van elke soort (behalve gewone vragen met vier antwoorden) staat eerst 9 seconden een korte uitleg over de punten (`UITLEG` in `assets/host.js`); bij uitzoom- en stemvragen altijd.
 
 Bij `"soort": "stemmen"` kiezen de spelers een naam uit alle spelers. De top 5 met de meeste stemmen levert punten op: wie op nummer 1 stemde krijgt 1000 punten, daarna 800, 600, 400 en 200 (evenveel stemmen is dezelfde plek). Laat `fout` weg.
 

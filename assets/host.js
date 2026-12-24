@@ -7,11 +7,10 @@
 const TEST = (new URLSearchParams(location.search).get('test') || '').trim().toLowerCase();
 const SAVE_KEY = TEST ? 'kerstquiz-host-test' : 'kerstquiz-host';
 const INTRO_MS = 4000;
-const UITLEG_MS = 9000; // eerst even uitleg: altijd bij een uitzoomvraag of stemvraag, verder alleen bij de eerste vraag van elke soort
+const UITLEG_MS = 9000; // eerst even uitleg: altijd bij een uitzoomvraag of stemvraag, verder alleen bij de eerste vraag van elke soort (gewone vragen niet)
 const UITLEG = {
   zoom: [['🔍', 'De foto begint heel dichtbij en zoomt langzaam uit'], ['⚡', 'Hoe sneller je het goed hebt, hoe meer punten'], ['☝️', 'Je hebt maar één kans, dus gok niet te snel!']],
   vote: [['🗳️', 'Stem op je telefoon op iemand uit de groep'], ['🏆', 'De 5 namen met de meeste stemmen leveren punten op'], ['💰', 'Hoe hoger jouw keuze eindigt, hoe meer punten']],
-  gewoon: [['👆', 'Kies het goede antwoord op je telefoon'], ['⚡', 'Hoe sneller je het goed hebt, hoe meer punten'], ['⭐', 'Je kunt per vraag 1000 punten verdienen']],
   typen: [['✍️', 'Typ zelf het antwoord op je telefoon'], ['😉', 'Spelfouten mogen, maar je hebt één kans'], ['⚡', 'Hoe sneller je het goed hebt, hoe meer punten']],
   schat: [['🤔', 'Schat het getal en typ het op je telefoon'], ['🎯', 'Hoe dichterbij, hoe meer punten'], ['🐢', 'Snelheid telt niet, dus denk rustig na']],
   kaart: [['📍', 'Prik de plek op de kaart op je telefoon'], ['🎯', 'Hoe dichterbij, hoe meer punten'], ['🐢', 'Snelheid telt niet, dus zoom gerust in']],
@@ -20,7 +19,7 @@ const UITLEG = {
 const soortOf = (q) => (q.zoom ? 'zoom' : q.vote ? 'vote' : q.map ? 'kaart' : q.txt ? 'typen' : q.est ? (q.est.exact ? 'som' : 'schat') : 'gewoon');
 function uitlegOf(q) {
   const k = soortOf(q);
-  return k === 'zoom' || k === 'vote' || game.questions.find((x) => soortOf(x) === k) === q ? UITLEG[k] : null;
+  return UITLEG[k] && (k === 'zoom' || k === 'vote' || game.questions.find((x) => soortOf(x) === k) === q) ? UITLEG[k] : null;
 }
 const introMs = (q) => (uitlegOf(q) ? UITLEG_MS : INTRO_MS);
 const tabId = uid();
@@ -278,7 +277,7 @@ async function resumeGame(saved) {
       break;
     case 'reveal': renderQ(); break;
     case 'board': renderBoard(false); break;
-    case 'podium': game.podiumStep = 3; renderPodium(true); break;
+    case 'podium': renderPodium(game.podiumStep >= 3); break; // na verversen verder waar je was
     default: showLobby();
   }
   sendState(true);
@@ -482,11 +481,13 @@ function next() {
       else nextQuestion();
       break;
     case 'board': nextQuestion(); break;
+    case 'podium': runPodium(); break;
     default: break;
   }
 }
 function playAgain() {
   podiumToken++;
+  podiumBusy = false;
   clearTimers();
   Sound.stopMusic();
   for (const p of playerList()) { p.score = 0; p.streak = 0; p.best = 0; p.answers = {}; }
@@ -850,9 +851,9 @@ function startPodium() {
   game.phase = 'podium';
   game.podiumStep = 0;
   save();
+  podiumBusy = false;
   sendState(true);
   renderPodium(false);
-  runPodium();
 }
 function renderPodium(final) {
   show('s-podium');
@@ -865,54 +866,63 @@ function renderPodium(final) {
     el.querySelector('.pscore').textContent = p ? `${p.score} punten` : '';
     el.classList.toggle('shown', final || (cls === 'p3' && game.podiumStep >= 1) || (cls === 'p2' && game.podiumStep >= 2) || (cls === 'p1' && game.podiumStep >= 3));
   }
+  podiumButton();
   if (final) {
     $('#podium-title').textContent = r[0] ? `🎉 ${r[0].name} wint de Kerstavond Quiz! 🎉` : 'Klaar! 🎉';
     setMood($('#m-podium'), 'cheer');
     $('#rest').innerHTML = r.slice(3, 10).map((p) => `${p.rank}. ${esc(p.name)} (${p.score})`).join(' · ');
     $('#podium-end').hidden = false;
   } else {
-    $('#podium-title').textContent = '🥁 Tromgeroffel…';
-    setMood($('#m-podium'), 'think');
+    const now = PODIUM.find((s) => s.step === game.podiumStep); // de plek die net bekend is
+    $('#podium-title').textContent = now ? `${now.step === 1 ? '🥉' : '🥈'} ${r[now.pos]?.name || '…niemand! 🤷'}!` : 'Tijd voor de prijzen! 🎁';
+    setMood($('#m-podium'), 'happy');
     $('#rest').textContent = '';
     $('#podium-end').hidden = true;
   }
 }
+// de host klikt per plek: eerst nummer 3, dan 2, dan 1. Zo is er tijd om iemand naar voren te roepen voor een prijs.
+const PODIUM = [
+  { step: 1, cls: 'p3', pos: 2, title: '🥁 Op de derde plaats…', roll: 2.2, btn: 'Wie is derde? 🥉' },
+  { step: 2, cls: 'p2', pos: 1, title: '🥁 Op de tweede plaats…', roll: 2.6, btn: 'Wie is tweede? 🥈' },
+  { step: 3, cls: 'p1', pos: 0, title: '🥁🥁🥁 En de winnaar van de Kerstavond Quiz is…', roll: 3.6, btn: 'Wie heeft gewonnen? 🥇' },
+];
+let podiumBusy = false; // tijdens het tromgeroffel (en heel even daarna) telt een klik niet
+const podiumNext = () => PODIUM.find((s) => s.step > game.podiumStep && (s.step === 3 || ranking()[s.pos])); // met 1 of 2 spelers slaan we lege plekken over
+function podiumButton() {
+  const s = podiumNext();
+  $('#btn-podium').hidden = podiumBusy || !s;
+  if (s) $('#btn-podium').textContent = s.btn;
+}
 async function runPodium() {
+  const s = podiumNext();
+  if (podiumBusy || !s) return;
   const token = ++podiumToken;
   const alive = () => token === podiumToken && game.phase === 'podium';
-  const r = ranking();
-  const steps = [
-    { step: 1, cls: 'p3', title: '🥁 Op de derde plaats…', roll: 2.2 },
-    { step: 2, cls: 'p2', title: '🥁 Op de tweede plaats…', roll: 2.6 },
-    { step: 3, cls: 'p1', title: '🥁🥁🥁 En de winnaar van de Kerstavond Quiz is…', roll: 3.6 },
-  ];
-  await sleep(900);
-  for (const s of steps) {
-    if (!alive()) return;
-    $('#podium-title').innerHTML = `<span class="drum">${s.title}</span>`;
-    setMood($('#m-podium'), s.step === 3 ? 'shock' : 'think');
-    Sound.drumroll(s.roll);
-    await sleep(s.roll * 1000 + 150);
-    if (!alive()) return;
-    game.podiumStep = s.step;
-    save();
-    sendState(true);
-    $(`.place.${s.cls}`).classList.add('shown');
-    const p = r[s.step === 1 ? 2 : s.step === 2 ? 1 : 0];
-    if (s.step < 3) {
-      Sound.crash();
-      $('#podium-title').textContent = p ? `${s.step === 1 ? '🥉' : '🥈'} ${p.name}!` : '…niemand! 🤷';
-      setMood($('#m-podium'), 'happy');
-      if (p) confettiBurst({ particleCount: 60, spread: 70, origin: { x: s.step === 1 ? 0.7 : 0.3, y: 0.6 } });
-      await sleep(2600);
-    } else {
-      Sound.crash();
-      Sound.fanfare();
-      confettiBurst({ particleCount: 200, spread: 120, origin: { y: 0.5 } });
-      confettiRain(5000);
-      renderPodium(true);
-    }
+  podiumBusy = true;
+  podiumButton();
+  $('#podium-title').innerHTML = `<span class="drum">${s.title}</span>`;
+  setMood($('#m-podium'), s.step === 3 ? 'shock' : 'think');
+  Sound.drumroll(s.roll);
+  await sleep(s.roll * 1000 + 150);
+  if (!alive()) return;
+  game.podiumStep = s.step;
+  save();
+  sendState(true);
+  Sound.crash();
+  if (s.step === 3) {
+    podiumBusy = false;
+    Sound.fanfare();
+    confettiBurst({ particleCount: 200, spread: 120, origin: { y: 0.5 } });
+    confettiRain(5000);
+    renderPodium(true);
+    return;
   }
+  renderPodium(false);
+  confettiBurst({ particleCount: 60, spread: 70, origin: { x: s.step === 1 ? 0.7 : 0.3, y: 0.6 } });
+  await sleep(1500);
+  if (!alive()) return;
+  podiumBusy = false;
+  podiumButton();
 }
 
 /* ---------- knoppen & toetsen ---------- */
@@ -930,6 +940,7 @@ $('#btn-start').addEventListener('click', next);
 $('#btn-next').addEventListener('click', next);
 $('#btn-next2').addEventListener('click', next);
 $('#btn-new').addEventListener('click', playAgain);
+$('#btn-podium').addEventListener('click', next);
 $('#players').addEventListener('click', (e) => {
   const el = e.target.closest('.player-bubble');
   if (el) kick(el.dataset.id);
@@ -937,7 +948,7 @@ $('#players').addEventListener('click', (e) => {
 document.addEventListener('pointerdown', () => Sound.unlock(), { once: false });
 document.addEventListener('keydown', (e) => {
   Sound.unlock();
-  if (e.target.closest('button, select, input')) return;
+  if (e.repeat || e.target.closest('button, select, input')) return;
   if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); next(); }
 });
 updateSoundBtn();
@@ -961,11 +972,11 @@ updateSoundBtn();
   sb = makeClient();
   const saved = loadSaved();
   const age = saved ? Date.now() - (saved.updatedAt || 0) : Infinity;
-  const running = saved && saved.pin && ['intro', 'question', 'reveal', 'board'].includes(saved.phase) && age < 8 * 3600e3;
+  const running = saved && saved.pin && ['intro', 'question', 'reveal', 'board', 'podium'].includes(saved.phase) && age < 8 * 3600e3;
   if (running) {
     const n = Object.keys(saved.players || {}).length;
     setStartMsg('Er loopt nog een spel! 🎄',
-      `PIN <b>${saved.pin}</b> · vraag ${saved.qi + 1} van ${saved.questions.length} · ${n} spelers`,
+      `PIN <b>${saved.pin}</b> · ${saved.phase === 'podium' ? 'het podium 🏆' : `vraag ${saved.qi + 1} van ${saved.questions.length}`} · ${n} spelers`,
       `<div style="display:flex;gap:1em;justify-content:center;margin-top:1em"><button class="btn green" id="btn-resume">Verder spelen</button><button class="btn white" id="btn-fresh">Nieuw spel</button></div>`);
     $('#btn-resume').onclick = () => { Sound.unlock(); resumeGame(saved); };
     $('#btn-fresh').onclick = () => { Sound.unlock(); localStorage.removeItem(SAVE_KEY); newGame(); };
