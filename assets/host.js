@@ -7,14 +7,14 @@
 const TEST = (new URLSearchParams(location.search).get('test') || '').trim().toLowerCase();
 const SAVE_KEY = TEST ? 'kerstquiz-host-test' : 'kerstquiz-host';
 const INTRO_MS = 4000;
-const UITLEG_MS = 9000; // eerst even uitleg over de punten, bij elke vraag behalve gewone vragen met vier antwoorden
+const UITLEG_MS = 6000; // eerst even uitleg over de punten, bij elke vraag behalve gewone vragen met vier antwoorden
 const UITLEG = {
-  zoom: [['🔍', 'De foto begint heel dichtbij en zoomt langzaam uit'], ['⚡', 'Hoe sneller je het goed hebt, hoe meer punten'], ['☝️', 'Je hebt maar één kans, dus gok niet te snel!']],
-  vote: [['🗳️', 'Stem op je telefoon op iemand uit de groep'], ['🏆', 'De 5 namen met de meeste stemmen leveren punten op'], ['💰', 'Hoe hoger jouw keuze eindigt, hoe meer punten']],
-  typen: [['✍️', 'Typ zelf het antwoord op je telefoon'], ['😉', 'Spelfouten mogen, maar je hebt één kans'], ['⚡', 'Hoe sneller je het goed hebt, hoe meer punten']],
-  schat: [['🤔', 'Schat het getal en typ het op je telefoon'], ['🎯', 'Hoe dichterbij, hoe meer punten'], ['🐢', 'Snelheid telt niet, dus denk rustig na']],
-  kaart: [['📍', 'Prik de plek op de kaart op je telefoon'], ['🎯', 'Hoe dichterbij, hoe meer punten'], ['🐢', 'Snelheid telt niet, dus zoom gerust in']],
-  som: [['🧮', 'Reken het uit en typ het op je telefoon'], ['✅', 'Alleen precies goed levert punten op'], ['⚡', 'Hoe sneller je het goed hebt, hoe meer punten']],
+  zoom: [['⚡', 'Hoe sneller je het goed hebt, hoe meer punten'], ['☝️', 'Je hebt maar één kans']],
+  vote: [['🏆', 'De 5 namen met de meeste stemmen leveren punten op'], ['💰', 'Hoe hoger jouw keuze eindigt, hoe meer punten']],
+  typen: [['⚡', 'Hoe sneller je het goed hebt, hoe meer punten'], ['☝️', 'Je hebt maar één kans']],
+  schat: [['🎯', 'Hoe dichterbij, hoe meer punten'], ['🐢', 'Snelheid telt niet']],
+  kaart: [['🎯', 'Hoe dichterbij, hoe meer punten'], ['🐢', 'Snelheid telt niet, dus zoom gerust in']],
+  som: [['⚡', 'Hoe sneller je het goed hebt, hoe meer punten'], ['☝️', 'Je hebt maar één kans']],
 };
 const soortOf = (q) => (q.zoom ? 'zoom' : q.vote ? 'vote' : q.map ? 'kaart' : q.txt ? 'typen' : q.est ? (q.est.exact ? 'som' : 'schat') : 'gewoon');
 const uitlegOf = (q) => UITLEG[soortOf(q)] || null;

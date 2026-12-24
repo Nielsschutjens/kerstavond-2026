@@ -51,7 +51,7 @@ Met `zoom: 9` begint een foto 9x ingezoomd en zoomt hij tijdens de vraag langzaa
 
 Bij `"soort": "kaart"` prikken de spelers een plek op de kaart van Nederland. Geef `naam` (tekst op de kaart) en `plaats` (`[breedtegraad, lengtegraad]`). Hoe dichterbij, hoe meer punten; binnen 5 km is raak. Met `"kaart": "denbosch"` prikken ze op de kaart van Den Bosch (binnen 50 meter is raak); `"kaart": "wereld"` geeft de wereldkaart (binnen 300 km is raak). De foto van de plek zet je in `afbeelding`. Laat `fout` weg.
 
-Bij elke vraag, behalve gewone vragen met vier antwoorden, staat eerst 9 seconden een korte uitleg over de punten (`UITLEG` in `assets/host.js`).
+Bij elke vraag, behalve gewone vragen met vier antwoorden, staat eerst 6 seconden een korte uitleg over de punten (`UITLEG` in `assets/host.js`).
 
 Bij `"soort": "stemmen"` kiezen de spelers een naam uit alle spelers. De top 5 met de meeste stemmen levert punten op: wie op nummer 1 stemde krijgt 1000 punten, daarna 800, 600, 400 en 200 (evenveel stemmen is dezelfde plek). Laat `fout` weg.
 
