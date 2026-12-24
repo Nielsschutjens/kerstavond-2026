@@ -5,17 +5,19 @@
   "tijdPerInschatting": 30,
   "vragen": [
     {
-      "vraag": "Wat is het Van Dale Woord van het Jaar 2026?",
+      "vraag": "Wat is het Van Dale Woord van het Jaar 2026? (spelfouten mogen)",
       "goed": "Koeltekaart",
-      "fout": [
-        "Hallucineren",
-        "Polarisatie",
-        "Graaiflatie"
-      ],
       "categorie": "Taal · 2026",
-      "weetje": "Op een koeltekaart zie je waar je kunt afkoelen bij een hittegolf. Het woord werd gekozen na de warmste zomer ooit gemeten. De andere antwoorden wonnen in 2025, 2024 en 2023.",
+      "weetje": "Op een koeltekaart zie je waar je kunt afkoelen bij een hittegolf. Het woord won na de warmste zomer ooit gemeten.",
       "afbeelding": "assets/fotos/q01-van-dale.jpg",
-      "fotobron": "Donald Trung Quoc Don · CC BY-SA 4.0 · Wikimedia Commons"
+      "fotobron": "Donald Trung Quoc Don · CC BY-SA 4.0 · Wikimedia Commons",
+      "soort": "typen",
+      "ookgoed": [
+        "Koelte kaart",
+        "De koeltekaart"
+      ],
+      "plek": 41,
+      "tijd": 30
     },
     {
       "vraag": "In welke kroeg kun je op dit moment Zoute Bek drinken?",
@@ -60,30 +62,33 @@
       "plek": 13
     },
     {
-      "vraag": "Door welk land werd Oranje op het WK 2026 uitgeschakeld?",
+      "vraag": "Door welk land werd Oranje op het WK 2026 uitgeschakeld? (spelfouten mogen)",
       "goed": "Marokko",
-      "fout": [
-        "Japan",
-        "Kroatië",
-        "Argentinië"
-      ],
       "categorie": "Sport · 2026",
       "weetje": "Het gebeurde in de zestiende finale. Oranje verloor na strafschoppen, net als in 2022.",
-      "afbeelding": "assets/fotos/q04-oranjefans.jpg",
-      "fotobron": "FvS · publiek domein · Wikimedia Commons"
+      "afbeelding": "assets/fotos/q04-huilende-leeuw.webp",
+      "soort": "typen",
+      "ookgoed": [
+        "Morocco",
+        "Maroc"
+      ],
+      "plek": 2,
+      "tijd": 30
     },
     {
-      "vraag": "Welk land won het Songfestival 2026 in Wenen?",
+      "vraag": "Welk land won het Songfestival 2026 in Wenen? (spelfouten mogen)",
       "goed": "Bulgarije",
-      "fout": [
-        "Israël",
-        "Zweden",
-        "Oostenrijk"
-      ],
       "categorie": "Muziek · 2026",
       "weetje": "Dara won met 'Bangaranga'. Het was de allereerste zege voor Bulgarije. Nederland deed dit jaar niet mee.",
       "afbeelding": "assets/fotos/q05-discobal.gif",
-      "fotobron": "Esteban Ultimanet · CC0 · Wikimedia Commons"
+      "fotobron": "Esteban Ultimanet · CC0 · Wikimedia Commons",
+      "soort": "typen",
+      "ookgoed": [
+        "Bulgaria",
+        "Bulgarien"
+      ],
+      "plek": 21,
+      "tijd": 30
     },
     {
       "vraag": "Voor hoeveel euro werd een bestaand koophuis in november 2026 gemiddeld verkocht?",
@@ -92,22 +97,23 @@
       "eenheid": "euro",
       "categorie": "Inschatting",
       "weetje": "Een maand eerder was dat nog bijna 509.000 euro. 🏡",
-      "afbeelding": "assets/fotos/q33-te-koop.jpg",
-      "fotobron": "Michiel1972 · CC BY-SA 3.0 · Wikimedia Commons",
+      "afbeelding": "assets/fotos/q33-blutte-muis.webp",
       "plek": 42,
       "tip": "typ het hele bedrag met alle nullen"
     },
     {
-      "vraag": "Wie won op de Winterspelen 2026 goud op de 1000 meter schaatsen bij de vrouwen?",
+      "vraag": "Welke schaatsster won in 2026 olympisch goud op de 1000 meter? (spelfouten mogen)",
       "goed": "Jutta Leerdam",
-      "fout": [
-        "Femke Kok",
-        "Joy Beune",
-        "Irene Schouten"
-      ],
       "categorie": "Sport · 2026",
       "weetje": "Ze reed een olympisch record van 1.12,31. Femke Kok pakte zilver.",
-      "afbeelding": "assets/fotos/q06-schaatspinguin.webp"
+      "afbeelding": "assets/fotos/q06-schaatspinguin.webp",
+      "soort": "typen",
+      "ookgoed": [
+        "Leerdam",
+        "Jutta"
+      ],
+      "plek": 52,
+      "tijd": 30
     },
     {
       "vraag": "Met welke missie vlogen in april 2026 voor het eerst sinds 1972 weer mensen rond de maan?",
@@ -134,8 +140,7 @@
       ],
       "categorie": "Nederland · 2026",
       "weetje": "In 2025 was het Doetinchem. In 2027 wordt het Lelystad.",
-      "afbeelding": "assets/fotos/q08-tompouce.jpg",
-      "fotobron": "Opzwartbeek · CC BY-SA 4.0 · Wikimedia Commons"
+      "afbeelding": "assets/fotos/q08-tompoucecavia.webp"
     },
     {
       "vraag": "Hoeveel meter hoog was de grootste sneeuwpop ooit?",
@@ -242,8 +247,7 @@
       "eenheid": "gemeenten",
       "categorie": "Inschatting",
       "weetje": "Dat zijn er precies evenveel als in 2025. 🇳🇱",
-      "afbeelding": "assets/fotos/q32-stadhuis.jpg",
-      "fotobron": "Havang(nl) · CC0 · Wikimedia Commons",
+      "afbeelding": "assets/fotos/q32-burgemeester-alpaca.webp",
       "plek": 27
     },
     {
@@ -275,8 +279,7 @@
       "eenheid": "doelpunten",
       "categorie": "Inschatting",
       "weetje": "Een record. Er waren dan ook 104 wedstrijden. ⚽",
-      "afbeelding": "assets/fotos/q35-wk-oranje.jpg",
-      "fotobron": "elisfkc3 · CC BY-SA 4.0 · Wikimedia Commons",
+      "afbeelding": "assets/fotos/q35-keeperkip.webp",
       "plek": 38
     },
     {
@@ -289,9 +292,7 @@
       ],
       "categorie": "Film · 2026",
       "weetje": "De film van Paul Thomas Anderson won zes Oscars. Ook die voor beste regie.",
-      "afbeelding": "assets/fotos/q17-oscar.jpg",
-      "fotobron": "onbekend · publiek domein · Wikimedia Commons",
-      "fotofocus": "50% 22%"
+      "afbeelding": "assets/fotos/q17-huilotter.webp"
     },
     {
       "vraag": "Wie won in 2026 Wimbledon bij de mannen?",
@@ -324,8 +325,7 @@
       "eenheid": "kilometer",
       "categorie": "Inschatting",
       "weetje": "Het dorp ligt bij Rovaniemi, op de poolcirkel. 🦌",
-      "afbeelding": "assets/fotos/q31-kerstmandorp.jpg",
-      "fotobron": "Romano Ando · publiek domein · Wikimedia Commons",
+      "afbeelding": "assets/fotos/q31-verdwaald-rendier.webp",
       "plek": 31
     },
     {
@@ -341,17 +341,18 @@
       "afbeelding": "assets/fotos/q20-slaapplaneet.gif"
     },
     {
-      "vraag": "Hoe heet de hond van de Grinch?",
+      "vraag": "Hoe heet de hond van de Grinch? (spelfouten mogen)",
       "goed": "Max",
-      "fout": [
-        "Rex",
-        "Buddy",
-        "Fido"
-      ],
       "categorie": "Kerst",
       "weetje": "Max moet zich als rendier verkleden. Hij krijgt een gewei op zijn kop.",
       "afbeelding": "assets/fotos/q21-kerstmanhond.jpg",
-      "fotobron": "Mdk572 · CC BY-SA 3.0 · Wikimedia Commons"
+      "fotobron": "Mdk572 · CC BY-SA 3.0 · Wikimedia Commons",
+      "soort": "typen",
+      "ookgoed": [
+        "Maks"
+      ],
+      "plek": 16,
+      "tijd": 30
     },
     {
       "vraag": "In welk jaar werd de allereerste kerstkaart verstuurd?",
@@ -386,16 +387,15 @@
       "afbeelding": "assets/fotos/q23-elandcamper.gif"
     },
     {
-      "vraag": "Van welk land is deze bijzondere vlag?",
+      "vraag": "Van welk land is deze bijzondere vlag? (spelfouten mogen)",
       "goed": "Nepal",
-      "fout": [
-        "Bhutan",
-        "Sri Lanka",
-        "Bangladesh"
-      ],
       "categorie": "Vlaggen",
       "afbeelding": "assets/vlaggen/nepal.svg",
-      "weetje": "Het is de enige landsvlag die niet rechthoekig is. Hij bestaat uit twee driehoekige wimpels op elkaar. De maan en de zon staan voor een wens. Nepal moet net zo lang bestaan als zij."
+      "weetje": "Het is de enige landsvlag die niet rechthoekig is. Hij bestaat uit twee driehoekige wimpels op elkaar. De maan en de zon staan voor een wens. Nepal moet net zo lang bestaan als zij.",
+      "soort": "typen",
+      "ookgoed": [],
+      "plek": 32,
+      "tijd": 30
     },
     {
       "vraag": "Hoe heet een 170-finish bij darten?",
@@ -526,8 +526,7 @@
       ],
       "categorie": "Topografie",
       "weetje": "Zo'n 156.000 inwoners, en in 2026 voor het eerst erbij! ⚽",
-      "afbeelding": "assets/fotos/q42-wk-tribune.jpg",
-      "fotobron": "Bryan Berlin · CC BY-SA 4.0 · Wikimedia Commons"
+      "afbeelding": "assets/fotos/q42-voetbalhamster.webp"
     },
     {
       "vraag": "Wie won in 2026 de Grammy voor beste nieuwe artiest?",
@@ -563,8 +562,7 @@
       ],
       "categorie": "Televisie",
       "weetje": "Met 44% van de stemmen. Vandaag Inside won in 2025. 📺",
-      "afbeelding": "assets/fotos/q45-televizierring.jpg",
-      "fotobron": "Eric Koch (Anefo) · CC0 · Wikimedia Commons"
+      "afbeelding": "assets/fotos/q45-tv-luiaard.webp"
     },
     {
       "vraag": "Hoeveel jaar zat er tussen de games GTA V en GTA VI?",
@@ -585,10 +583,7 @@
       "eenheid": "Nederlanders",
       "categorie": "Sport",
       "weetje": "Een record! En het antwoord stond gewoon op het dartbord. 🎯",
-      "fotopas": "heel",
-      "fotoachtergrond": "#1f3b3d",
-      "afbeelding": "assets/fotos/q47-dartbord.jpg",
-      "fotobron": "Acabashi · CC BY-SA 4.0 · Wikimedia Commons",
+      "afbeelding": "assets/fotos/q47-dartsganzen.webp",
       "plek": 47
     },
     {
