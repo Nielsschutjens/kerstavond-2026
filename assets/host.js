@@ -7,7 +7,7 @@
 const TEST = (new URLSearchParams(location.search).get('test') || '').trim().toLowerCase();
 const SAVE_KEY = TEST ? 'kerstquiz-host-test' : 'kerstquiz-host';
 const INTRO_MS = 4000;
-const UITLEG_MS = 6000; // eerst even uitleg over de punten, bij elke vraag behalve gewone vragen met vier antwoorden
+const UITLEG_MS = 10000; // eerst even uitleg over de punten, bij elke vraag behalve gewone vragen met vier antwoorden
 const UITLEG = {
   zoom: [['⚡', 'Hoe sneller je het goed hebt, hoe meer punten'], ['☝️', 'Je hebt maar één kans']],
   vote: [['🏆', 'De 5 namen met de meeste stemmen leveren punten op'], ['💰', 'Hoe hoger jouw keuze eindigt, hoe meer punten']],
