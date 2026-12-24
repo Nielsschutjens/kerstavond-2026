@@ -592,3 +592,7 @@ body.player:has(#p-join.on) header { display: none; }
 /* de kaart zelf: lijst precies om de kaart heen, geen lege randen */
 .photo-card:has(img[src$="nederland.svg"]) { width: auto !important; max-width: 100%; aspect-ratio: .885; align-self: center; margin-inline: auto; flex-grow: 0 !important; }
 .intro-wrap .photo-card:has(img[src$="nederland.svg"]) { flex-basis: 26em; }
+
+/* zoomvraag: brede foto die langzaam uitzoomt */
+.photo-card.zoom { aspect-ratio: 1.86; }
+#s-q.reveal .q-center .photo-card.zoom { height: auto; width: 54%; }

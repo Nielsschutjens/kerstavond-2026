@@ -94,6 +94,7 @@ function publicState() {
   const now = Date.now();
   const est = game.questions[game.qi]?.est;
   if (est) s.est = est; // inschattingsvraag: de telefoon toont een invulveld
+  if (game.questions[game.qi]?.txt) s.txt = 1; // de telefoon toont een veld om een woord te typen
   if (game.questions[game.qi]?.vote) s.vote = 1; // stemvraag: de telefoon toont de namen van alle spelers
   if (game.questions[game.qi]?.map) s.map = game.questions[game.qi].map; // kaartvraag: de telefoon toont een kaart om op te prikken
   if (game.phase === 'intro') s.rem = Math.max(0, game.introEndsAt - now);
@@ -194,13 +195,14 @@ function onAnswer({ id, name, q, c }) {
   if (!p) { p = addPlayer(id, name); if (!p) return; }
   const ack = () => channel.send({ type: 'broadcast', event: 'ack', payload: { id, q } });
   if (p.answers[q]) { ack(); return; }
-  const { est, vote, map } = game.questions[q];
-  if (!vote && !map) c = Number(c);
-  if (map ? !(Array.isArray(c) && c.length === 2 && c.every((v) => Number.isInteger(v) && v >= 0 && v <= 1000)) : vote ? !(typeof c === 'string' && Object.hasOwn(game.players, c)) : est ? !(Number.isInteger(c) && c >= 0 && c <= 999999999) : !(c >= 0 && c <= 3)) return;
+  const { est, vote, map, txt } = game.questions[q];
+  if (txt) c = typeof c === 'string' ? c.replace(/\s+/g, ' ').trim().slice(0, 40) : '';
+  else if (!vote && !map) c = Number(c);
+  if (txt ? !c : map ? !(Array.isArray(c) && c.length === 2 && c.every((v) => Number.isInteger(v) && v >= 0 && v <= 1000)) : vote ? !(typeof c === 'string' && Object.hasOwn(game.players, c)) : est ? !(Number.isInteger(c) && c >= 0 && c <= 999999999) : !(c >= 0 && c <= 3)) return;
   const limit = limitOf(game.questions[q]) * 1000;
   const elapsed = Math.max(0, Date.now() - game.qStart);
   if (elapsed > limit + 1500) return;
-  const ok = !vote && !map && (!est || est.exact) && c === game.questions[q].correct; // inschatting: punten volgen als iedereen klaar is (scoreEstimates)
+  const ok = txt ? wordOk(c, txt) : !vote && !map && (!est || est.exact) && c === game.questions[q].correct; // inschatting: punten volgen als iedereen klaar is (scoreEstimates)
   const pts = ok ? Math.round(1000 * (1 - 0.5 * Math.min(elapsed, limit) / limit)) : 0;
   p.answers[q] = { c, ok, pts, ms: elapsed };
   ack();
@@ -307,11 +309,12 @@ function startGame() {
     const isEst = exact || q.soort === 'inschatting'; // zelf een getal invullen, dus geen vier antwoorden
     const vote = q.soort === 'stemmen'; // stem op een speler, de meeste stemmen is goed
     const map = q.soort === 'kaart' ? q.kaart || 'nederland' : ''; // prik de plek op de kaart (zie MAPS in common.js)
-    const opts = isEst || vote || map ? [] : shuffle([q.goed, ...q.fout]);
+    const txt = q.soort === 'typen' ? [q.goed, ...(q.ookgoed || [])] : null; // zelf een woord typen, spelfouten mogen
+    const opts = isEst || vote || map || txt ? [] : shuffle([q.goed, ...q.fout]);
     if (q.afbeelding) preload(q.afbeelding); // alvast laden
     return { text: q.vraag, cat: q.categorie || '', fact: q.weetje || '', img: q.afbeelding || '',
-      fit: q.fotopas || '', bg: q.fotoachtergrond || '', focus: q.fotofocus || '', start: +q.fotostart || 0, kwibus: !!q.kwibusopfoto, answers: opts, vote, map, place: q.naam || '', correct: map ? toMap(q.plaats, MAPS[map]) : vote ? [] : isEst ? Number(q.goed) : opts.indexOf(q.goed),
-      est: isEst ? { unit: q.eenheid || '', year: !!q.jaartal, exact } : null, limit: Number(q.tijd) || (isEst ? Number(data.tijdPerInschatting) || 30 : 0) };
+      fit: q.fotopas || '', bg: q.fotoachtergrond || '', focus: q.fotofocus || '', start: +q.fotostart || 0, kwibus: !!q.kwibusopfoto, answers: opts, vote, map, place: q.naam || '', txt, zoom: Number(q.zoom) || 0, zoomAt: q.zoomplek || '50% 50%', correct: txt ? q.goed : map ? toMap(q.plaats, MAPS[map]) : vote ? [] : isEst ? Number(q.goed) : opts.indexOf(q.goed),
+      est: isEst ? { unit: q.eenheid || '', year: !!q.jaartal, exact } : null, limit: Number(q.tijd) || (isEst || txt ? Number(data.tijdPerInschatting) || 30 : 0) };
   });
   for (const p of playerList()) { p.score = 0; p.streak = 0; p.best = 0; p.answers = {}; }
   game.qi = -1;
@@ -582,6 +585,7 @@ function renderQ() {
     card.classList.toggle('contain', q.fit === 'heel' || /\.svg$/i.test(q.img)); // vlag, fles e.d. helemaal laten zien
   }
   scr.classList.toggle('has-img', !!q.img);
+  zoomPhoto(q);
 
   if (game.phase === 'intro') {
     $('#m-intro').hidden = !!q.img;
@@ -595,8 +599,8 @@ function renderQ() {
   }
 
   const reveal = game.phase === 'reveal';
-  $('#answers').classList.toggle('est', !!q.est || q.vote || q.map);
-  $('#answers').innerHTML = q.map ? '<div class="ans a2"><span>📍 Prik de plek op je telefoon</span></div>' : q.vote ? voteBox(q, reveal) : q.est ? estBox(q, reveal) : q.answers.map((t, i) => {
+  $('#answers').classList.toggle('est', !!q.est || !!q.txt || q.vote || q.map);
+  $('#answers').innerHTML = q.map ? '<div class="ans a2"><span>📍 Prik de plek op je telefoon</span></div>' : q.vote ? voteBox(q, reveal) : q.est || q.txt ? estBox(q, reveal) : q.answers.map((t, i) => {
     const cls = reveal ? (i === q.correct ? 'correct' : 'dim') : '';
     return `<div class="ans a${i} ${cls}" style="${reveal ? 'animation:none' : ''}">${shapeSVG(i)}<span>${esc(t)}</span>${reveal && i === q.correct ? '<span class="stamp">✓</span>' : ''}</div>`;
   }).join('');
@@ -613,10 +617,10 @@ function renderQ() {
     return;
   }
 
-  $('#chart').classList.toggle('est', !!q.est || q.vote);
+  $('#chart').classList.toggle('est', !!q.est || !!q.txt || q.vote);
   if (q.map) { renderMapResult(q); renderFoot(q); return; }
   if (q.vote) { renderVoteResult(q); renderFoot(q); return; }
-  const exact = q.est && q.est.exact;
+  const exact = !!q.txt || (q.est && q.est.exact); // zelf ingevuld, maar gewoon goed of fout
   if (q.est && !exact) { renderEstResult(q); renderFoot(q); return; }
 
   // uitslag
@@ -654,6 +658,20 @@ function renderQ() {
   if (!q.kwibus) { mountMascot($('#m-r'), mood); setMood($('#m-r'), mood); }
   renderFoot(q);
   if (correct > 0) Sound.reveal(); else Sound.sad();
+}
+/* zoomvraag: begint heel dichtbij en zoomt tijdens de vraag langzaam uit; bij de uitslag zie je alles */
+function zoomPhoto(q) {
+  for (const img of [$('#q-photo img'), $('#intro-photo img')]) {
+    img.getAnimations().forEach((a) => a.cancel());
+    const card = img.closest('.photo-card');
+    card.classList.toggle('zoom', !!q.zoom);
+    img.style.transformOrigin = q.zoom ? q.zoomAt : '';
+    img.style.transform = q.zoom && game.phase === 'intro' ? `scale(${q.zoom})` : '';
+    if (!q.zoom || game.phase !== 'question') continue;
+    const total = limitOf(q) * 1000, steps = 24;
+    const move = img.animate(Array.from({ length: steps + 1 }, (_, i) => ({ transform: `scale(${q.zoom ** (1 - i / steps)})` })), { duration: total * 0.8, fill: 'both' });
+    move.currentTime = Math.max(0, total - (game.qDeadline - Date.now())); // ook goed na verversen
+  }
 }
 function renderFoot(q) {
   $('#weetje').innerHTML = q.fact ? `<b>Wist je dat?</b> ${esc(q.fact)}` : '<b>Op naar de volgende!</b>';
@@ -706,16 +724,19 @@ function renderVoteResult(q) {
 }
 /* ---------- inschattingsvraag ---------- */
 function estBox(q, reveal) {
+  if (q.txt) return reveal ? `<div class="ans a3 correct" style="animation:none"><span>${esc(q.correct)}</span><span class="stamp">✓</span></div>` : '<div class="ans a2"><span>✍️ Typ het op je telefoon (spelfouten mogen)</span></div>';
   return reveal
     ? `<div class="ans a3 correct" style="animation:none"><span>${esc(fmtEst(q.correct, q.est))}</span><span class="stamp">✓</span></div>`
     : `<div class="ans a2"><span>✍️ Vul je ${q.est.exact ? 'antwoord' : 'inschatting'} in op je telefoon${q.est.unit ? ` (${esc(q.est.unit)})` : ''}</span></div>`;
 }
 // zelf ingevuld: welke antwoorden kwamen het vaakst voor?
 function givenAnswers(q, players) {
-  const n = new Map();
-  for (const p of players) { const a = p.answers[game.qi]; if (a) n.set(a.c, (n.get(a.c) || 0) + 1); }
+  const n = new Map(), seen = {};
+  // getypt: alle goede samen, en foute antwoorden die hetzelfde klinken ook
+  const same = (a) => { if (!q.txt) return a.c; if (a.ok) return q.correct; const k = soundKey(a.c) || a.c; return (seen[k] ??= a.c); };
+  for (const p of players) { const a = p.answers[game.qi]; if (a) n.set(same(a), (n.get(same(a)) || 0) + 1); }
   const top = [...n].sort((a, b) => (b[0] === q.correct) - (a[0] === q.correct) || b[1] - a[1]).slice(0, 4);
-  return top.length ? `<ol class="est-top given">${top.map(([c, k]) => `<li class="${c === q.correct ? 'ok' : ''}"><span class="nm">${fmtNum(c, q.est.year)}${c === q.correct ? ' ✓' : ''}</span><b>${k}×</b></li>`).join('')}</ol>` : '';
+  return top.length ? `<ol class="est-top given">${top.map(([c, k]) => `<li class="${c === q.correct ? 'ok' : ''}"><span class="nm">${q.txt ? esc(c) : fmtNum(c, q.est.year)}${c === q.correct ? ' ✓' : ''}</span><b>${k}×</b></li>`).join('')}</ol>` : '';
 }
 function renderEstResult(q) {
   const list = playerList().map((p) => ({ name: p.name, a: p.answers[game.qi] })).filter((x) => x.a)

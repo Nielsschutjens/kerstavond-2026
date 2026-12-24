@@ -715,6 +715,24 @@
       "fotobron": "Bernard Gagnon · CC BY-SA 3.0 · Wikimedia Commons",
       "tijd": 30,
       "plek": 53
+    },
+    {
+      "vraag": "Welk kasteel is dit?",
+      "goed": "Leliënhuyze",
+      "ookgoed": [
+        "Leliehuis",
+        "Lelieheuze"
+      ],
+      "soort": "typen",
+      "naam": "Leliënhuyze",
+      "categorie": "Den Bosch",
+      "weetje": "Dit kasteel lijkt oud, maar is van rond 2000. 🏰",
+      "afbeelding": "assets/fotos/q55-torens.jpg",
+      "zoom": 9,
+      "zoomplek": "28% 44%",
+      "fotobron": "Meegestuurd door de eigenaar, maker onbekend",
+      "tijd": 30,
+      "plek": 26
     }
   ],
   "reserve": [

@@ -452,3 +452,22 @@ const TEXTS = {
   fout: ["Oei… dat was 'm niet 🙈", 'Nope! Zelfs het rendier wist het 🦌', 'Au. Dat deed pijn aan de kerstboom 🌲', 'Fout! Maar je ziet er wel leuk uit 😇', 'Hmm… gokken is ook een vak 🎲', 'Kerstbal! Net mis 🎄', 'Helaas pindakaas, kerstversie 🥜'],
   telaat: ['Te laat! Was je kerstkransjes aan het eten? 🍩', 'Zzz… de tijd was op 😴', 'Te traag, slak met een kerstmuts 🐌'],
 };
+
+/* Zelf een woord typen: spelfouten mogen. Eerst alles op klank gelijk maken (y/ij/ei = i, z = s, geen accenten), daarna mogen er nog een paar letters fout zijn. */
+function soundKey(s) {
+  return String(s).toLowerCase().normalize('NFD').replace(/[^a-z ]/g, '').replace(/\b(kasteel|het|de|dit|is|huis(?= ))\b/g, '').replace(/ /g, '')
+    .replace(/eij|ij|ei|y/g, 'i').replace(/ie/g, 'i').replace(/z/g, 's').replace(/(.)\1+/g, '$1').replace(/e$/, '');
+}
+function letterDiff(a, b) {
+  let row = [...Array(b.length + 1).keys()];
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    row = next;
+  }
+  return row[b.length];
+}
+function wordOk(typed, good) {
+  const t = soundKey(typed);
+  return !!t && good.some((g) => { const k = soundKey(g); return letterDiff(t, k) <= (k.length >= 8 ? 2 : k.length >= 5 ? 1 : 0); });
+}

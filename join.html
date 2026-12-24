@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Rubik+Doodle+Shadow&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=55">
+  <link rel="stylesheet" href="assets/style.css?v=56">
 </head>
 <body class="player">
   <header>
@@ -63,6 +63,12 @@
       <p class="map-hint">🔍 Zoom met twee vingers</p>
       <button class="btn green big" type="button" id="map-btn" disabled>Tik op de kaart</button>
     </div>
+    <form class="est-form" id="txt" autocomplete="off" novalidate hidden>
+      <label for="txt-input">Jouw antwoord</label>
+      <input class="field" id="txt-input" type="text" maxlength="40" placeholder="Typ hier…" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="send">
+      <div class="est-show" style="font-size:1.1em">Spelfouten mogen 😉</div>
+      <button class="btn green big" type="submit" id="txt-btn" disabled>Verstuur! 🎯</button>
+    </form>
     <form class="est-form" id="est" autocomplete="off" novalidate hidden>
       <label for="est-input">Jouw <span id="est-word">inschatting</span> <span id="est-unit"></span></label>
       <input class="field pin-field" id="est-input" inputmode="numeric" pattern="[0-9]*" maxlength="12" placeholder="?" enterkeyhint="send">
@@ -80,7 +86,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.js"></script>
-  <script src="assets/common.js?v=55"></script>
-  <script src="assets/join.js?v=55"></script>
+  <script src="assets/common.js?v=56"></script>
+  <script src="assets/join.js?v=56"></script>
 </body>
 </html>
