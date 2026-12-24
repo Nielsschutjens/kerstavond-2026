@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Rubik+Doodle+Shadow&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=59">
+  <link rel="stylesheet" href="assets/style.css?v=60">
 </head>
 <body class="player">
   <header>
@@ -71,6 +71,7 @@
     </form>
     <form class="est-form" id="est" autocomplete="off" novalidate hidden>
       <label for="est-input">Jouw <span id="est-word">inschatting</span> <span id="est-unit"></span></label>
+      <p class="est-tip" id="est-tip"></p>
       <input class="field pin-field" id="est-input" inputmode="numeric" pattern="[0-9]*" maxlength="12" placeholder="?" enterkeyhint="send">
       <div class="est-show" id="est-show"></div>
       <button class="btn green big" type="submit" id="est-btn" disabled>Verstuur! 🎯</button>
@@ -86,7 +87,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.js"></script>
-  <script src="assets/common.js?v=59"></script>
-  <script src="assets/join.js?v=59"></script>
+  <script src="assets/common.js?v=60"></script>
+  <script src="assets/join.js?v=60"></script>
 </body>
 </html>

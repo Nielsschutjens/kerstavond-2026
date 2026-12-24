@@ -39,6 +39,8 @@ Per vraag:
 
 Bij `"soort": "inschatting"` typen de spelers zelf een getal. Zet bij `goed` een heel getal, laat `fout` weg en geef een `eenheid` (bijv. `"meter"`) of `"jaartal": true`. Spelers krijgen 30 seconden (`tijdPerInschatting`).
 
+Bij een inschatting kan ook een `tip`, bijvoorbeeld `"denk in honderden gemeenten (3 cijfers)"`. Die staat op het grote scherm en op de telefoon. Zonder `tip` moeten mensen echt gissen, zoals bij de kerstballen in de baard.
+
 Bij `"soort": "invullen"` typen de spelers ook zelf een getal, maar telt alleen precies goed (met punten voor snelheid, net als bij een gewone vraag). Gebruik dit voor bijvoorbeeld een som.
 
 Bij `"soort": "typen"` typen de spelers zelf een woord. Spelfouten mogen: het antwoord wordt op klank vergeleken en er mogen een paar letters fout zijn. Extra schrijfwijzen zet je in `ookgoed`. Met `mild: ["Kuip", "Feyenoord"]` is alles goed waarin een woord staat dat daar een beetje op lijkt.

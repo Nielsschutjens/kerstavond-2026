@@ -296,7 +296,7 @@ function renderQuestion(changed) {
     if (st.map) { const m = MAPS[st.map], img = $('#map-box img'); img.src = m.img; img.alt = m.alt; $('#map-box').style.setProperty('--ar', m.ar); resetMap(); }
     else if (st.vote) $('#vote').innerHTML = st.pl.slice().sort((a, b) => a[1].localeCompare(b[1])).map((p) => `<button type="button" data-id="${esc(p[0])}">${esc(p[1])}${p[0] === me.id ? ' (ik)' : ''}</button>`).join('');
     else if (st.txt) { $('#txt-input').value = ''; $('#txt-btn').disabled = true; }
-    else if (st.est) { $('#est-input').value = estText = ''; estComma = false; $('#est-word').textContent = st.est.exact ? 'antwoord' : 'inschatting'; $('#est-unit').textContent = st.est.unit ? `(${st.est.unit})` : ''; showEst(); }
+    else if (st.est) { $('#est-input').value = estText = ''; estComma = false; $('#est-word').textContent = st.est.exact ? 'antwoord' : 'inschatting'; $('#est-unit').textContent = st.est.unit ? `(${st.est.unit})` : ''; const tip = st.est.tip || ''; $('#est-tip').textContent = tip && `💡 ${tip[0].toUpperCase()}${tip.slice(1)}`; $('#est-tip').hidden = !tip; showEst(); }
     else $('#pad').innerHTML = ANSWERS.map((a, i) => `<button class="${a.cls}" data-c="${i}" aria-label="${a.name}">${shapeSVG(i)}</button>`).join('');
     show('p-q');
   }

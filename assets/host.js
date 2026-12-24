@@ -314,7 +314,7 @@ function startGame() {
     if (q.afbeelding) preload(q.afbeelding); // alvast laden
     return { text: q.vraag, cat: q.categorie || '', fact: q.weetje || '', img: q.afbeelding || '',
       fit: q.fotopas || '', bg: q.fotoachtergrond || '', focus: q.fotofocus || '', start: +q.fotostart || 0, kwibus: !!q.kwibusopfoto, answers: opts, vote, map, place: q.naam || '', txt, mild: q.mild || null, zoom: Number(q.zoom) || 0, wide: !!q.fotobreed, zoomAt: q.zoomplek || '50% 50%', correct: txt ? q.goed : map ? toMap(q.plaats, MAPS[map]) : vote ? [] : isEst ? Number(q.goed) : opts.indexOf(q.goed),
-      est: isEst ? { unit: q.eenheid || '', year: !!q.jaartal, exact } : null, limit: Number(q.tijd) || (isEst || txt ? Number(data.tijdPerInschatting) || 30 : 0) };
+      est: isEst ? { unit: q.eenheid || '', year: !!q.jaartal, exact, tip: q.tip || '' } : null, limit: Number(q.tijd) || (isEst || txt ? Number(data.tijdPerInschatting) || 30 : 0) };
   });
   for (const p of playerList()) { p.score = 0; p.streak = 0; p.best = 0; p.answers = {}; }
   game.qi = -1;
@@ -727,6 +727,7 @@ function estBox(q, reveal) {
   if (q.txt) return reveal ? `<div class="ans a3 correct" style="animation:none"><span>${esc(q.correct)}</span><span class="stamp">✓</span></div>` : '<div class="ans a2"><span>✍️ Typ het op je telefoon (spelfouten mogen)</span></div>';
   return reveal
     ? `<div class="ans a3 correct" style="animation:none"><span>${esc(fmtEst(q.correct, q.est))}</span><span class="stamp">✓</span></div>`
+    : q.est.tip ? `<div class="ans a2"><span>✍️ Typ op je telefoon · ${esc(q.est.tip)}</span></div>`
     : `<div class="ans a2"><span>✍️ Vul je ${q.est.exact ? 'antwoord' : 'inschatting'} in op je telefoon${q.est.unit ? ` (${esc(q.est.unit)})` : ''}</span></div>`;
 }
 // zelf ingevuld: welke antwoorden kwamen het vaakst voor?
