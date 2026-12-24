@@ -7,12 +7,21 @@
 const TEST = (new URLSearchParams(location.search).get('test') || '').trim().toLowerCase();
 const SAVE_KEY = TEST ? 'kerstquiz-host-test' : 'kerstquiz-host';
 const INTRO_MS = 4000;
-const UITLEG_MS = 9000; // eerst even uitleg bij een uitzoomvraag of stemvraag
+const UITLEG_MS = 9000; // eerst even uitleg: altijd bij een uitzoomvraag of stemvraag, verder alleen bij de eerste vraag van elke soort
 const UITLEG = {
   zoom: [['🔍', 'De foto begint heel dichtbij en zoomt langzaam uit'], ['⚡', 'Hoe sneller je het goed hebt, hoe meer punten'], ['☝️', 'Je hebt maar één kans, dus gok niet te snel!']],
   vote: [['🗳️', 'Stem op je telefoon op iemand uit de groep'], ['🏆', 'De 5 namen met de meeste stemmen leveren punten op'], ['💰', 'Hoe hoger jouw keuze eindigt, hoe meer punten']],
+  gewoon: [['👆', 'Kies het goede antwoord op je telefoon'], ['⚡', 'Hoe sneller je het goed hebt, hoe meer punten'], ['⭐', 'Je kunt per vraag 1000 punten verdienen']],
+  typen: [['✍️', 'Typ zelf het antwoord op je telefoon'], ['😉', 'Spelfouten mogen, maar je hebt één kans'], ['⚡', 'Hoe sneller je het goed hebt, hoe meer punten']],
+  schat: [['🤔', 'Schat het getal en typ het op je telefoon'], ['🎯', 'Hoe dichterbij, hoe meer punten'], ['🐢', 'Snelheid telt niet, dus denk rustig na']],
+  kaart: [['📍', 'Prik de plek op de kaart op je telefoon'], ['🎯', 'Hoe dichterbij, hoe meer punten'], ['🐢', 'Snelheid telt niet, dus zoom gerust in']],
+  som: [['🧮', 'Reken het uit en typ het op je telefoon'], ['✅', 'Alleen precies goed levert punten op'], ['⚡', 'Hoe sneller je het goed hebt, hoe meer punten']],
 };
-const uitlegOf = (q) => (q.zoom ? UITLEG.zoom : q.vote ? UITLEG.vote : null);
+const soortOf = (q) => (q.zoom ? 'zoom' : q.vote ? 'vote' : q.map ? 'kaart' : q.txt ? 'typen' : q.est ? (q.est.exact ? 'som' : 'schat') : 'gewoon');
+function uitlegOf(q) {
+  const k = soortOf(q);
+  return k === 'zoom' || k === 'vote' || game.questions.find((x) => soortOf(x) === k) === q ? UITLEG[k] : null;
+}
 const introMs = (q) => (uitlegOf(q) ? UITLEG_MS : INTRO_MS);
 const tabId = uid();
 
@@ -619,7 +628,7 @@ function renderQ() {
 
   const reveal = game.phase === 'reveal';
   $('#answers').classList.toggle('est', !!q.est || !!q.txt || q.vote || q.map);
-  $('#answers').innerHTML = q.map ? '<div class="ans a2"><span>📍 Prik de plek op je telefoon</span></div>' : q.vote ? voteBox(q, reveal) : q.est || q.txt ? estBox(q, reveal) : q.answers.map((t, i) => {
+  $('#answers').innerHTML = q.map ? '<div class="ans a2"><span>📍 Prik op je telefoon · hoe dichterbij, hoe meer punten</span></div>' : q.vote ? voteBox(q, reveal) : q.est || q.txt ? estBox(q, reveal) : q.answers.map((t, i) => {
     const cls = reveal ? (i === q.correct ? 'correct' : 'dim') : '';
     return `<div class="ans a${i} ${cls}" style="${reveal ? 'animation:none' : ''}">${shapeSVG(i)}<span>${esc(t)}</span>${reveal && i === q.correct ? '<span class="stamp">✓</span>' : ''}</div>`;
   }).join('');
@@ -708,12 +717,12 @@ function renderMapResult(q) {
   let lines = '', pins = '', tags = '';
   [byX.slice(0, half), byX.slice(half)].forEach((side, right) => {
     side.sort((x, y) => x.a.c[1] - y.a.c[1]);
-    const row = Math.min(54, H / Math.max(1, half)), top = (H - row * side.length) / 2, fs = Math.min(m.ar > 1 ? 19 : 23, row * .5);
+    const row = Math.min(54, H / Math.max(1, half)), top = (H - row * side.length) / 2, fs = Math.min(m.ar > 1 ? 19 : 21, row * .4);
     side.forEach((x, i) => {
       const [px, py] = at(x.a.c), cy = top + row * (i + .5), best = x.a.dist === list[0].a.dist;
       lines += `<line x1="${right ? W - col : col}" y1="${cy}" x2="${px}" y2="${py}" class="${best ? 'best' : ''}"/>`;
       pins += `<circle cx="${px}" cy="${py}" r="6.5" class="${best ? 'best' : ''}"/>`;
-      tags += `<foreignObject x="${right ? W - col : 0}" y="${cy - row * .44}" width="${col}" height="${row * .88}"><div class="map-tag ${best ? 'best' : ''}" style="font-size:${fs}px"><span class="nm">${esc(x.name)}</span><b>${fmtDist(x.a.dist, MAPS[q.map])}</b></div></foreignObject>`;
+      tags += `<foreignObject x="${right ? W - col : 0}" y="${cy - row * .44}" width="${col}" height="${row * .88}"><div class="map-tag ${best ? 'best' : ''}" style="font-size:${fs}px"><span class="nm">${esc(x.name)}</span><span class="km">${fmtDist(x.a.dist, MAPS[q.map])}<b>+${x.a.pts}</b></span></div></foreignObject>`;
     });
   });
   const [cx, cy] = at(q.correct), left = q.correct[0] > 600;

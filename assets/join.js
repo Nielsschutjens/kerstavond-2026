@@ -273,7 +273,7 @@ function renderLobby() {
   $('#other-name').onclick = changeName;
 }
 function renderIntro() {
-  showWait(`Vraag ${st.qi + 1} van ${st.qn}`, `Kijk naar het grote scherm… 👀<br>${st.map ? 'Straks prik je op de kaart!' : st.vote ? 'Straks stem je op iemand!<br>🏆 De top 5 met de meeste stemmen levert punten op' : st.txt ? 'Straks typ je zelf het antwoord!<br>⚡ Sneller is meer punten, maar je hebt één kans' : st.est ? 'Straks typ je zelf een getal!' : 'De knoppen komen zo!'}`, null,
+  showWait(`Vraag ${st.qi + 1} van ${st.qn}`, `Kijk naar het grote scherm… 👀<br>${st.map ? 'Straks prik je op de kaart!<br>🎯 Hoe dichterbij, hoe meer punten' : st.vote ? 'Straks stem je op iemand!<br>🏆 De top 5 met de meeste stemmen levert punten op' : st.txt ? 'Straks typ je zelf het antwoord!<br>⚡ Sneller is meer punten, maar je hebt één kans' : st.est ? `Straks typ je zelf een getal!<br>${st.est.exact ? '⚡ Sneller is meer punten' : '🎯 Hoe dichterbij, hoe meer punten'}` : 'De knoppen komen zo!'}`, null,
     `<p class="big-msg" style="font-size:1.3em">${pick(['Maak je klaar!', 'Vingers warm? 🖐️', 'Daar gaan we!', 'Focus! 🧠'])}</p>`);
 }
 function answeredNow() {

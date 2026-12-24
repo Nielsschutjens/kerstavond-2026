@@ -431,7 +431,7 @@
       "fotobron": "Damine178 · CC BY-SA 4.0 · Wikimedia Commons",
       "fotopas": "heel",
       "fotoachtergrond": "#73645a",
-      "plek": 36
+      "plek": 34
     },
     {
       "vraag": "Wat heeft een van de engelen op de Sint-Jan in zijn hand?",
@@ -625,7 +625,7 @@
       "fotoachtergrond": "#c6ecff",
       "fotobron": "Lencer · CC BY-SA 3.0 · Wikimedia Commons",
       "tijd": 30,
-      "plek": 24
+      "plek": 23
     },
     {
       "vraag": "Waar ligt het dorp Kwadendamme?",
@@ -676,7 +676,7 @@
       "afbeelding": "assets/fotos/q53-binnenplaats.jpg",
       "fotobron": "R Annokkeé · Google Maps",
       "tijd": 30,
-      "plek": 34
+      "plek": 36
     },
     {
       "vraag": "Waar op de wereld ligt dit wereldwonder?",
@@ -762,6 +762,22 @@
         "Feyenoord",
         "Feijenoord"
       ]
+    },
+    {
+      "vraag": "Waar op de wereld staan deze beelden?",
+      "naam": "Paaseiland",
+      "goed": "Op Paaseiland",
+      "soort": "kaart",
+      "kaart": "wereld",
+      "plaats": [
+        -27.12,
+        -109.35
+      ],
+      "categorie": "Topografie",
+      "weetje": "Het eiland hoort bij Chili, maar ligt er zo'n 3500 km vandaan. 🗿",
+      "afbeelding": "assets/fotos/q58-beelden.jpg",
+      "tijd": 30,
+      "plek": 30
     }
   ],
   "reserve": [

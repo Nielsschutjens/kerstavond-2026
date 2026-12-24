@@ -588,8 +588,10 @@ body.player:has(#p-join.on) header { display: none; }
 .map-res .place circle { fill: #fff; stroke: var(--xred); stroke-width: 5; }
 .map-res .place .dot { fill: var(--xred); stroke: none; }
 .map-res .place text { font-weight: 600; font-size: 27px; fill: var(--xred); stroke: #fff; stroke-width: 6px; paint-order: stroke; }
-.map-tag { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: .4em; padding: 0 .5em; background: #fff; border: 2px solid var(--ink); border-radius: 8px; font-weight: 600; line-height: 1; white-space: nowrap; }
-.map-tag .nm { overflow: hidden; text-overflow: ellipsis; line-height: 1.25; }
+.map-tag { height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 0 .5em; background: #fff; border: 2px solid var(--ink); border-radius: 8px; font-weight: 600; line-height: 1; white-space: nowrap; }
+.map-tag .nm { overflow: hidden; text-overflow: ellipsis; line-height: 1.15; }
+.map-tag .km { display: flex; justify-content: space-between; font-size: .92em; line-height: 1.1; }
+.map-tag .km b { color: var(--xgreen); }
 .map-tag.best { background: #d3f9d8; }
 /* de kaart zelf: lijst precies om de kaart heen, geen lege randen */
 .photo-card:has(img[src$="nederland.svg"]) { width: auto !important; max-width: 100%; aspect-ratio: .885; align-self: center; margin-inline: auto; flex-grow: 0 !important; }
