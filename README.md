@@ -39,7 +39,7 @@ Per vraag:
 
 Bij `"soort": "inschatting"` typen de spelers zelf een getal. Zet bij `goed` een heel getal, laat `fout` weg en geef een `eenheid` (bijv. `"meter"`) of `"jaartal": true`. Spelers krijgen 30 seconden (`tijdPerInschatting`).
 
-Bij een inschatting kan ook een `tip`, bijvoorbeeld `"denk in honderden gemeenten (3 cijfers)"`. Die staat op het grote scherm en op de telefoon. Zonder `tip` moeten mensen echt gissen, zoals bij de kerstballen in de baard.
+Bij een inschatting kan ook een `tip`, voor als niet duidelijk is hoe je het getal opschrijft, bijvoorbeeld `"in centen, dus 1 euro is 100"`. Die staat op het grote scherm en op de telefoon.
 
 Bij `"soort": "invullen"` typen de spelers ook zelf een getal, maar telt alleen precies goed (met punten voor snelheid, net als bij een gewone vraag). Gebruik dit voor bijvoorbeeld een som.
 

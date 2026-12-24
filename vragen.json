@@ -94,7 +94,7 @@
       "afbeelding": "assets/fotos/q33-te-koop.jpg",
       "fotobron": "Michiel1972 · CC BY-SA 3.0 · Wikimedia Commons",
       "plek": 42,
-      "tip": "denk in honderdduizenden euro's (6 cijfers)"
+      "tip": "typ het hele bedrag met alle nullen"
     },
     {
       "vraag": "Wie won op de Winterspelen 2026 goud op de 1000 meter schaatsen bij de vrouwen?",
@@ -148,8 +148,7 @@
       "fotobron": "Chris Darling · CC BY 2.0 · Wikimedia Commons",
       "fotopas": "heel",
       "fotoachtergrond": "#8fbbe0",
-      "plek": 3,
-      "tip": "denk in tientallen meters (2 cijfers)"
+      "plek": 3
     },
     {
       "vraag": "Wie gaf de rustshow van de Super Bowl in februari 2026?",
@@ -198,7 +197,7 @@
       "afbeelding": "assets/fotos/q37-benzineoorlog.jpg",
       "fotobron": "Ron Kroon (Anefo) · CC0 · Wikimedia Commons",
       "plek": 22,
-      "tip": "denk in honderden centen (3 cijfers)"
+      "tip": "in centen, dus 1 euro is 100"
     },
     {
       "vraag": "Hoe lang duurde de kortste oorlog ooit, tussen Engeland en Zanzibar (1896)?",
@@ -216,16 +215,14 @@
     },
     {
       "vraag": "Hoeveel cadeaus krijg je in totaal in het kerstliedje 'The Twelve Days of Christmas'?",
-      "goed": "364",
-      "fout": [
-        "78",
-        "144",
-        "300"
-      ],
+      "goed": 364,
       "categorie": "Kerst",
       "weetje": "Elke dag komen alle cadeaus van de vorige dagen opnieuw. Dat is bijna één voor elke dag van het jaar!",
       "afbeelding": "assets/fotos/q13-kerstballen.gif",
-      "fotobron": "Oxana59 · CC0 · Wikimedia Commons"
+      "fotobron": "Oxana59 · CC0 · Wikimedia Commons",
+      "soort": "inschatting",
+      "eenheid": "cadeaus",
+      "plek": 55
     },
     {
       "vraag": "Welk land schenkt Londen elk jaar de grote kerstboom op Trafalgar Square?",
@@ -248,8 +245,7 @@
       "weetje": "Dat zijn er precies evenveel als in 2025. 🇳🇱",
       "afbeelding": "assets/fotos/q32-stadhuis.jpg",
       "fotobron": "Havang(nl) · CC0 · Wikimedia Commons",
-      "plek": 27,
-      "tip": "denk in honderden gemeenten (3 cijfers)"
+      "plek": 27
     },
     {
       "vraag": "Welk land heeft de meeste tijdzones?",
@@ -265,16 +261,14 @@
     },
     {
       "vraag": "Hoeveel gouden medailles won Nederland op de Winterspelen van 2026?",
-      "goed": "10",
-      "fout": [
-        "6",
-        "8",
-        "12"
-      ],
+      "goed": 10,
       "categorie": "Sport · 2026",
       "weetje": "Dat is een record! Nederland won 10 goud, 7 zilver en 3 brons. Daarmee werd het derde in de medaillespiegel.",
       "afbeelding": "assets/fotos/q16-goudstaaf.jpg",
-      "fotobron": "Szaaman · publiek domein · Wikimedia Commons"
+      "fotobron": "Szaaman · publiek domein · Wikimedia Commons",
+      "soort": "inschatting",
+      "eenheid": "medailles",
+      "plek": 6
     },
     {
       "vraag": "Hoeveel doelpunten vielen er in totaal op het WK voetbal van 2026?",
@@ -285,8 +279,7 @@
       "weetje": "Een record. Er waren dan ook 104 wedstrijden. ⚽",
       "afbeelding": "assets/fotos/q35-wk-oranje.jpg",
       "fotobron": "elisfkc3 · CC BY-SA 4.0 · Wikimedia Commons",
-      "plek": 38,
-      "tip": "denk in honderden doelpunten (3 cijfers)"
+      "plek": 38
     },
     {
       "vraag": "Welke film won in maart 2026 de Oscar voor beste film?",
@@ -336,8 +329,7 @@
       "weetje": "Het dorp ligt bij Rovaniemi, op de poolcirkel. 🦌",
       "afbeelding": "assets/fotos/q31-kerstmandorp.jpg",
       "fotobron": "Romano Ando · publiek domein · Wikimedia Commons",
-      "plek": 32,
-      "tip": "denk in duizenden kilometers (4 cijfers)"
+      "plek": 31
     },
     {
       "vraag": "Op welke planeet duurt een dag langer dan een jaar?",
@@ -366,16 +358,14 @@
     },
     {
       "vraag": "In welk jaar werd de allereerste kerstkaart verstuurd?",
-      "goed": "1843",
-      "fout": [
-        "1793",
-        "1893",
-        "1923"
-      ],
+      "goed": 1843,
       "categorie": "Kerst",
       "weetje": "De Engelsman Henry Cole bedacht hem. Hij had geen tijd om al zijn kerstbrieven te schrijven.",
       "afbeelding": "assets/fotos/q22-kerstkaarten.jpg",
-      "fotobron": "Annie Spratt · CC0 · Wikimedia Commons"
+      "fotobron": "Annie Spratt · CC0 · Wikimedia Commons",
+      "soort": "inschatting",
+      "jaartal": true,
+      "plek": 35
     },
     {
       "vraag": "Van hoeveel gestolen fietsen werd in 2025 aangifte gedaan in Nederland?",
@@ -386,8 +376,7 @@
       "weetje": "Het aantal stijgt al vier jaar op rij. 🚲",
       "afbeelding": "assets/fotos/q34-fietswiel.jpg",
       "fotobron": "Kristian Ovaska · CC BY-SA 2.5 · Wikimedia Commons",
-      "plek": 18,
-      "tip": "denk in tienduizenden fietsen (5 cijfers)"
+      "plek": 18
     },
     {
       "vraag": "Je reist over land van Noorwegen naar Polen. Door hoeveel andere landen moet je minimaal?",
@@ -434,8 +423,7 @@
       "weetje": "Om precies te zijn 39,4 graden in Ell in Limburg, op 26 juni. 🥵",
       "afbeelding": "assets/fotos/q36-hond-in-badje.jpg",
       "fotobron": "Laura · CC BY 2.0 · Wikimedia Commons",
-      "plek": 9,
-      "tip": "denk in tientallen graden (2 cijfers)"
+      "plek": 9
     },
     {
       "vraag": "Feyenoord won in 2002 de UEFA Cup. Waar werd de finale gespeeld?",
@@ -479,7 +467,7 @@
       "fotopas": "heel",
       "fotoachtergrond": "#2b2d42",
       "plek": 51,
-      "tip": "denk in honderden miljoenen (3 cijfers)"
+      "tip": "in miljoenen, dus 5 is 5 miljoen"
     },
     {
       "vraag": "Wat voor crimineels heeft Binkie al in zijn korte leven gedaan?",
@@ -612,8 +600,7 @@
       "fotoachtergrond": "#1f3b3d",
       "afbeelding": "assets/fotos/q47-dartbord.jpg",
       "fotobron": "Acabashi · CC BY-SA 4.0 · Wikimedia Commons",
-      "plek": 47,
-      "tip": "een getal van 2 cijfers"
+      "plek": 47
     },
     {
       "vraag": "Wie wordt vanavond het meest dronken?",
