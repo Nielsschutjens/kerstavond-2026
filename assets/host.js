@@ -864,27 +864,49 @@ function renderPodium(final) {
     el.classList.toggle('shown', final || (cls === 'p3' && game.podiumStep >= 1) || (cls === 'p2' && game.podiumStep >= 2) || (cls === 'p1' && game.podiumStep >= 3));
   }
   podiumButton();
-  if (final) {
+  const all = game.podiumStep >= 4;
+  $('#s-podium').classList.toggle('all', all);
+  $('#podium-end').hidden = !all;
+  $('#ranks').innerHTML = '';
+  if (all) {
+    $('#podium-title').textContent = 'De hele ranglijst 📊';
+    renderRanks(r);
+  } else if (final) {
     $('#podium-title').textContent = r[0] ? `🎉 ${r[0].name} wint de Kerstavond Quiz! 🎉` : 'Klaar! 🎉';
     setMood($('#m-podium'), 'cheer');
-    $('#rest').innerHTML = r.slice(3, 10).map((p) => `${p.rank}. ${esc(p.name)} (${p.score})`).join(' · ');
-    $('#podium-end').hidden = false;
   } else {
     const now = PODIUM.find((s) => s.step === game.podiumStep); // de plek die net bekend is
     $('#podium-title').textContent = now ? `${now.step === 1 ? '🥉' : '🥈'} ${r[now.pos]?.name || '…niemand! 🤷'}!` : 'Tijd voor de prijzen! 🎁';
     setMood($('#m-podium'), 'happy');
-    $('#rest').textContent = '';
-    $('#podium-end').hidden = true;
   }
+}
+// iedereen als staaf: de hoogte klopt precies met het aantal punten (vanaf 0), dus je ziet hoe groot de verschillen zijn
+function renderRanks(r) {
+  const box = $('#ranks');
+  const W = 1180, H = Math.round(W * box.clientHeight / (box.clientWidth || 1)) || 480, top = 30;
+  const names = r.map((p) => `${p.rank}. ${p.name.length > 17 ? p.name.slice(0, 16).trim() + '…' : p.name}`);
+  const slant = (s, size) => s.length * size * .43; // hoe ver een schuine naam naar links en naar onder steekt
+  let col = Math.min(130, (W - 90) / Math.max(1, r.length));
+  const fn = Math.min(21, col * .4), left = Math.max(20, ...names.map((s, i) => slant(s, fn) + 14 - col * (i + .5)));
+  col = Math.min(col, (W - left - 10) / Math.max(1, r.length));
+  const x0 = Math.max(left, (W - col * r.length) / 2), max = Math.max(1, ...r.map((p) => p.score));
+  const base = H - Math.max(60, ...names.map((s) => slant(s, fn))) - 26, fs = Math.min(21, col * .32);
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${r.map((p, i) => {
+    const h = p.score / max * (base - top), x = x0 + col * (i + .5), w = col * .76, wait = ((r.length - 1 - i) * .07).toFixed(2);
+    return `<rect class="stave r${p.rank}" style="animation-delay:${wait}s" x="${x - w / 2}" y="${base - h}" width="${w}" height="${h}"/>
+      <text class="pts" x="${x}" y="${base - h - 8}" font-size="${fs}">${p.score.toLocaleString('nl-NL')}</text>
+      <text class="nm" transform="translate(${x + 7} ${base + 20}) rotate(-45)" font-size="${fn}">${esc(names[i])}</text>`;
+  }).join('')}<line x1="${x0 - 6}" x2="${x0 + col * r.length + 6}" y1="${base}" y2="${base}"/></svg>`;
 }
 // de host klikt per plek: eerst nummer 3, dan 2, dan 1. Zo is er tijd om iemand naar voren te roepen voor een prijs.
 const PODIUM = [
   { step: 1, cls: 'p3', pos: 2, title: '🥁 Op de derde plaats…', roll: 2.2, btn: 'Wie is derde? 🥉' },
   { step: 2, cls: 'p2', pos: 1, title: '🥁 Op de tweede plaats…', roll: 2.6, btn: 'Wie is tweede? 🥈' },
   { step: 3, cls: 'p1', pos: 0, title: '🥁🥁🥁 En de winnaar van de Kerstavond Quiz is…', roll: 3.6, btn: 'Wie heeft gewonnen? 🥇' },
+  { step: 4, btn: 'De hele ranglijst 📊' },
 ];
 let podiumBusy = false; // tijdens het tromgeroffel (en heel even daarna) telt een klik niet
-const podiumNext = () => PODIUM.find((s) => s.step > game.podiumStep && (s.step === 3 || ranking()[s.pos])); // met 1 of 2 spelers slaan we lege plekken over
+const podiumNext = () => PODIUM.find((s) => s.step > game.podiumStep && (s.step >= 3 || ranking()[s.pos])); // met 1 of 2 spelers slaan we lege plekken over
 function podiumButton() {
   const s = podiumNext();
   $('#btn-podium').hidden = podiumBusy || !s;
@@ -893,6 +915,13 @@ function podiumButton() {
 async function runPodium() {
   const s = podiumNext();
   if (podiumBusy || !s) return;
+  if (s.step === 4) { // geen tromgeroffel, gewoon de staven laten zien
+    game.podiumStep = 4;
+    save();
+    renderPodium(true);
+    Sound.reveal();
+    return;
+  }
   const token = ++podiumToken;
   const alive = () => token === podiumToken && game.phase === 'podium';
   podiumBusy = true;
@@ -907,11 +936,14 @@ async function runPodium() {
   sendState(true);
   Sound.crash();
   if (s.step === 3) {
-    podiumBusy = false;
     Sound.fanfare();
     confettiBurst({ particleCount: 200, spread: 120, origin: { y: 0.5 } });
     confettiRain(5000);
     renderPodium(true);
+    await sleep(2500);
+    if (!alive()) return;
+    podiumBusy = false;
+    podiumButton();
     return;
   }
   renderPodium(false);
