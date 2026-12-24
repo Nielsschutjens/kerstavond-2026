@@ -458,16 +458,18 @@ function soundKey(s) {
   return String(s).toLowerCase().normalize('NFD').replace(/[^a-z ]/g, '').replace(/\b(kasteel|het|de|dit|is|huis(?= ))\b/g, '').replace(/ /g, '')
     .replace(/eij|ij|ei|y/g, 'i').replace(/ie/g, 'i').replace(/z/g, 's').replace(/(.)\1+/g, '$1').replace(/e$/, '');
 }
-function letterDiff(a, b) {
-  let row = [...Array(b.length + 1).keys()];
+function letterDiff(a, b) { // aantal foute letters; twee omgedraaide letters tellen als één fout
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
   for (let i = 1; i <= a.length; i++) {
-    const next = [i];
-    for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-    row = next;
+    for (let j = 1; j <= b.length; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
   }
-  return row[b.length];
+  return d[a.length][b.length];
 }
 function wordOk(typed, good) {
   const t = soundKey(typed);
-  return !!t && good.some((g) => { const k = soundKey(g); return letterDiff(t, k) <= (k.length >= 8 ? 2 : k.length >= 5 ? 1 : 0); });
+  return !!t && good.some((g) => { const k = soundKey(g); return letterDiff(t, k) <= (k.length >= 8 ? 2 : k.length >= 4 ? 1 : 0); });
 }

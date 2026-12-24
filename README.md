@@ -9,7 +9,7 @@ Live: https://nielsschutjens.github.io/kerstavond-2026/
 1. Open op de laptop of tv **Spel hosten** (`/host`). Je krijgt een PIN en een QR-code.
 2. Spelers scannen de QR-code (of gaan naar `/join` en typen de PIN), kiezen een naam (of gooien de 🎲) en zitten in de lobby.
 3. Druk op **Start!**. De vraag staat op het grote scherm, op de telefoons staan alleen de 4 gekleurde knoppen.
-4. Sneller goed antwoorden = meer punten (max 1000). Na 11, 22, 34 en 45 vragen komt de tussenstand, aan het eind het podium met tromgeroffel.
+4. Sneller goed antwoorden = meer punten (max 1000). Na 11, 23, 34 en 46 vragen komt de tussenstand, aan het eind het podium met tromgeroffel.
 
 Handig: spatie, Enter of → op de laptop is "volgende". Klik op een naam in de lobby om iemand eruit te zetten. Herlaadt de host per ongeluk? Dan kun je verder spelen met dezelfde PIN.
 
@@ -105,6 +105,7 @@ Deze 10 GIF's zijn voor deze quiz met AI gemaakt (Higgsfield): `q02-kwibus-en-ee
 | `q54-rots.jpg` | Bernard Gagnon | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Al_Khazneh_04.jpg) |
 | `q55-gracht.jpg` | Eriksw (bijgesneden) | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kasteel_Leli%C3%ABnhuyze_(3).jpg) |
 | `q56-studio.jpg` | Frozen19 (bijgesneden) | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Robert_ten_Brink_(2020).jpg) |
+| `q57-staal.jpg` | F.Eveleens (bijgesneden) | CC BY 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rotterdam_feyenoord_stadion_1.jpg) |
 | `../wereld.svg` | Natural Earth | publiek domein | [Natural Earth](https://www.naturalearthdata.com/) |
 
 ## Techniek

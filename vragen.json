@@ -442,7 +442,8 @@
       "afbeelding": "assets/fotos/q26-beker.jpg",
       "fotobron": "Damine178 · CC BY-SA 4.0 · Wikimedia Commons",
       "fotopas": "heel",
-      "fotoachtergrond": "#73645a"
+      "fotoachtergrond": "#73645a",
+      "plek": 36
     },
     {
       "vraag": "Wat heeft een van de engelen op de Sint-Jan in zijn hand?",
@@ -754,6 +755,29 @@
       "fotobron": "Frozen19 · CC BY-SA 4.0 · Wikimedia Commons",
       "tijd": 30,
       "plek": 46
+    },
+    {
+      "vraag": "Welk stadion is dit? (spelfouten mogen)",
+      "goed": "De Kuip",
+      "ookgoed": [
+        "Stadion Feijenoord",
+        "Feyenoord stadion",
+        "Feyenoord",
+        "De Kuip Rotterdam",
+        "Kuip stadion",
+        "Stadion de Kuip"
+      ],
+      "soort": "typen",
+      "naam": "De Kuip",
+      "categorie": "Feyenoord",
+      "weetje": "De eerste wedstrijd was in 1937. Feyenoord won met 5-2. ⚽",
+      "afbeelding": "assets/fotos/q57-staal.jpg",
+      "zoom": 8,
+      "zoomplek": "56% 69%",
+      "fotobreed": true,
+      "fotobron": "F.Eveleens · CC BY 3.0 · Wikimedia Commons",
+      "tijd": 30,
+      "plek": 11
     }
   ],
   "reserve": [
