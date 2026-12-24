@@ -7,8 +7,13 @@
 const TEST = (new URLSearchParams(location.search).get('test') || '').trim().toLowerCase();
 const SAVE_KEY = TEST ? 'kerstquiz-host-test' : 'kerstquiz-host';
 const INTRO_MS = 4000;
-const UITLEG_MS = 9000; // uitzoomvraag: eerst even uitleg
-const introMs = (q) => (q.zoom ? UITLEG_MS : INTRO_MS);
+const UITLEG_MS = 9000; // eerst even uitleg bij een uitzoomvraag of stemvraag
+const UITLEG = {
+  zoom: [['🔍', 'De foto begint heel dichtbij en zoomt langzaam uit'], ['⚡', 'Hoe sneller je het goed hebt, hoe meer punten'], ['☝️', 'Je hebt maar één kans, dus gok niet te snel!']],
+  vote: [['🗳️', 'Stem op je telefoon op iemand uit de groep'], ['🏆', 'Wie de meeste stemmen krijgt, is het goede antwoord'], ['💰', 'Heb jij op die persoon gestemd? Dan krijg je punten!']],
+};
+const uitlegOf = (q) => (q.zoom ? UITLEG.zoom : q.vote ? UITLEG.vote : null);
+const introMs = (q) => (uitlegOf(q) ? UITLEG_MS : INTRO_MS);
 const tabId = uid();
 
 let sb = null;
@@ -591,8 +596,12 @@ function renderQ() {
   scr.classList.toggle('has-img', !!q.img);
   zoomPhoto(q);
 
-  $('#uitleg').hidden = !q.zoom;
-  if (q.zoom) $('#intro-photo').hidden = true; // eerst de uitleg, dan pas de foto
+  const uitleg = uitlegOf(q);
+  $('#uitleg').hidden = !uitleg;
+  if (uitleg) { // eerst de uitleg, dan pas de foto
+    $('#intro-photo').hidden = true;
+    $('#uitleg').innerHTML = uitleg.map(([e, t]) => `<li><b>${e}</b><span>${esc(t)}</span></li>`).join('');
+  }
   if (game.phase === 'intro') {
     $('#m-intro').hidden = !!q.img;
     setMood($('#m-intro'), 'think');

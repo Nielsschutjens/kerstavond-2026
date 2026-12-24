@@ -63,6 +63,8 @@ Met `antwoordfoto` geef je een vraag een tweede foto, die pas bij de uitslag ver
 
 Deze 10 GIF's zijn voor deze quiz met AI gemaakt (Higgsfield): `q02-kwibus-en-eend.gif` (Kwibus met de eend van de organisatie), `q03-kwibus-spuwt-vuur.gif` (idem), `q10-wombat-wc.gif`, `q11-fruitdisco.gif`, `q14-wacht-kat.gif`, `q15-kipkoekoek.gif`, `q19-coole-bij.gif`, `q20-slaapplaneet.gif`, `q23-elandcamper.gif`, `q25-darts.gif`.
 
+Ook deze 10 bewegende plaatjes (webp, kleiner dan een GIF) zijn met AI gemaakt (Higgsfield): `q06-schaatspinguin.webp`, `q18-ballenhond.webp`, `q34-fietsdief.webp`, `q37-spaarvarken.webp`, `q44-popcornhamster.webp`, `q46-gamekat.webp`, `q16-medaille-eekhoorn.webp`, `q43-zinghond.webp`, `q22-kaartenrendier.webp`, `q41-fietskikker.webp`. De gewone foto's die er eerst stonden, staan nog in de map en in de tabel: `q06-schaatser.jpg`, `q18-ballenjongen.jpg`, `q34-fietswiel.jpg`, `q37-benzineoorlog.jpg`, `q44-popcorn.jpg`, `q46-spelcomputer.jpg`, `q16-goudstaaf.jpg`, `q43-grammy.jpg`, `q22-kerstkaarten.jpg`, `q41-gele-trui.jpg`.
+
 | Bestand | Maker | Licentie | Bron |
 |---|---|---|---|
 | `q01-van-dale.jpg` | Donald Trung Quoc Don (bijgesneden) | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Van_Dale_Groot_Woordenboek_der_Nederlandse_Taal_gratis_at_a_public_bookcase,_Provenierswijk,_Rotterdam_%282021%29_02.jpg) |
