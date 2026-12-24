@@ -473,3 +473,9 @@ function wordOk(typed, good) {
   const t = soundKey(typed);
   return !!t && good.some((g) => { const k = soundKey(g); return letterDiff(t, k) <= (k.length >= 8 ? 2 : k.length >= 4 ? 1 : 0); });
 }
+/* Heel mild: goed zodra één van de getypte woorden er een beetje op lijkt (zelfde beginklank, paar letters anders). */
+function wordLike(typed, words) {
+  const start = (s) => s.replace(/^(q|c)/, 'k').replace(/^(v|ph)/, 'f');
+  const parts = [...String(typed).split(/[^\p{L}]+/u), typed].map((w) => start(soundKey(w))).filter((w) => w.length >= 3);
+  return parts.some((t) => words.some((g) => { const k = start(soundKey(g)); return t[0] === k[0] && letterDiff(t, k) <= (k.length >= 6 ? 3 : 1); }));
+}

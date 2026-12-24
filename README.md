@@ -41,7 +41,7 @@ Bij `"soort": "inschatting"` typen de spelers zelf een getal. Zet bij `goed` een
 
 Bij `"soort": "invullen"` typen de spelers ook zelf een getal, maar telt alleen precies goed (met punten voor snelheid, net als bij een gewone vraag). Gebruik dit voor bijvoorbeeld een som.
 
-Bij `"soort": "typen"` typen de spelers zelf een woord. Spelfouten mogen: het antwoord wordt op klank vergeleken en er mogen een paar letters fout zijn. Extra schrijfwijzen zet je in `ookgoed`.
+Bij `"soort": "typen"` typen de spelers zelf een woord. Spelfouten mogen: het antwoord wordt op klank vergeleken en er mogen een paar letters fout zijn. Extra schrijfwijzen zet je in `ookgoed`. Met `mild: ["Kuip", "Feyenoord"]` is alles goed waarin een woord staat dat daar een beetje op lijkt.
 
 Met `zoom: 9` begint een foto 9x ingezoomd en zoomt hij tijdens de vraag langzaam uit (na 80% van de tijd zie je alles). `zoomplek: "28% 44%"` is het punt waar hij begint. Dit werkt bij elk soort vraag. `fotobreed: true` geeft een bredere lijst, voor een liggende foto.
 

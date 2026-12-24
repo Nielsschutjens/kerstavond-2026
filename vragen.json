@@ -777,7 +777,13 @@
       "fotobreed": true,
       "fotobron": "F.Eveleens · CC BY 3.0 · Wikimedia Commons",
       "tijd": 30,
-      "plek": 11
+      "plek": 11,
+      "mild": [
+        "Kuip",
+        "Keup",
+        "Feyenoord",
+        "Feijenoord"
+      ]
     }
   ],
   "reserve": [

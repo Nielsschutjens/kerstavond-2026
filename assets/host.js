@@ -195,14 +195,14 @@ function onAnswer({ id, name, q, c }) {
   if (!p) { p = addPlayer(id, name); if (!p) return; }
   const ack = () => channel.send({ type: 'broadcast', event: 'ack', payload: { id, q } });
   if (p.answers[q]) { ack(); return; }
-  const { est, vote, map, txt } = game.questions[q];
+  const { est, vote, map, txt, mild } = game.questions[q];
   if (txt) c = typeof c === 'string' ? c.replace(/\s+/g, ' ').trim().slice(0, 40) : '';
   else if (!vote && !map) c = Number(c);
   if (txt ? !c : map ? !(Array.isArray(c) && c.length === 2 && c.every((v) => Number.isInteger(v) && v >= 0 && v <= 1000)) : vote ? !(typeof c === 'string' && Object.hasOwn(game.players, c)) : est ? !(Number.isInteger(c) && c >= 0 && c <= 999999999) : !(c >= 0 && c <= 3)) return;
   const limit = limitOf(game.questions[q]) * 1000;
   const elapsed = Math.max(0, Date.now() - game.qStart);
   if (elapsed > limit + 1500) return;
-  const ok = txt ? wordOk(c, txt) : !vote && !map && (!est || est.exact) && c === game.questions[q].correct; // inschatting: punten volgen als iedereen klaar is (scoreEstimates)
+  const ok = txt ? wordOk(c, txt) || wordLike(c, mild || []) : !vote && !map && (!est || est.exact) && c === game.questions[q].correct; // inschatting: punten volgen als iedereen klaar is (scoreEstimates)
   const pts = ok ? Math.round(1000 * (1 - 0.5 * Math.min(elapsed, limit) / limit)) : 0;
   p.answers[q] = { c, ok, pts, ms: elapsed };
   ack();
@@ -313,7 +313,7 @@ function startGame() {
     const opts = isEst || vote || map || txt ? [] : shuffle([q.goed, ...q.fout]);
     if (q.afbeelding) preload(q.afbeelding); // alvast laden
     return { text: q.vraag, cat: q.categorie || '', fact: q.weetje || '', img: q.afbeelding || '',
-      fit: q.fotopas || '', bg: q.fotoachtergrond || '', focus: q.fotofocus || '', start: +q.fotostart || 0, kwibus: !!q.kwibusopfoto, answers: opts, vote, map, place: q.naam || '', txt, zoom: Number(q.zoom) || 0, wide: !!q.fotobreed, zoomAt: q.zoomplek || '50% 50%', correct: txt ? q.goed : map ? toMap(q.plaats, MAPS[map]) : vote ? [] : isEst ? Number(q.goed) : opts.indexOf(q.goed),
+      fit: q.fotopas || '', bg: q.fotoachtergrond || '', focus: q.fotofocus || '', start: +q.fotostart || 0, kwibus: !!q.kwibusopfoto, answers: opts, vote, map, place: q.naam || '', txt, mild: q.mild || null, zoom: Number(q.zoom) || 0, wide: !!q.fotobreed, zoomAt: q.zoomplek || '50% 50%', correct: txt ? q.goed : map ? toMap(q.plaats, MAPS[map]) : vote ? [] : isEst ? Number(q.goed) : opts.indexOf(q.goed),
       est: isEst ? { unit: q.eenheid || '', year: !!q.jaartal, exact } : null, limit: Number(q.tijd) || (isEst || txt ? Number(data.tijdPerInschatting) || 30 : 0) };
   });
   for (const p of playerList()) { p.score = 0; p.streak = 0; p.best = 0; p.answers = {}; }
