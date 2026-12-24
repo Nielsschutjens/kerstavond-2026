@@ -9,7 +9,7 @@ Live: https://nielsschutjens.github.io/kerstavond-2026/
 1. Open op de laptop of tv **Spel hosten** (`/host`). Je krijgt een PIN en een QR-code.
 2. Spelers scannen de QR-code (of gaan naar `/join` en typen de PIN), kiezen een naam (of gooien de 🎲) en zitten in de lobby.
 3. Druk op **Start!**. De vraag staat op het grote scherm, op de telefoons staan alleen de 4 gekleurde knoppen.
-4. Sneller goed antwoorden = meer punten (max 1000). Na 11, 22, 33 en 44 vragen komt de tussenstand, aan het eind het podium met tromgeroffel.
+4. Sneller goed antwoorden = meer punten (max 1000). Na 11, 22, 34 en 45 vragen komt de tussenstand, aan het eind het podium met tromgeroffel.
 
 Handig: spatie, Enter of → op de laptop is "volgende". Klik op een naam in de lobby om iemand eruit te zetten. Herlaadt de host per ongeluk? Dan kun je verder spelen met dezelfde PIN.
 
@@ -43,7 +43,7 @@ Bij `"soort": "invullen"` typen de spelers ook zelf een getal, maar telt alleen 
 
 Bij `"soort": "typen"` typen de spelers zelf een woord. Spelfouten mogen: het antwoord wordt op klank vergeleken en er mogen een paar letters fout zijn. Extra schrijfwijzen zet je in `ookgoed`.
 
-Met `zoom: 9` begint een foto 9x ingezoomd en zoomt hij tijdens de vraag langzaam uit (na 80% van de tijd zie je alles). `zoomplek: "28% 44%"` is het punt waar hij begint. Dit werkt bij elk soort vraag.
+Met `zoom: 9` begint een foto 9x ingezoomd en zoomt hij tijdens de vraag langzaam uit (na 80% van de tijd zie je alles). `zoomplek: "28% 44%"` is het punt waar hij begint. Dit werkt bij elk soort vraag. `fotobreed: true` geeft een bredere lijst, voor een liggende foto.
 
 **Eén vraag testen:** open `host.html?test=poort`. Dan speelt de quiz alleen vragen met dat woord in de vraag, categorie of soort (bijv. `?test=stemmen`). Een echt lopend spel blijft gewoon bewaard.
 
@@ -104,6 +104,7 @@ Deze 10 GIF's zijn voor deze quiz met AI gemaakt (Higgsfield): `q02-kwibus-en-ee
 | `q53-binnenplaats.jpg` | R Annokkeé (bijgesneden) | alle rechten voorbehouden | Google Maps |
 | `q54-rots.jpg` | Bernard Gagnon | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Al_Khazneh_04.jpg) |
 | `q55-gracht.jpg` | Eriksw (bijgesneden) | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kasteel_Leli%C3%ABnhuyze_(3).jpg) |
+| `q56-studio.jpg` | Frozen19 (bijgesneden) | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Robert_ten_Brink_(2020).jpg) |
 | `../wereld.svg` | Natural Earth | publiek domein | [Natural Earth](https://www.naturalearthdata.com/) |
 
 ## Techniek

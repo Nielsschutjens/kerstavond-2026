@@ -732,7 +732,28 @@
       "zoomplek": "43% 49%",
       "fotobron": "Eriksw · CC BY-SA 4.0 · Wikimedia Commons",
       "tijd": 30,
-      "plek": 26
+      "plek": 26,
+      "fotobreed": true
+    },
+    {
+      "vraag": "Wie is dit? (spelfouten mogen)",
+      "goed": "Robert ten Brink",
+      "ookgoed": [
+        "Ten Brink",
+        "Brink",
+        "Robert",
+        "Robert van den Brink"
+      ],
+      "soort": "typen",
+      "naam": "Robert ten Brink",
+      "categorie": "Televisie",
+      "weetje": "Zijn kerstspecial is dit jaar opgenomen in Den Bosch. 🎄",
+      "afbeelding": "assets/fotos/q56-studio.jpg",
+      "zoom": 8,
+      "zoomplek": "43% 62%",
+      "fotobron": "Frozen19 · CC BY-SA 4.0 · Wikimedia Commons",
+      "tijd": 30,
+      "plek": 46
     }
   ],
   "reserve": [

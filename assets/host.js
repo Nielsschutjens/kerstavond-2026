@@ -313,7 +313,7 @@ function startGame() {
     const opts = isEst || vote || map || txt ? [] : shuffle([q.goed, ...q.fout]);
     if (q.afbeelding) preload(q.afbeelding); // alvast laden
     return { text: q.vraag, cat: q.categorie || '', fact: q.weetje || '', img: q.afbeelding || '',
-      fit: q.fotopas || '', bg: q.fotoachtergrond || '', focus: q.fotofocus || '', start: +q.fotostart || 0, kwibus: !!q.kwibusopfoto, answers: opts, vote, map, place: q.naam || '', txt, zoom: Number(q.zoom) || 0, zoomAt: q.zoomplek || '50% 50%', correct: txt ? q.goed : map ? toMap(q.plaats, MAPS[map]) : vote ? [] : isEst ? Number(q.goed) : opts.indexOf(q.goed),
+      fit: q.fotopas || '', bg: q.fotoachtergrond || '', focus: q.fotofocus || '', start: +q.fotostart || 0, kwibus: !!q.kwibusopfoto, answers: opts, vote, map, place: q.naam || '', txt, zoom: Number(q.zoom) || 0, wide: !!q.fotobreed, zoomAt: q.zoomplek || '50% 50%', correct: txt ? q.goed : map ? toMap(q.plaats, MAPS[map]) : vote ? [] : isEst ? Number(q.goed) : opts.indexOf(q.goed),
       est: isEst ? { unit: q.eenheid || '', year: !!q.jaartal, exact } : null, limit: Number(q.tijd) || (isEst || txt ? Number(data.tijdPerInschatting) || 30 : 0) };
   });
   for (const p of playerList()) { p.score = 0; p.streak = 0; p.best = 0; p.answers = {}; }
@@ -664,7 +664,7 @@ function zoomPhoto(q) {
   for (const img of [$('#q-photo img'), $('#intro-photo img')]) {
     img.getAnimations().forEach((a) => a.cancel());
     const card = img.closest('.photo-card');
-    card.classList.toggle('zoom', !!q.zoom);
+    card.classList.toggle('wide', !!q.wide);
     img.style.transformOrigin = q.zoom ? q.zoomAt : '';
     img.style.transform = q.zoom && game.phase === 'intro' ? `scale(${q.zoom})` : '';
     if (!q.zoom || game.phase !== 'question') continue;
