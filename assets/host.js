@@ -9,7 +9,7 @@ const SAVE_KEY = TEST ? 'kerstquiz-host-test' : 'kerstquiz-host';
 const INTRO_MS = 4000;
 const UITLEG_MS = 10000; // eerst even uitleg over de punten, bij elke vraag behalve gewone vragen met vier antwoorden
 const UITLEG = {
-  zoom: [['⚡', 'Hoe sneller je het goed hebt, hoe meer punten'], ['☝️', 'Je hebt maar één kans']],
+  zoom: [['🔍', 'De foto begint heel dichtbij en zoomt langzaam uit'], ['⚡', 'Hoe sneller je het goed hebt, hoe meer punten'], ['☝️', 'Je hebt maar één kans, dus gok niet te snel!']],
   vote: [['🏆', 'De 5 namen met de meeste stemmen leveren punten op'], ['💰', 'Hoe hoger jouw keuze eindigt, hoe meer punten']],
   typen: [['⚡', 'Hoe sneller je het goed hebt, hoe meer punten'], ['☝️', 'Je hebt maar één kans']],
   schat: [['🎯', 'Hoe dichterbij, hoe meer punten'], ['🐢', 'Snelheid telt niet']],
