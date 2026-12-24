@@ -146,10 +146,7 @@
       "eenheid": "meter",
       "categorie": "Inschatting",
       "weetje": "Eigenlijk was het een sneeuwvrouw. Olympia stond in 2008 in Amerika. ⛄",
-      "afbeelding": "assets/fotos/q30-sneeuwvrouw.jpg",
-      "fotobron": "Chris Darling · CC BY 2.0 · Wikimedia Commons",
-      "fotopas": "heel",
-      "fotoachtergrond": "#8fbbe0",
+      "afbeelding": "assets/fotos/q30-pinguintoren.webp",
       "plek": 3
     },
     {
@@ -342,8 +339,7 @@
       "goed": "Max",
       "categorie": "Kerst",
       "weetje": "Max moet zich als rendier verkleden. Hij krijgt een gewei op zijn kop.",
-      "afbeelding": "assets/fotos/q21-kerstmanhond.jpg",
-      "fotobron": "Mdk572 · CC BY-SA 3.0 · Wikimedia Commons",
+      "afbeelding": "assets/fotos/q21-geweihond.webp",
       "soort": "typen",
       "ookgoed": [
         "Maks"
@@ -413,8 +409,7 @@
       "eenheid": "graden",
       "categorie": "Inschatting",
       "weetje": "Om precies te zijn 39,4 graden in Ell in Limburg, op 26 juni. 🥵",
-      "afbeelding": "assets/fotos/q36-hond-in-badje.jpg",
-      "fotobron": "Laura · CC BY 2.0 · Wikimedia Commons",
+      "afbeelding": "assets/fotos/q36-ijsbeer.webp",
       "plek": 9
     },
     {
@@ -427,10 +422,7 @@
       ],
       "categorie": "Feyenoord",
       "weetje": "Feyenoord speelde de finale in eigen huis! Het werd 3-2 tegen Borussia Dortmund. Pierre van Hooijdonk scoorde twee keer.",
-      "afbeelding": "assets/fotos/q26-beker.jpg",
-      "fotobron": "Damine178 · CC BY-SA 4.0 · Wikimedia Commons",
-      "fotopas": "heel",
-      "fotoachtergrond": "#73645a",
+      "afbeelding": "assets/fotos/q26-bekerhamster.webp",
       "plek": 34
     },
     {
@@ -480,8 +472,7 @@
       "goed": 37,
       "categorie": "Rekenen",
       "weetje": "Eerst keer, dan pas plus en min. Van links naar rechts kom je op 664! 🧮",
-      "afbeelding": "assets/fotos/q39-rekenklas.jpg",
-      "fotobron": "Nikolaj Bogdanov-Belski · publiek domein · Wikimedia Commons",
+      "afbeelding": "assets/fotos/q39-rekenuil.webp",
       "tijd": 30,
       "soort": "invullen",
       "plek": 17
@@ -496,8 +487,7 @@
       ],
       "categorie": "Rekenen",
       "weetje": "Paard Slimme Hans leek te kunnen rekenen, maar las lichaamstaal! 🐴",
-      "afbeelding": "assets/fotos/q40-slimme-hans.jpg",
-      "fotobron": "onbekend · publiek domein · Wikimedia Commons",
+      "afbeelding": "assets/fotos/q40-rekenpaard.webp",
       "tijd": 30,
       "plek": 37
     },
@@ -728,11 +718,12 @@
       "categorie": "Televisie",
       "weetje": "Zijn kerstspecial is dit jaar opgenomen in Den Bosch. 🎄",
       "afbeelding": "assets/fotos/q56-studio.jpg",
-      "zoom": 8,
-      "zoomplek": "43% 62%",
+      "zoom": 16,
+      "zoomplek": "46% 26%",
       "fotobron": "Frozen19 · CC BY-SA 4.0 · Wikimedia Commons",
-      "tijd": 30,
-      "plek": 46
+      "tijd": 40,
+      "plek": 46,
+      "zoomduur": 0.95
     },
     {
       "vraag": "Welk gebouw is dit? (spelfouten mogen)",

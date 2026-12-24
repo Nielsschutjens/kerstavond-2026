@@ -326,7 +326,7 @@ function startGame() {
     if (q.afbeelding) preload(q.afbeelding); // alvast laden
     if (q.antwoordfoto) preload(q.antwoordfoto);
     return { text: q.vraag, cat: q.categorie || '', fact: q.weetje || '', img: q.afbeelding || '', after: q.antwoordfoto || '',
-      fit: q.fotopas || '', bg: q.fotoachtergrond || '', focus: q.fotofocus || '', start: +q.fotostart || 0, kwibus: !!q.kwibusopfoto, answers: opts, vote, map, place: q.naam || '', txt, mild: q.mild || null, zoom: Number(q.zoom) || 0, wide: !!q.fotobreed, zoomAt: q.zoomplek || '50% 50%', correct: txt ? q.goed : map ? toMap(q.plaats, MAPS[map]) : vote ? [] : isEst ? Number(q.goed) : opts.indexOf(q.goed),
+      fit: q.fotopas || '', bg: q.fotoachtergrond || '', focus: q.fotofocus || '', start: +q.fotostart || 0, kwibus: !!q.kwibusopfoto, answers: opts, vote, map, place: q.naam || '', txt, mild: q.mild || null, zoom: Number(q.zoom) || 0, zoomFor: Number(q.zoomduur) || 0.8, wide: !!q.fotobreed, zoomAt: q.zoomplek || '50% 50%', correct: txt ? q.goed : map ? toMap(q.plaats, MAPS[map]) : vote ? [] : isEst ? Number(q.goed) : opts.indexOf(q.goed),
       est: isEst ? { unit: q.eenheid || '', year: !!q.jaartal, exact, tip: q.tip || '' } : null, limit: Number(q.tijd) || (isEst || txt ? Number(data.tijdPerInschatting) || 30 : 0) };
   });
   for (const p of playerList()) { p.score = 0; p.streak = 0; p.best = 0; p.answers = {}; }
@@ -695,7 +695,7 @@ function zoomPhoto(q) {
     img.style.transform = q.zoom && game.phase === 'intro' ? `scale(${q.zoom})` : '';
     if (!q.zoom || game.phase !== 'question') continue;
     const total = limitOf(q) * 1000, steps = 24;
-    const move = img.animate(Array.from({ length: steps + 1 }, (_, i) => ({ transform: `scale(${q.zoom ** (1 - i / steps)})` })), { duration: total * 0.8, fill: 'both' });
+    const move = img.animate(Array.from({ length: steps + 1 }, (_, i) => ({ transform: `scale(${q.zoom ** (1 - i / steps)})` })), { duration: total * q.zoomFor, fill: 'both' });
     move.currentTime = Math.max(0, total - (game.qDeadline - Date.now())); // ook goed na verversen
   }
 }
