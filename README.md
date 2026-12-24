@@ -103,7 +103,7 @@ Deze 10 GIF's zijn voor deze quiz met AI gemaakt (Higgsfield): `q02-kwibus-en-ee
 | `q52-poort.jpg` | © 2026 Google (bijgesneden) | alle rechten voorbehouden | Google Street View |
 | `q53-binnenplaats.jpg` | R Annokkeé (bijgesneden) | alle rechten voorbehouden | Google Maps |
 | `q54-rots.jpg` | Bernard Gagnon | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Al_Khazneh_04.jpg) |
-| `q55-torens.jpg` | onbekend (meegestuurd door de eigenaar) | onbekend | onbekend |
+| `q55-gracht.jpg` | Eriksw (bijgesneden) | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kasteel_Leli%C3%ABnhuyze_(3).jpg) |
 | `../wereld.svg` | Natural Earth | publiek domein | [Natural Earth](https://www.naturalearthdata.com/) |
 
 ## Techniek
